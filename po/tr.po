@@ -1,0 +1,1944 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# James Lu <james@overdrivenetworks.com>, 2021
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-07-27 21:49-0700\n"
+"PO-Revision-Date: 2021-07-28 05:05+0000\n"
+"Last-Translator: James Lu <james@overdrivenetworks.com>, 2021\n"
+"Language-Team: Turkish (https://www.transifex.com/variety/teams/123174/tr/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: ../variety/AddFlickrDialog.py:148
+msgid "No images found"
+msgstr "Resim bulunamadı"
+
+#: ../variety/FlickrDownloader.py:45
+msgid "Images from Flickr"
+msgstr ""
+
+#: ../variety/FolderChooser.py:67
+msgid "Choose a folder"
+msgstr "Bir dizin seç"
+
+#: ../variety/FolderChooser.py:70 ../variety/PreferencesVarietyDialog.py:588
+#: ../variety/PreferencesVarietyDialog.py:629
+msgid "Cancel"
+msgstr "Vazgeç"
+
+#: ../variety/FolderChooser.py:70
+msgid "OK"
+msgstr "Tamam"
+
+#: ../variety/ImageFetcher.py:62 ../variety/ImageFetcher.py:108
+msgid "Fetching"
+msgstr "Getiriliyor"
+
+#: ../variety/ImageFetcher.py:66 ../variety/ImageFetcher.py:76
+#: ../variety/ImageFetcher.py:83 ../variety/ImageFetcher.py:117
+#: ../variety/VarietyWindow.py:2484
+msgid "Not an image"
+msgstr "Bir Resim değil"
+
+#: ../variety/ImageFetcher.py:123
+msgid "Image too small, ignoring it"
+msgstr "Görüntü çok küçük, görmezden geliyor"
+
+#: ../variety/ImageFetcher.py:148
+#, python-format
+msgid "Sorry, got %s error..."
+msgstr "Üzgünüm, %s hatası var ..."
+
+#: ../variety/ImageFetcher.py:149
+msgid "This means the link is no longer valid"
+msgstr "Bu, bağlantının artık geçerli olmadığı anlamına gelir"
+
+#: ../variety/ImageFetcher.py:153
+msgid "Fetch failed for some reason"
+msgstr "Getirme bazı nedenlerden dolayı başarısız oldu"
+
+#: ../variety/ImageFetcher.py:155
+msgid ""
+"To get more information, please run Variety from terminal with -v option and"
+" retry the action"
+msgstr ""
+"Daha fazla bilgi almak için, lütfen Variety'yi terminalden -v seçeneğiyle "
+"çalıştırın ve eylemi yeniden deneyin"
+
+#: ../variety/indicator.py:63 ../variety/indicator.py:110
+#: ../variety/indicator.py:179
+msgid "_Next"
+msgstr "_Sonraki"
+
+#: ../variety/indicator.py:68 ../variety/indicator.py:115
+#: ../variety/indicator.py:184
+msgid "_Previous"
+msgstr "_Önceki"
+
+#: ../variety/indicator.py:75
+msgid "Current desktop wallpaper"
+msgstr "Şimdiki masaüstü duvar kağıdı"
+
+#: ../variety/indicator.py:79
+msgid "Show origin"
+msgstr "Kökeni göster"
+
+#: ../variety/indicator.py:90 ../variety/ThumbsManager.py:177
+#: ../variety/VarietyWindow.py:729
+msgid "Copy to _Favorites"
+msgstr "_Sık Kullanılanlara Kopyala"
+
+#: ../variety/indicator.py:95 ../variety/VarietyWindow.py:738
+#: ../data/ui/PreferencesVarietyDialog.ui:3289
+msgid "Move to Favorites"
+msgstr "Sık Kullanılanlara Taşı"
+
+#: ../variety/indicator.py:101 ../variety/ThumbsManager.py:197
+msgid "Delete to _Trash"
+msgstr "_Çöpe Gönder"
+
+#: ../variety/indicator.py:120 ../variety/indicator.py:189
+msgid "_Next, skipping forward history"
+msgstr "_İleri, ilerleme geçmişi atlanarak"
+
+#: ../variety/indicator.py:130
+msgid ""
+"Tip: Scroll wheel over icon\n"
+"for Next and Previous"
+msgstr ""
+"İpucu: İleri veya Geri için simge\n"
+"üzerinde kaydırma tekerleği kullan"
+
+#: ../variety/indicator.py:136 ../variety/indicator.py:200
+#: ../variety/VarietyWindow.py:873 ../variety/VarietyWindow.py:895
+msgid "Pause on current"
+msgstr "Geçerlide duraklat"
+
+#: ../variety/indicator.py:140
+msgid "_Image"
+msgstr "_Resim"
+
+#: ../variety/indicator.py:147 ../variety/ThumbsManager.py:206
+msgid "Where is it from?"
+msgstr "Bu nereden?"
+
+#: ../variety/indicator.py:151
+msgid "Show without effects"
+msgstr "Etkiler olmadan göster"
+
+#: ../variety/indicator.py:161
+msgid "Google Image Search"
+msgstr "Google Resim Arama"
+
+#: ../variety/indicator.py:168 ../variety/ThumbsManager.py:169
+msgid "Set EXIF Rating"
+msgstr "EXIF Puanını Ayarla"
+
+#: ../variety/indicator.py:206 ../variety/VarietyWindow.py:902
+msgid "Save to Favorites"
+msgstr "Sık Kullanılanlara Kaydet"
+
+#: ../variety/indicator.py:211
+msgid "View Favorites..."
+msgstr "Sık Kullanılanları Görüntüle..."
+
+#: ../variety/indicator.py:218
+msgid "Copy to Clipboard"
+msgstr "Panoya Kopyala"
+
+#: ../variety/indicator.py:228
+msgid "Google Quote"
+msgstr "Google Alıntısı"
+
+#: ../variety/indicator.py:233
+msgid "Google Author"
+msgstr "Google Yazarı"
+
+#: ../variety/indicator.py:240 ../variety/indicator.py:296
+msgid "Preferences..."
+msgstr "Tercihler..."
+
+#: ../variety/indicator.py:250
+msgid "Turn off"
+msgstr "Kapat"
+
+#: ../variety/indicator.py:255
+msgid "_Quote"
+msgstr "_Alıntı"
+
+#: ../variety/indicator.py:262
+msgid "_History"
+msgstr "_Geçmiş"
+
+#: ../variety/indicator.py:268
+msgid "_Wallpaper Selector"
+msgstr "Duvar Kağıdı Seçici"
+
+#: ../variety/indicator.py:276
+msgid "Recent _Downloads"
+msgstr "Son _İndirilenler"
+
+#: ../variety/indicator.py:284
+msgid "Start Slideshow"
+msgstr "Slayt Gösterisi Başlat"
+
+#: ../variety/indicator.py:300
+msgid "About"
+msgstr "Hakkında"
+
+#: ../variety/indicator.py:304 ../data/ui/PreferencesVarietyDialog.ui:3991
+msgid "Donate"
+msgstr "Bağış Yap"
+
+#: ../variety/indicator.py:308
+msgid "Quit"
+msgstr "Çık"
+
+#: ../variety/__init__.py:121
+msgid "Terminating signal received, quitting..."
+msgstr "Sonlandırma sinyali alındı, çıkılıyor ..."
+
+#: ../variety/__init__.py:195
+msgid ""
+"Variety is already running. Sending the command to the running instance."
+msgstr "Variety zaten çalışıyor. Komutu çalışan örneğe gönderme."
+
+#: ../variety/PreferencesVarietyDialog.py:85
+msgid " (Profile: {})"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:87
+#: ../data/ui/PreferencesVarietyDialog.ui:121
+msgid "Variety Preferences"
+msgstr "Variety Tercihleri"
+
+#: ../variety/PreferencesVarietyDialog.py:246
+msgid "All"
+msgstr "Tümü"
+
+#: ../variety/PreferencesVarietyDialog.py:396
+#: ../variety/PreferencesVarietyDialog.py:595
+#: ../data/ui/PreferencesVarietyDialog.ui:342
+msgid "Images"
+msgstr "Resimler"
+
+#: ../variety/PreferencesVarietyDialog.py:396
+msgid "Add individual wallpaper images"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:398
+msgid "Folders"
+msgstr "Dizinler"
+
+#: ../variety/PreferencesVarietyDialog.py:399
+msgid "Searched recursively for up to 10000 images, shown in random order"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:405
+msgid "Sequential Albums (order by filename)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:406
+msgid "Searched recursively for images, shown in sequence (by filename)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:412
+msgid "Sequential Albums (order by date)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:413
+msgid "Searched recursively for images, shown in sequence (by file date)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:419 ../data/ui/AddFlickrDialog.ui:83
+msgid "Flickr"
+msgstr "Flickr"
+
+#: ../variety/PreferencesVarietyDialog.py:419
+msgid "Fetch images from Flickr"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:461
+msgid "Remove the source, keep the files"
+msgstr "Kaynağı kaldır, dosyaları sakla"
+
+#: ../variety/PreferencesVarietyDialog.py:463
+msgid "Remove the sources, keep the files"
+msgstr "Kaynakları kaldır, dosyaları sakla"
+
+#: ../variety/PreferencesVarietyDialog.py:474
+msgid "Remove the source and delete the downloaded files"
+msgstr "Kaynağı kaldır ve indirilen dosyaları sil"
+
+#: ../variety/PreferencesVarietyDialog.py:476
+msgid "Remove the sources and delete the downloaded files"
+msgstr "Kaynakları kaldır ve indirilen dosyaları sil"
+
+#: ../variety/PreferencesVarietyDialog.py:511
+#, python-format
+msgid ""
+"Using this source requires wallpaper changing enabled at intervals of %d "
+"minutes or less. Settings were adjusted automatically."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:585
+msgid "Add Images"
+msgstr "Resimleri Ekle"
+
+#: ../variety/PreferencesVarietyDialog.py:588
+#: ../variety/PreferencesVarietyDialog.py:629
+msgid "Add"
+msgstr "Ekle"
+
+#: ../variety/PreferencesVarietyDialog.py:613
+msgid ""
+"Add Folders - Only add the root folders, subfolders are searched recursively"
+msgstr ""
+"Dizinleri Ekle - Sadece kök dizinleri ekleyin, alt dizinler tekrarlı olarak "
+"aranır"
+
+#: ../variety/PreferencesVarietyDialog.py:617
+msgid ""
+"Add Sequential Albums (ordered by filename). Subfolders are searched "
+"recursively."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:621
+msgid ""
+"Add Sequential Albums (ordered by date). Subfolders are searched "
+"recursively."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:775
+#: ../data/ui/PreferencesVarietyDialog.ui:3304
+msgid "Edit..."
+msgstr "Düzenle..."
+
+#: ../variety/PreferencesVarietyDialog.py:777
+msgid "Open Folder"
+msgstr "Dizin Aç"
+
+#: ../variety/PreferencesVarietyDialog.py:783
+msgid "View Image"
+msgstr "Resmi Görüntüle"
+
+#: ../variety/PreferencesVarietyDialog.py:1166
+#: ../variety/PreferencesVarietyDialog.py:1173
+msgid "No write permissions"
+msgstr "Yazma izni yok"
+
+#: ../variety/PreferencesVarietyDialog.py:1248
+msgid "Could not adjust permissions"
+msgstr "İzinler ayarlanamadı"
+
+#: ../variety/PreferencesVarietyDialog.py:1249
+#, python-format
+msgid ""
+"You may try manually running this command:\n"
+"sudo chmod %s \"%s\""
+msgstr ""
+"Bu komutu elle çalıştırmayı deneyebilirsiniz:\n"
+"sudo chmod %s \"%s\""
+
+#: ../variety/QuotesEngine.py:243
+msgid "No quote plugins"
+msgstr "Alıntı eklentisi yok"
+
+#: ../variety/QuotesEngine.py:243
+msgid "There are no quote plugins installed"
+msgstr "Kurulu alıntı eklentisi yok"
+
+#: ../variety/QuotesEngine.py:250
+msgid "No suitable quote plugins"
+msgstr "Uygun alıntı eklentisi yok"
+
+#: ../variety/QuotesEngine.py:251
+msgid ""
+"You have no quote plugins which support searching by keywords and authors"
+msgstr ""
+"Anahtar kelimelere ve yazarlara göre arama yapmayı destekleyen alıntı "
+"eklentileriniz yok"
+
+#: ../variety/QuotesEngine.py:266
+msgid "Could not fetch quotes"
+msgstr "Alıntı alınamadı"
+
+#: ../variety/QuotesEngine.py:267
+msgid "Quotes services may be down, we will continue trying"
+msgstr "Alıntıların hizmetleri düşebilir, denemeye devam edeceğiz"
+
+#: ../variety/QuotesEngine.py:271
+msgid "Could not find quotes"
+msgstr "Alıntılar bulunamadı"
+
+#: ../variety/QuotesEngine.py:272
+msgid "Maybe you are searching for something very obscure?"
+msgstr "Belki çok belirsiz bir şey arıyor olabilir misin?"
+
+#: ../variety/Texts.py:21
+msgid "Keep original"
+msgstr "Aslını koru"
+
+#: ../variety/Texts.py:22
+msgid "Grayscale"
+msgstr "Gri tonlama"
+
+#: ../variety/Texts.py:23
+msgid "Heavy blur"
+msgstr "Ağır bulanıklık"
+
+#: ../variety/Texts.py:24
+msgid "Soft blur"
+msgstr "Hafif bulanıklık"
+
+#: ../variety/Texts.py:25
+msgid "Oil painting"
+msgstr "Yağlı boya"
+
+#: ../variety/Texts.py:26
+msgid "Pointilism"
+msgstr "Pointilizm"
+
+#: ../variety/Texts.py:27
+msgid "Pixellate"
+msgstr "Pikselleştir"
+
+#: ../variety/Texts.py:31
+msgid "The Favorites folder"
+msgstr "Sık Kullanılanlar dizini"
+
+#: ../variety/Texts.py:32
+msgid "The Fetched folder"
+msgstr "Getirilenler dizini"
+
+#: ../variety/Texts.py:35
+msgid ""
+"Recommended by Variety. Adapts to your taste as you mark images as favorite "
+"or trash."
+msgstr ""
+"Variety tarafından önerilir. Resimleri sık kullanılan veya çöp olarak "
+"işaretlediğinizde zevkinize uyar."
+
+#: ../variety/Texts.py:39
+msgid ""
+"Latest favorites by the other users of Variety. [May contain NSFW images]"
+msgstr ""
+"Variety'nin diğer kullanıcıları tarafından en son sık kullanılanlar. [NSFW "
+"görüntüleri içerebilir]"
+
+#: ../variety/Texts.py:41
+msgid "Random wallpapers from Desktoppr.co"
+msgstr "Desktoppr.co'dan rastgele duvar kağıtları"
+
+#: ../variety/Texts.py:42
+msgid "NASA's Astronomy Picture of the Day"
+msgstr "NASA'nın Günün Astronomi Resmi"
+
+#: ../variety/Texts.py:43
+msgid "Bing Photo of the Day"
+msgstr "Günün Bing Fotoğrafı"
+
+#: ../variety/Texts.py:46
+msgid "High-resolution photos from Unsplash.com"
+msgstr "Unsplash.com'dan yüksek çözünürlüklü fotoğraflar"
+
+#: ../variety/Texts.py:54
+msgid ""
+"You can change the wallpaper back and forth by scrolling the mouse wheel on "
+"top of the indicator icon."
+msgstr ""
+"Duvar kağıdını gösterge simgesinin üstünde fare tekerleğini kaydırarak ileri"
+" ve geri değiştirebilirsiniz."
+
+#: ../variety/Texts.py:57
+#, python-brace-format
+msgid ""
+"If you want to run custom commands every time the wallpaper changes or if "
+"you use an alternative desktop environment, please edit the scripts in "
+"{PROFILE_PATH}scripts. There are examples there for various desktop "
+"environments."
+msgstr ""
+
+#: ../variety/Texts.py:60
+msgid ""
+"Variety can be controlled from the command line and you can use this to "
+"define keyboard shortcuts for the operations you use most often. Run "
+"\"variety --help\" to see all available commands."
+msgstr ""
+"Variety komut satırından kontrol edilebilir ve bunu en sık kullandığınız "
+"işlemler için klavye kısayollarını tanımlamakta kullanabilirsiniz. "
+"Kullanılabilir tüm komutları görmek için \"variety -help\" kullanın."
+
+#: ../variety/Texts.py:63
+msgid ""
+"You can drop image links or files on the launcher icon to download them and "
+"use them as wallpapers. For quicker downloading from a specific site, you "
+"can also use clipboard monitoring (see \"Manual downloading\" tab)."
+msgstr ""
+"İndirmek ve duvar kağıdı olarak kullanmak için başlatıcı simgesine resim "
+"bağlantıları veya dosyaları bırakabilirsiniz. Belirli bir siteden daha hızlı"
+" indirme için pano izleme de kullanabilirsiniz (bkz. \"Elle indirme\" "
+"sekmesi)."
+
+#: ../variety/Texts.py:66
+msgid ""
+"Applying a heavy blurring filter is a great way to get abstract-looking and "
+"unobtrusive, yet colorful wallpapers, similar in spirit to the default one "
+"in Ubuntu."
+msgstr ""
+"Ağır bir bulanıklaştırma etkisi uygulamak, Ubuntu'daki varsayılana benzer "
+"soyut ve göze batmayan, ancak renkli duvar kağıtları elde etmenin harika bir"
+" yoludur."
+
+#: ../variety/Texts.py:69
+#, python-brace-format
+msgid ""
+"Adding your own custom filters is quite easy: open "
+"{PROFILE_PATH}variety.conf in an editor and use the existing filters as an "
+"example. Every filter is just a line of options to be passed to "
+"ImageMagick's magick command."
+msgstr ""
+
+#: ../variety/Texts.py:72
+msgid ""
+"When you select an image source, its images are displayed in a window at the"
+" bottom of the screen. Click an image there to set is as wallpaper. Right-"
+"click to close the window, to modify its appearance or to perform file "
+"operations. You can select multiple image sources to create a \"merged\" "
+"thumbnail view of all of them. Please mind that thumbnail view is limited to"
+" several hundred randomly selected images."
+msgstr ""
+"Bir görüntü kaynağını seçtiğinizde, görüntüler ekranın altındaki bir "
+"pencerede görüntülenir. Bir görüntüyü duvar kağıdı olarak ayarlamak için "
+"tıklayın. Pencereyi kapatmak, görünümünü değiştirmek veya dosya işlemleri "
+"yapmak için sağ tıklayın. Hepsinin \"birleştirilmiş\" küçük resim görünümünü"
+" oluşturmak için birden fazla resim kaynağı seçebilirsiniz. Lütfen küçük "
+"resim görünümünün yüzlerce rastgele seçilmiş görüntü ile sınırlı olduğunu "
+"unutmayın."
+
+#: ../variety/Texts.py:75
+#, python-brace-format
+msgid ""
+"To enable desktop notifications when the wallpaper changes, uncomment the "
+"two lines at the bottom of {PROFILE_PATH}scripts/set_wallpaper."
+msgstr ""
+
+#: ../variety/Texts.py:78
+msgid ""
+"Variety's indicator icon is themeable - if you you choose the \"Light\" "
+"option for the icon, Variety will first check if the current GTK theme has "
+"an icon named \"variety-indicator\" and will use it instead of the bundled "
+"light icon."
+msgstr ""
+"Variety'in gösterge simgesi temalanabilir - simge için \"Light\" seçeneğini "
+"seçerseniz Variety öncelikle mevcut GTK temasının \"variety-indicator\" adlı"
+" bir simgeye sahip olup olmadığını kontrol eder ve paketlenmiş Light simgesi"
+" yerine bunu kullanır ."
+
+#: ../variety/Texts.py:81
+#, python-brace-format
+msgid ""
+"When you choose to save quotes to Favorites, these are by default saved to "
+"{PROFILE_PATH}favorite_quotes.txt. This file is compatible with Variety's "
+"local files quote source. If you want to use it - copy it to "
+"~/.config/variety/pluginconfig/quotes/ and enable the Local Files quote "
+"source. This file is also compatible with the Unix fortune utility."
+msgstr ""
+
+#: ../variety/ThumbsManager.py:41 ../data/ui/PreferencesVarietyDialog.ui:1242
+msgid "Bottom"
+msgstr "Alt"
+
+#: ../variety/ThumbsManager.py:42
+msgid "Top"
+msgstr "Üst"
+
+#: ../variety/ThumbsManager.py:43
+msgid "Left"
+msgstr "Sol"
+
+#: ../variety/ThumbsManager.py:44 ../data/ui/PreferencesVarietyDialog.ui:1173
+msgid "Right"
+msgstr "Sağ"
+
+#: ../variety/ThumbsManager.py:117
+msgid "Position"
+msgstr "Konum"
+
+#: ../variety/ThumbsManager.py:121 ../data/ui/PreferencesVarietyDialog.ui:2771
+msgid "Size"
+msgstr "Boyut"
+
+#: ../variety/ThumbsManager.py:125
+msgid "Maximum Shown Images"
+msgstr ""
+
+#: ../variety/ThumbsManager.py:139
+msgid "Show Containing Folder"
+msgstr "İçeren Dizini Göster"
+
+#: ../variety/ThumbsManager.py:152 ../variety/VarietyWindow.py:760
+msgid "Fetched: Show Origin"
+msgstr "Getirildi: Kökeni Göster"
+
+#: ../variety/ThumbsManager.py:154 ../variety/VarietyWindow.py:764
+#: ../variety/VarietyWindow.py:886
+#, python-format
+msgid "View at %s"
+msgstr "%s'de görüntüle"
+
+#: ../variety/ThumbsManager.py:186 ../variety/VarietyWindow.py:730
+msgid "Move to _Favorites"
+msgstr "_Sık Kullanılanlara Taşı"
+
+#: ../variety/ThumbsManager.py:220
+msgid "Close"
+msgstr "Kapat"
+
+#: ../variety/ThumbsManager.py:240
+msgid "Could not set EXIF rating"
+msgstr "EXIF derecelendirmesi ayarlanamadı"
+
+#: ../variety/ThumbsManager.py:260
+msgid "Unrated"
+msgstr "Derecelendirilmemiş"
+
+#: ../variety/ThumbsManager.py:267
+msgid "Rejected"
+msgstr "Reddedilen"
+
+#: ../variety/ThumbsManager.py:380
+msgid "Variety History"
+msgstr "Variety Geçmişi"
+
+#: ../variety/ThumbsManager.py:382
+msgid "Variety Recent Downloads"
+msgstr "Variety Son İndirilenler"
+
+#: ../variety/ThumbsManager.py:384
+msgid "Variety Images"
+msgstr "Variety Resimleri"
+
+#: ../variety/VarietyOptionParser.py:51
+msgid ""
+"%prog [options] [files or urls]\n"
+"\n"
+"Passing local files will add them to Variety's queue.\n"
+"Passing remote URLs will make Variety fetch them to Fetched folder and place them in the queue.\n"
+"\n"
+"To set a specific wallpaper: %prog --set /some/local/image.jpg\n"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:69
+msgid ""
+"Profile name or full path to the configuration folder Variety should use. If"
+" not specified, this is ~/.config/variety/. If just a name is used instead "
+"of a full path, the profile folder will be ~/.config/variety-"
+"profiles/<name>. Use only when initially starting Variety - changing the "
+"profile path requires restart. Several instances of Variety can be started "
+"when using different profiles, each with its own separate configuration. "
+"This can be used for example to control several different screens or "
+"workspaces under desktop environments like XFCE which allow this. To pass "
+"commands to a running instance, pass the same --profile argument as the one "
+"it was started with in subsequent commands."
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:90
+msgid ""
+"Show logging messages (-vv to -vvvvv will profile various parts of Variety "
+"with increasing detail"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:95
+msgid "Make the running instance quit"
+msgstr "Çalışan örneğini bırak"
+
+#: ../variety/VarietyOptionParser.py:106
+msgid ""
+"Print the current wallpaper location. Used only when the application is "
+"already running."
+msgstr ""
+"Geçerli duvar kağıdı konumunu yazdır. Sadece uygulama zaten çalışıyorsa "
+"kullanılır."
+
+#: ../variety/VarietyOptionParser.py:115
+msgid "Set the given file as wallpaper, absolute path required"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:119
+msgid "Show Next wallpaper"
+msgstr "Sonraki Duvar Kağıdını Göster"
+
+#: ../variety/VarietyOptionParser.py:123
+msgid "Show Previous wallpaper"
+msgstr "Önceki Duvar Kağıdını Göster"
+
+#: ../variety/VarietyOptionParser.py:130
+msgid "Show Next wallpaper, skipping the forward history"
+msgstr "İlerleme geçmişini atlayarak Sonraki duvar kağıdını göster"
+
+#: ../variety/VarietyOptionParser.py:139
+msgid ""
+"Move current wallpaper to Trash. Used only when the application is already "
+"running."
+msgstr ""
+"Geçerli duvar kağıdını Çöpe taşı. Sadece uygulama zaten çalışıyorsa "
+"kullanılır."
+
+#: ../variety/VarietyOptionParser.py:149
+msgid ""
+"Copy current wallpaper to Favorites. Used only when the application is "
+"already running."
+msgstr ""
+"Geçerli duvar kağıdını Sık Kullanılanlara kopyala. Sadece uygulama zaten "
+"çalışıyorsa kullanılır."
+
+#: ../variety/VarietyOptionParser.py:158
+msgid ""
+"Move current wallpaper to Favorites. Used only when the application is "
+"already running."
+msgstr ""
+"Geçerli duvar kağıdını Sık Kullanılanlara taşı. Sadece uygulama zaten "
+"çalışıyorsa kullanılır."
+
+#: ../variety/VarietyOptionParser.py:163
+msgid "Pause on current image"
+msgstr "Geçerli resimde durakla"
+
+#: ../variety/VarietyOptionParser.py:167
+msgid "Resume regular image changes"
+msgstr "Düzenli resim değişikliklerine devam et"
+
+#: ../variety/VarietyOptionParser.py:174
+msgid "Toggle Pause/Resume state"
+msgstr "Durdurma/Devam Geçişi durumu"
+
+#: ../variety/VarietyOptionParser.py:181
+msgid "Toggle \"Show Without Effects\" for current image"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:185
+msgid "Show Next quote"
+msgstr "Sonraki alıntıyı göster"
+
+#: ../variety/VarietyOptionParser.py:192
+msgid "Show Previous quote"
+msgstr "Önceki alıntıyı göster"
+
+#: ../variety/VarietyOptionParser.py:199
+msgid "Show Next quote, skipping the forward history"
+msgstr "İlerleme geçmişini atlayarak Sonraki alıntıyı göster"
+
+#: ../variety/VarietyOptionParser.py:206
+msgid "Toggle Quotes Pause/Resume state"
+msgstr "Alıntıların Geçişini Durdur/Devam durumu"
+
+#: ../variety/VarietyOptionParser.py:213
+msgid "Save the current quote to Favorites"
+msgstr "Geçerli alıntıyı Sık Kullanılanlara kaydet"
+
+#: ../variety/VarietyOptionParser.py:217
+msgid "Toggle History display"
+msgstr "Tarih görünümünü değiştir"
+
+#: ../variety/VarietyOptionParser.py:224
+msgid "Toggle Recent Downloads display"
+msgstr "Son İndirilenler ekranını değiştir"
+
+#: ../variety/VarietyOptionParser.py:232
+msgid "Show Preferences dialog"
+msgstr "Tercihler iletişim kutusunu göster"
+
+#: ../variety/VarietyOptionParser.py:241
+msgid ""
+"Show manual wallpaper selector - the thumbnail bar filled with images from "
+"the active image sources"
+msgstr ""
+"Elle duvar kağıdı seçiciyi göster - etkin resim kaynaklarından görüntülerle "
+"dolu küçük resim çubuğu"
+
+#: ../variety/VarietyOptionParser.py:251
+msgid ""
+"Sets and applies an option. The option names are the same that are used in "
+"Variety's config file ~/.config/variety/variety.conf. Multiple options can "
+"be set in a single command. Example: 'variety --set-option icon Dark --set-"
+"option clock_enabled True'. USE WITH CAUTION: You are changing the settings "
+"file directly in an unguarded way."
+msgstr ""
+"Bir seçenek belirler ve uygular. Seçenek isimleri Variety'nin yapılandırma "
+"dosyası ~/.config/variety/variety.conf'da kullanılanla aynıdır. Tek bir "
+"komutta çoklu seçenekler ayarlanabilir. Örnek: 'variety --set-option icon "
+"Dark --set-option clock_enabled True'. DİKKATLİ KULLAN: Ayar dosyasını "
+"doğrudan korumasız bir şekilde değiştiriyorsunuz."
+
+#: ../variety/VarietyOptionParser.py:264
+msgid "options --next/--fast-forward and --previous are mutually exclusive"
+msgstr ""
+"seçenekler --next/--fast-forward ve --previous karşılıklı olarak "
+"ayrıcalıklıdır"
+
+#: ../variety/VarietyOptionParser.py:267
+msgid "options --trash and --favorite are mutually exclusive"
+msgstr "seçenekler --trash ve --favorite karşılıklı olarak ayrıcalıklıdır"
+
+#: ../variety/VarietyOptionParser.py:270
+msgid "options --pause and --resume are mutually exclusive"
+msgstr "seçenekler --pause ve --resume karşılıklı olarak ayrıcalıklıdır"
+
+#: ../variety/VarietyOptionParser.py:275
+msgid ""
+"options --quotes-next/--quotes-fast-forward and --quotes-previous are "
+"mutually exclusive"
+msgstr ""
+"--quotes-next/--quotes-fast-forward ve --quotes-previous seçenekleri "
+"birbirini dışlar"
+
+#: ../variety/VarietyWindow.py:725 ../variety/VarietyWindow.py:902
+#: ../variety/VarietyWindow.py:2883
+msgid "Already in Favorites"
+msgstr "Zaten Sık Kullanılanlarda"
+
+#: ../variety/VarietyWindow.py:762
+#, python-format
+msgid "Source: %s"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:828
+msgid "Unknown"
+msgstr "Bilinmeyen"
+
+#: ../variety/VarietyWindow.py:850
+#, python-format
+msgid "Author: %s"
+msgstr "Yazar: %s"
+
+#: ../variety/VarietyWindow.py:875 ../variety/VarietyWindow.py:897
+msgid "Resume regular changes"
+msgstr "Düzenli değişiklikleri devam ettir"
+
+#: ../variety/VarietyWindow.py:1048
+msgid "Filtering too strict?"
+msgstr "Süzme çok mu katı?"
+
+#: ../variety/VarietyWindow.py:1049
+msgid ""
+"Variety is finding too few images that match your image filtering criteria"
+msgstr "Variety, resim süzme ölçütlerinize uyan çok az resim buluyor"
+
+#: ../variety/VarietyWindow.py:1638
+msgid "Please add more image sources or wait for some downloads"
+msgstr ""
+"Lütfen daha fazla resim kaynağı ekleyin yada bazı indirmeleri bekleyin"
+
+#: ../variety/VarietyWindow.py:1640
+msgid "Please add more image sources"
+msgstr "Lütfen daha fazla resim kaynağı ekleyin"
+
+#: ../variety/VarietyWindow.py:1641
+msgid "No more wallpapers"
+msgstr "Daha fazla duvar kağıdı yok"
+
+#: ../variety/VarietyWindow.py:1910
+msgid "Current wallpaper is not in the image sources"
+msgstr "Geçerli duvar kağıdı resim kaynaklarında değil"
+
+#: ../variety/VarietyWindow.py:1943
+#, python-format
+msgid ""
+"Could not move to %s. You probably don't have permissions to move this file."
+msgstr ""
+"%s konumuna taşınamadı. Büyük olasılıkla bu dosyayı taşımak için izinleriniz"
+" yok."
+
+#: ../variety/VarietyWindow.py:1950
+#, python-format
+msgid ""
+"Could not copy to %s. You probably don't have permissions to copy this file."
+msgstr ""
+"%s konumuna kopyalanamadı. Büyük olasılıkla bu dosyayı kopyalamak için "
+"izniniz yok."
+
+#: ../variety/VarietyWindow.py:1975 ../variety/VarietyWindow.py:1998
+msgid "Cannot delete"
+msgstr "Silinemedi"
+
+#: ../variety/VarietyWindow.py:1976
+#, python-format
+msgid "You don't have permissions to delete %s to Trash."
+msgstr "%s dosyasını çöp kutusuna göndermek için izniniz yok."
+
+#: ../variety/VarietyWindow.py:1999
+msgid "Deleting to trash failed, check variety.log for more information."
+msgstr ""
+"Çöpe gönderme başarısız, daha fazla bilgi için variety.log dosyasını kontrol"
+" edin."
+
+#: ../variety/VarietyWindow.py:2325
+msgid ""
+"I will open an editor with the config file and apply the changes after you "
+"save and close the editor."
+msgstr ""
+"Yapılandırma dosyasıyla bir editör açacağım ve sen değişiklikleri kaydedip "
+"kapattıktan sonra değişiklikleri uygulayacağım."
+
+#: ../variety/VarietyWindow.py:2490
+msgid "Added to queue"
+msgstr "Sıraya eklendi"
+
+#: ../variety/VarietyWindow.py:2491 ../variety/VarietyWindow.py:2504
+msgid "Press Next to see it"
+msgstr "Görmek için İleri'ye basın"
+
+#: ../variety/VarietyWindow.py:2503
+msgid "Fetched"
+msgstr "Getirildi"
+
+#: ../variety/VarietyWindow.py:2554
+msgid "Unsupported source type"
+msgstr "Desteklenmeyen kaynak türü"
+
+#: ../variety/VarietyWindow.py:2555 ../variety/VarietyWindow.py:2603
+msgid "Are you running the most recent version of Variety?"
+msgstr "Variety'nin en son sürümünü mü kullanıyorsunuz?"
+
+#: ../variety/VarietyWindow.py:2565
+msgid "New image source added"
+msgstr "Yeni resim kaynağı eklendi"
+
+#: ../variety/VarietyWindow.py:2567
+msgid "Image source already exists, enabling it"
+msgstr "Resim kaynağı zaten var, onu etkinleştirin"
+
+#: ../variety/VarietyWindow.py:2593
+msgid "Fetched and applied"
+msgstr "Getirildi ve uygulandı"
+
+#: ../variety/VarietyWindow.py:2598
+msgid "It works!"
+msgstr "İşe yarıyor!"
+
+#: ../variety/VarietyWindow.py:2598
+msgid "Yay, Variety links work. Great!"
+msgstr "Variety bağlantıları çalışıyor. Harika!"
+
+#: ../variety/VarietyWindow.py:2602
+msgid "Unsupported command"
+msgstr "Desteklenmeyen komut"
+
+#: ../variety/VarietyWindow.py:2607
+msgid "Could not process the given variety:// URL"
+msgstr "Verilen variety:// URL işlenemedi"
+
+#: ../variety/VarietyWindow.py:2608
+msgid "Run with logging enabled to see details"
+msgstr "Ayrıntıları görmek için günlüğe kaydetme ile çalıştır"
+
+#: ../variety/VarietyWindow.py:2970
+msgid "Variety: New desktop entry"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2972
+msgid ""
+"We created a new desktop entry in ~/.local/share/applications to run Variety"
+" with profile \"{}\". Find it in the application launcher."
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2997
+msgid "Variety: Created autostart desktop entry"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2999
+msgid ""
+"We created a new desktop entry in ~/.config/autostart. Variety should start "
+"automatically on next login."
+msgstr ""
+
+#: ../variety/VarietyWindow.py:3006
+msgid "Could not create autostart entry"
+msgstr "Otomatik başlatma girişi oluşturulamadı"
+
+#: ../variety/VarietyWindow.py:3008
+msgid ""
+"An error occurred while creating the autostart desktop entry\n"
+"Please run from a terminal with the -v flag and try again."
+msgstr ""
+"Otomatik başlatma masaüstü girişi oluşturulurken bir hata oluştu\n"
+"Lütfen bir terminalden -v bayrağıyla çalıştırın ve tekrar deneyin."
+
+#: ../variety/VarietyWindow.py:3073
+msgid "No images"
+msgstr "Resim yok"
+
+#: ../variety/VarietyWindow.py:3073
+msgid "There are no images in the slideshow folders"
+msgstr "Slayt gösterisi dizinlerinde resim yok"
+
+#: ../data/ui/AboutVarietyDialog.ui:9
+msgid "About Variety"
+msgstr "Variety Hakkında"
+
+#: ../data/ui/AboutVarietyDialog.ui:14
+msgid "Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors"
+msgstr ""
+
+#: ../data/ui/AboutVarietyDialog.ui:15
+msgid "An automatic wallpaper changer, downloader and manager."
+msgstr "Otomatik bir duvar kağıdı değiştirici, indirici ve yönetici."
+
+#: ../data/ui/AboutVarietyDialog.ui:17
+msgid "https://github.com/varietywalls/variety"
+msgstr ""
+
+#: ../data/ui/AboutVarietyDialog.ui:18
+msgid ""
+"# Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors\n"
+"# This program is free software: you can redistribute it and/or modify it\n"
+"# under the terms of the GNU General Public License version 3, as published\n"
+"# by the Free Software Foundation.\n"
+"#\n"
+"# This program is distributed in the hope that it will be useful, but\n"
+"# WITHOUT ANY WARRANTY; without even the implied warranties of\n"
+"# MERCHANTABILITY, SATISFACTORY QUALITY, or FITNESS FOR A PARTICULAR\n"
+"# PURPOSE.  See the GNU General Public License for more details.\n"
+"#\n"
+"# You should have received a copy of the GNU General Public License along\n"
+"# with this program.  If not, see <http://www.gnu.org/licenses/>.\n"
+msgstr ""
+
+#: ../data/ui/AddConfigurableDialog.ui:160
+msgid "Just a moment to check for images"
+msgstr ""
+
+#: ../data/ui/AddConfigurableDialog.ui:187 ../data/ui/AddFlickrDialog.ui:360
+msgid "  "
+msgstr ""
+
+#: ../data/ui/AddFlickrDialog.ui:9
+msgid "Variety - add Flickr as an image source"
+msgstr "Variety - Flickr'ı bir resim kaynağı olarak ekle"
+
+#: ../data/ui/AddFlickrDialog.ui:101
+msgid ""
+"Please specify the <a href=\"http://flickr.com\">Flickr</a> search criteria."
+" Photos that match all of the chosen criteria will be downloaded. Leave "
+"unneeded criteria empty."
+msgstr ""
+"Lütfen <a href=\"http://flickr.com\">Flickr</a> arama kriterlerini belirtin."
+" Seçilen kriterlerin hepsine uyan fotoğraflar indirilecektir. Gereksiz "
+"kriterleri boş bırakın."
+
+#: ../data/ui/AddFlickrDialog.ui:124
+#: ../data/ui/PreferencesVarietyDialog.ui:1440
+msgid "Tags: "
+msgstr "Etiketler: "
+
+#: ../data/ui/AddFlickrDialog.ui:155
+msgid ""
+"A comma-separated list of tags. A photo has to contain all of them simultaneosly in order to match.\n"
+"Example: yellow,car"
+msgstr ""
+"Virgülle ayrılmış bir etiket listesi. Bir fotoğrafın eşleşmesi için hepsini aynı anda içermesi gerekir.\n"
+"Örnek: sarı,araba"
+
+#: ../data/ui/AddFlickrDialog.ui:171
+msgid "User: "
+msgstr "Kullanıcı: "
+
+#: ../data/ui/AddFlickrDialog.ui:202
+msgid ""
+"Please insert the URL to the user's photostream or to one of their photos.\n"
+"Example: <a href=\"http://www.flickr.com/photos/peter-levi/\">http://www.flickr.com/photos/peter-levi/</a>"
+msgstr ""
+"Lütfen URL'yi kullanıcının fotoğraf akışına veya fotoğraflarından birine ekleyin.\n"
+"Örnek: <a href=\"http://www.flickr.com/photos/peter-levi/\">http://www.flickr.com/photos/peter-levi/</a>"
+
+#: ../data/ui/AddFlickrDialog.ui:218
+msgid "Group: "
+msgstr "Grup: "
+
+#: ../data/ui/AddFlickrDialog.ui:248
+msgid ""
+"Please insert the group's URL.\n"
+"Example: <a href=\"http://www.flickr.com/groups/wallpapers/\">http://www.flickr.com/groups/wallpapers/</a>"
+msgstr ""
+"Lütfen grubun URL'sini ekleyin.\n"
+"Örnek: <a href=\"http://www.flickr.com/groups/wallpapers/\">http://www.flickr.com/groups/wallpapers/</a>"
+
+#: ../data/ui/AddFlickrDialog.ui:264
+msgid "Text:"
+msgstr "Metin:"
+
+#: ../data/ui/AddFlickrDialog.ui:295
+msgid ""
+"Free text search in photos' titles, descriptions and tags. Exclude terms by prepending them with -.\n"
+"Example: apple -pie"
+msgstr ""
+"Fotoğrafların başlıklarında, açıklamalarında ve etiketlerinde serbest metin araması. Şartları - ile hazırlayarak hariç tutun.\n"
+"Örnek: apple -pie"
+
+#: ../data/ui/AddFlickrDialog.ui:334
+msgid "Just a moment to check this search"
+msgstr "Bu aramayı kontrol etmek için sadece bir dakika"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:8
+#: ../data/ui/EditFavoriteOperationsDialog.ui:91
+msgid "Copy to Favorites vs. Move to Favorites"
+msgstr "Sık Kullanılanlara Kopyala vs. Sık Kullanılanlara Taşı"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:24
+msgid "Reset to Default"
+msgstr "Varsayılana Sıfırla"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:110
+msgid ""
+"Select whether your prefer 'Copy to Favorites' or 'Move to Favorites' in the"
+" menu depending on the image location:"
+msgstr ""
+"Görüntü konumuna bağlı olarak, menüden 'Sık Kullanılanlara Kopyala' veya'Sık"
+" Kullanılanlara Taşı' tercihinizi seçin:"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:155
+msgid ""
+"Please enter one entry per line, each entry in the form <Folder>:<Copy, Move or Both>, where Folder can be Downloaded, Fetched, Others or a specific folder path.\n"
+"Order is important. When an image is shown, the first folder in this list which contains the image will determine which operations will be shown in Variety's menu. 'Others' matches any file and should be last in the list.\n"
+"\n"
+"Example:\n"
+"\tDownloaded:Copy\n"
+"\tFetched:Move\n"
+"\t/pics/RandomImages:Move\n"
+"\t/pics/OrganizedAlbums:Copy\n"
+"\tOthers:Both"
+msgstr ""
+"Lütfen her satır başına bir giriş, <Dizin>:<Kopyala, Taşı veyaHer İkisi>, Dizinin İndirilebileceği, Getirilen, Diğerleri veya belirli birdizin yolunun bulunduğu bir biçimde giriş girin.\n"
+"Düzen önemlidir. Bir resim gösterildiğinde, bu listedeki görüntüyü içeren ilk dizin Variety'nin menüsünde hangi işlemlerin gösterileceğini belirler. 'Diğerleri' herhangi bir dosyayla eşleşir ve listede sonuncu olmalıdır.\n"
+"\n"
+"Örnek:\n"
+"\tİndirilenler:Kopyala\n"
+"\tGetirilenler:Taşı\n"
+"\t/resimler/RastgeleResimler:Taşı\n"
+"\t/resimler/DüzenlenmişAlbümler:Kopyala\n"
+"\tDiğerleri:Her ikiside"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:24
+msgid "seconds"
+msgstr "saniye"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:28
+#: ../data/ui/PreferencesVarietyDialog.ui:50
+msgid "minutes"
+msgstr "dakika"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:32
+#: ../data/ui/PreferencesVarietyDialog.ui:54
+msgid "hours"
+msgstr "saat"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:36
+#: ../data/ui/PreferencesVarietyDialog.ui:58
+msgid "days"
+msgstr "gün"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:196
+#: ../data/ui/PreferencesVarietyDialog.ui:672
+msgid "General"
+msgstr "Genel"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:209
+msgid "Start Variety when the computer starts"
+msgstr "Bilgisayar başladığında Variety'i başlat"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:236
+msgid "Change wallpaper every "
+msgstr "Her duvar kağıdını değiştir "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:257
+#: ../data/ui/PreferencesVarietyDialog.ui:258
+#: ../data/ui/PreferencesVarietyDialog.ui:275
+#: ../data/ui/PreferencesVarietyDialog.ui:276
+msgid "Minimum interval is 5 seconds"
+msgstr "En az aralık 5 saniyedir"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:303
+msgid "Change wallpaper on start"
+msgstr "Başlangıçta duvar kağıdını değiştir"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:390
+msgid "Enabled"
+msgstr "Etkin"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:401
+msgid "Type"
+msgstr "Tür"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:412
+msgid "Location"
+msgstr "Konum"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:448
+msgid "_Add..."
+msgstr "_Ekle..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:454
+#: ../data/ui/PreferencesVarietyDialog.ui:455
+msgid "Add images, folders or online image sources"
+msgstr "Resimler, dizinler veya çevrimiçi resim kaynakları ekle"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:467
+msgid "_Open Folder"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:472
+#: ../data/ui/PreferencesVarietyDialog.ui:473
+#: ../data/ui/PreferencesVarietyDialog.ui:491
+#: ../data/ui/PreferencesVarietyDialog.ui:492
+msgid "Edit the selected source"
+msgstr "Seçilen kaynağı düzenle"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:486
+msgid "_Edit..."
+msgstr "_Düzenle..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:505
+msgid "_Remove..."
+msgstr "_Kaldır..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:511
+#: ../data/ui/PreferencesVarietyDialog.ui:512
+msgid "Remove selected image sources"
+msgstr "Seçilen resim kaynaklarını kaldır"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:525
+msgid "_Use"
+msgstr "_Kullan"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:530
+#: ../data/ui/PreferencesVarietyDialog.ui:531
+msgid "Enable the selected sources and disable all others"
+msgstr "Seçilen kaynakları etkinleştir ve diğerlerini devre dışı bırak"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:582
+msgid "Favorites"
+msgstr "Sık Kullanılanlar"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:606
+msgid "Copy favorite wallpapers to "
+msgstr "Sık kullanılan duvar kağıtlarını kopyala "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:691
+msgid "Filters"
+msgstr "Süzgeçler"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:716
+msgid ""
+"Randomly apply these filters to the displayed wallpapers (thanks to the "
+"wonderful ImageMagick):"
+msgstr ""
+"Bu süzgeçleri görüntülenen duvar kağıtlarına rastgele uygulayın (harika "
+"ImageMagick'e teşekkürler):"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:788
+msgid "Quotes"
+msgstr "Alıntılar"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:801
+msgid "Show random wise quotes on the desktop"
+msgstr "Masaüstünde rastgele akıllı alıntıları göster"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:840
+msgid "Text color: "
+msgstr "Metin rengi: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:869
+msgid "Text font: "
+msgstr "Metin yazı tipi: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:913
+msgid "Backdrop color: "
+msgstr "Zemin rengi: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:941
+msgid "Backdrop opacity: "
+msgstr "Zemin matlığı: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:955
+msgid " Transparent"
+msgstr " Saydam"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:986
+msgid "Opaque"
+msgstr "Mat"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1004
+msgid "Draw a text shadow"
+msgstr "Metin gölgesi çiz"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1028
+#: ../data/ui/PreferencesVarietyDialog.ui:1777
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1059
+msgid "Quotes area width: "
+msgstr "Alıntıların alan genişliği: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1073
+msgid "Narrow "
+msgstr "Dar "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1104
+msgid "Wide"
+msgstr "Geniş"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1128
+msgid "Horizontal position: "
+msgstr "Yatay konum: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1142
+msgid "Left "
+msgstr "Sol "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1197
+msgid "Vertical position: "
+msgstr "Dikey konum: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1211
+msgid "Top "
+msgstr "Üst "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1264
+msgid "Placement"
+msgstr "Yerleştirme"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1298
+msgid "Show quotes from these sources: "
+msgstr "Bu kaynaklardan alıntıları göster: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1372
+msgid ""
+"<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>More "
+"plugins</a></small>"
+msgstr ""
+"<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>Daha fazla "
+"eklenti</a></small>"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1391
+msgid "Show only these tags and authors. Leave empty to show random quotes."
+msgstr ""
+"Sadece bu etiketleri ve yazarları göster. Rastgele alıntıları göstermek için"
+" boş bırakın."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1453
+msgid "Example: funny, inspirational"
+msgstr "Örnek: komik, ilham verici"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1466
+msgid "Example: Albert Einstein, Voltaire"
+msgstr "Örnek: Albert Einstein, Voltaire"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1479
+msgid "Authors: "
+msgstr "Yazarlar: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1500
+msgid "Sources and filtering"
+msgstr "Kaynaklar ve süzme"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1526
+msgid "Change quote every "
+msgstr "Her alıntıyı değiştir "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1547
+#: ../data/ui/PreferencesVarietyDialog.ui:1548
+#: ../data/ui/PreferencesVarietyDialog.ui:1565
+#: ../data/ui/PreferencesVarietyDialog.ui:1566
+msgid "Minimum interval is 10 seconds"
+msgstr "En az aralık 10 saniyedir"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1593
+msgid "Regular change"
+msgstr "Düzenli değişim"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1622
+msgid "Clock"
+msgstr "Saat"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1635
+msgid ""
+"Show a nice big digital clock on the desktop, displaying the current time "
+"and date"
+msgstr ""
+"Masaüstünde şu anki saati ve tarihi gösteren güzel bir dijital saat göster"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1640
+msgid ""
+"To configure the clock's appearance edit the clock_filter property in "
+"Variety's settings file (~/.config/variety/variety.conf). Use the comments "
+"in ~/.config/variety/variety_latest_default.conf as a guide."
+msgstr ""
+"Saatin görünümünü yapılandırmak için Variety'nin ayarlar dosyasındaki "
+"clock_filter özelliğini düzenleyin (~/.config/variety/variety.conf). "
+"~/.config/variety/variety_latest_default.conf dosyasındaki yorumları kılavuz"
+" olarak kullanın."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1676
+msgid "Clock font: "
+msgstr "Saat yazı tipi: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1719
+msgid "Date font: "
+msgstr "Tarih yazı tipi: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1760
+msgid ""
+"These don't work? <a "
+"href=\"https://answers.launchpad.net/variety/+faq/2138\">Read here</a>. How "
+"to further configure the clock? <a "
+"href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">Read "
+"here</a>."
+msgstr ""
+"Bunlar çalışmıyor mu? <a "
+"href=\"https://answers.launchpad.net/variety/+faq/2138\">Burayı oku</a>. "
+"Saat nasıl yapılandırılır? <a href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">Burayı okuyun</a>."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1803
+msgid "Effects"
+msgstr "Etkiler"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1831
+msgid "Images for slideshow"
+msgstr "Slayt gösterisi için resimler"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1853
+msgid "Favorite images"
+msgstr "Sık kullanılan resimler"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1872
+msgid "Images in all enabled image sources"
+msgstr "Tüm etkin resim kaynaklarındaki resimler"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1890
+msgid "All images in the Downloads folder"
+msgstr "İndirilenler dizinindeki tüm resimler"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1915
+msgid "Custom folder (includes images in subfolders) "
+msgstr "Özel dizin (alt dizinlerdeki görüntüleri içerir) "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1977
+msgid "Order of images in slideshow "
+msgstr "Slayt gösterisindeki resimlerin sırası "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1991
+msgid "Random"
+msgstr "Rastgele"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1992
+msgid "By name, A to Z"
+msgstr "A'dan Z'ye isimle"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1993
+msgid "By name, Z to A"
+msgstr "Z'den A'ya isimle"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1994
+msgid "By date, oldest first"
+msgstr "En eski tarihle"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1995
+msgid "By date, newest first"
+msgstr "En yeni tarihle"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2027
+msgid "Screen"
+msgstr "Ekran"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2052
+msgid "Run on monitor"
+msgstr "Monitörde çalıştır"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2088
+msgid "Window mode for the slideshow "
+msgstr "Slayt gösterisi için pencere modu "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2102
+msgid "Fullscreen"
+msgstr "Tam ekran"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2103
+msgid "Desktop (stays below other windows)"
+msgstr "Masaüstü (diğer pencerelerin altında kalır)"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2104
+msgid "Maximized window"
+msgstr "Büyütülen pencere"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2105
+msgid "Normal window"
+msgstr "Normal pencere"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2150
+msgid "Dynamics"
+msgstr "Dinamik"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2177
+msgid "Interval between image changes "
+msgstr "Görüntü değişiklikleri arasındaki mesafe "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2206
+msgid " seconds"
+msgstr " saniye"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2235
+msgid "Quick fade "
+msgstr "Hızlı solma "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2265
+msgid "Slow fade"
+msgstr "Yavaş solma"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2289
+msgid "Less zoom"
+msgstr "Daha az yakınlaştırma"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2318
+msgid "More zoom"
+msgstr "Daha fazla yakınlaştırma"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2342
+msgid "Less pan"
+msgstr "Daha az göster"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2371
+msgid "More pan"
+msgstr "Daha fazla göster"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2395
+msgid "Reset to defaults"
+msgstr "Varsayılana sıfırla"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2429
+msgid "Changes on this page take effect after the slideshow is restarted"
+msgstr ""
+"Slayt gösterisi yeniden başlatıldıktan sonra bu sayfadaki değişiklikler "
+"etkili olur"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2442
+msgid "Start slideshow now"
+msgstr "Slay gösterisini şimdi başlat"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2470
+msgid "Slideshow"
+msgstr "Slayt gösterisi"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2497
+msgid "Fetch folder"
+msgstr "Dizini getir"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2520
+msgid "Save manually downloaded wallpapers to "
+msgstr "Elle indirilen duvar kağıtlarını kaydet "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2574
+msgid "Drag and drop"
+msgstr "Sürükle ve bırak"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2594
+msgid ""
+"Variety's icon in the launcher serves as a drop target. Drop any image URL or file on it and it will be saved to your fetch folder. You can then press Next to see it on your desktop.\n"
+"To show the icon in the launcher choose About or Preferences. You may wish to lock it there for easy drag-and-drop access."
+msgstr ""
+"Variety'nin simgesi başlatıcıda bir bırakma hedefi olarak hizmet veriyor. Üzerine herhangi bir resim URL'sini veya dosyayı bırakın ve getirme dizinine kaydedilecektir. Daha sonra düğmesine basabilirsiniz. Masaüstünüzde görmek için ilerleyin.\n"
+"Başlatıcıdaki simgeyi göstermek için Hakkında veya Tercihler'i seçin. Kolay sürükle-bırak erişimi için orada kilitlemek isteyebilirsiniz."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2628
+msgid "Clipboard monitoring"
+msgstr "Pano izleme"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2641
+msgid "Monitor clipboard for image URLs and fetch them"
+msgstr "Resim URL'leri için panoya göz atın ve onları getirin"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2663
+msgid "But fetch only when the URL host is one of these:"
+msgstr "Ancak, yalnızca URL sunucusu bunlardan biri olduğunda getir:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2728
+msgid "Manual downloading"
+msgstr "Elle indirme"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2748
+msgid "When possible use images that:"
+msgstr "Mümkün olduğunda görüntüleri kullanın:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2784
+msgid "Have landscape orientation"
+msgstr "Manzara yönlendirmesi var"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2809
+msgid "Are big at least "
+msgstr "En azından büyükler "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2831
+msgid "50"
+msgstr "50"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2832
+msgid "80"
+msgstr "80"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2833
+msgid "100"
+msgstr "100"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2848
+msgid "% of the screen resolution"
+msgstr "Ekran çözünürlüğünün yüzdesi"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2882
+msgid "Color"
+msgstr "Renk"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2901
+msgid "Are dark or light:"
+msgstr "Koyu veya aydınlık:"
+
+#. Color option - images that are dark or light
+#: ../data/ui/PreferencesVarietyDialog.ui:2923
+msgctxt "Color option - images that are dark or light"
+msgid "Dark"
+msgstr "Koyu"
+
+#. Color option - images that are dark or light
+#: ../data/ui/PreferencesVarietyDialog.ui:2924
+msgctxt "Color option - images that are dark or light"
+msgid "Light"
+msgstr "Aydınlık"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2949
+msgid "Contain this color: "
+msgstr "Bu rengi içerir: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2985
+msgid "(Takes effect after some initial searching)"
+msgstr "(İlk aramadan sonra etkili olur)"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3024
+msgid "Rating"
+msgstr "Değerlendirme"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3041
+msgid "Have EXIF rating at least "
+msgstr "En az EXIF değerlendirmesi var "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3064
+msgid "1"
+msgstr "1"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3065
+msgid "2"
+msgstr "2"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3066
+msgid "3"
+msgstr "3"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3067
+msgid "4"
+msgstr "4"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3068
+msgid "5"
+msgstr "5"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3104
+msgid "Color and size"
+msgstr "Renk ve boyut"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3131
+msgid "Indicator Icon"
+msgstr "Gösterge Simgesi"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3154
+msgid "Indicator icon:"
+msgstr "Gösterge simgesi:"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3170
+msgctxt "Icon option"
+msgid "Light"
+msgstr "Aydınlık"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3171
+msgctxt "Icon option"
+msgid "Dark"
+msgstr "Koyu"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3172
+msgctxt "Icon option"
+msgid "Number 1"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3173
+msgctxt "Icon option"
+msgid "Number 2"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3174
+msgctxt "Icon option"
+msgid "Number 3"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3175
+msgctxt "Icon option"
+msgid "Number 4"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3176
+msgctxt "Icon option"
+msgid "Use current wallpaper"
+msgstr "Geçerli duvar kağıdını kullan"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3177
+msgctxt "Icon option"
+msgid "Custom image..."
+msgstr "Özel resim..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3178
+msgctxt "Icon option"
+msgid "None"
+msgstr "Yok"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3195
+msgid "Select an icon"
+msgstr "Bir simge seç"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3219
+msgid ""
+"When the icon is hidden, Variety can be controlled from the command line, or"
+" from the launcher quicklist. Run \"variety --help\" to see all available "
+"commands."
+msgstr ""
+"Simge gizlendiğinde, Variety komut satırından veya başlatıcı hızlı "
+"listesinden kontrol edilebilir. Kullanılabilir tüm komutları görmek için "
+"\"variety --help\" komutunu çalıştırın."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3249
+msgid "Favorites Operations"
+msgstr "Sık Kullanılanlar İşlemleri"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3272
+msgid "Favorites operations to show in main menu:"
+msgstr "Ana menüde gösterilecek sık kullanılan işlemler:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3288
+msgid "Copy to Favorites"
+msgstr "Sık kullanılanlara kopyala"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3290
+msgid "Both Copy and Move"
+msgstr "Hem Kopyala hem de Taşı"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3291
+msgid "Depends on folder..."
+msgstr "Dizine bağlı ..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3348
+msgid "Login Screen Support"
+msgstr "Giriş Ekranı Desteği"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3370
+msgid ""
+"Make sure the wallpapers set by Variety will be used on the login screen"
+msgstr ""
+"Variety tarafından ayarlanan duvar kağıtlarının giriş ekranında "
+"kullanılacağından emin olun"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3394
+msgid ""
+"<b>Privacy warning:</b> To show your wallpaper LightDM needs read "
+"permissions over the image. With this option on, Variety will copy the "
+"wallpapers to a public folder and change their permissions to make them "
+"readable by all. By default, the folder is ~/Pictures if your home folder in"
+" not encrypted, and /usr/share/backgrounds if it is. Please use with care on"
+" multiuser systems."
+msgstr ""
+"<b>Gizlilik uyarısı:</b> Duvar kağıdınızı göstermek için LightDM görüntü "
+"üzerinde okuma izinlerine ihtiyaç duyar. Bu seçenek açık olduğunda, Variety "
+"duvar kağıtlarını herkese açık bir dizine kopyalar ve herkes tarafından "
+"okunabilir hale getirmek için izinlerini değiştirir. Varsayılan olarak, "
+"dizin, ev dizininiz şifrelenmemişse ve /usr/share/backgrounds ise ~/Pictures"
+" dizinidir. Çok kullanıcılı sistemlerde dikkatli kullanın."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3416
+msgid "Copy wallpaper image files to this folder: "
+msgstr "Duvar kağıdı görüntü dosyalarını bu dizine kopyalayın: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3443
+msgid "Reset to default"
+msgstr "Varsayılana sıfırla"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3458
+msgid "Still doesn't work?"
+msgstr "Hala çalışmıyor mu?"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3488
+msgid ""
+"It seems your home folder is encrypted, so using folders inside it will not "
+"work."
+msgstr ""
+"Ev dizininiz şifreli görünüyor, bu yüzden içindeki dizinleri kullanmak işe "
+"yaramayacak."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3509
+msgid "You don't have write permissions for this folder."
+msgstr "Bu dizin için yazma izniniz yok."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3526
+msgid "Permissions do not allow LightDM to read files from this folder."
+msgstr "İzinler, LightDM'nin bu dizindeki dosyaları okumasına izin vermez."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3543
+msgid ""
+"Variety can adjust the permissions, but you will have to provide superuser "
+"privileges."
+msgstr ""
+"Variety izinleri ayarlayabilir, ancak süper kullanıcı ayrıcalıkları vermeniz"
+" gerekir."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3600
+msgid "Customize"
+msgstr "Özelleştirme"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3619
+#: ../data/ui/PreferencesVarietyDialog.ui:3865
+msgid "Tips and tricks"
+msgstr "Ipuçları ve Püf noktaları"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3667
+msgid "Recent changes"
+msgstr "Son değişiklikler"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3719
+msgid "Visit website"
+msgstr "Siteyi ziyaret et"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3754
+msgid "Report a bug or request a feature"
+msgstr "Bir hatayı bildirin veya bir özellik isteyin"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3788
+msgid "Send feedback"
+msgstr "Geribildirim gönder"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3821
+#: ../data/ui/PreferencesVarietyDialog.ui:3885
+msgid "Donate to Variety"
+msgstr "Variety'e bağış yap"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3833
+#: ../data/ui/PreferencesVarietyDialog.ui:3919
+msgid "Donate via PayPal"
+msgstr "PayPal ile bağış yapın"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3903
+msgid ""
+"I am developing Variety in my spare time, which usually means the late hours after my kids go to bed. Any amount you donate will be appreciated. It will show me Variety is valued by you - the users - and will motivate me to continue working actively on it.\n"
+"\n"
+"Thank you,\n"
+"Peter Levi"
+msgstr ""
+"Boş zamanlarımda Variety'yi geliştiriyorum, bu da genellikle çocuklarımın yatağına gittiği geç saatler anlamına geliyor. Bağışladığınız herhangi bir miktar takdir edilecek. Bu bana Variety'nin sizin tarafınızdan - kullanıcılar - değer verildiğini gösterecek ve aktif olarak çalışmaya devam etmem için beni motive edecek.\n"
+"\n"
+"Teşekkür ederim,\n"
+"Peter Levi"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3951
+msgid "To donate in Bitcoin, please send to this wallet:"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3964
+msgid "bc1qgxlvmwe2pj5lvku6vm53edes3q7c3ykta7xyu4"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:14
+msgid "Variety - Privacy Notice"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:45
+msgid "Reject and Quit"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:58
+msgid "Accept and Continue"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:97
+msgid "<span font=\"15\" weight=\"bold\">Privacy Notice</span>"
+msgstr ""
+
+#. Main text for the Privacy Notice dialog
+#: ../data/ui/PrivacyNoticeDialog.ui:124
+msgid ""
+"Before we start, here are some things you need to be aware of and agree to:\n"
+"\n"
+"<b>Variety is an open-source application, provided as is, without any warranties</b>. By using it, you agree to the terms and conditions of the <a href=\"https://www.gnu.org/licenses/gpl-3.0.en.html\">GNU GPLv3 license</a> under which it is distributed.  \n"
+"\n"
+"<b>Variety is an internet-connected application.</b> With default settings, Variety downloads images from the internet. Web servers it downloads from may collect information about your device, like IP address. Variety does not send any personally identifiable information. By using Variety, you accept its use of internet connectivity. Note that all online image sources can be disabled. \n"
+"\n"
+"<b>Variety fetches and applies rate limiting settings defined by the development team.</b> This may affect the rate at which it downloads new images, but it helps ensure Variety can work regardless of how many people are running it. These settings will be downloaded from gist.github.com where we host them.\n"
+"\n"
+"<b>Some image sources require us to track additional information when enabled.</b> For example the terms of <a href=\"https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines\">Unsplash</a> require us to track and report when users download and view images from Unsplash."
+msgstr ""
+
+#: ../data/ui/WelcomeDialog.ui:13 ../data/ui/WelcomeDialog.ui:76
+msgid "Welcome to Variety!"
+msgstr "Variety'e hoşgeldiniz!"
+
+#: ../data/ui/WelcomeDialog.ui:38
+msgid "Continue"
+msgstr "Devam"
+
+#: ../data/ui/WelcomeDialog.ui:94
+msgid ""
+"Variety is an automatic wallpaper changer. It rotates your desktop wallpaper"
+" on a regular basis using local images or images downloaded from various "
+"online sources. It runs quietly in the background - to control it, click "
+"this icon in your system tray:"
+msgstr ""
+"Variety bir otomatik duvar kağıdı değiştiricidir. Çeşitli çevrimiçi "
+"kaynaklardan indirilen resimler veya yerel resimler kullanarak masaüstü "
+"duvar kağıdınızı düzenli olarak döndürür. Arkaplanda sessizce çalışır - "
+"kontrol etmek için sistem çekmecenizdeki simgeye tıklayın:"
+
+#: ../data/ui/WelcomeDialog.ui:124
+msgid ""
+"Variety is open-source software, created by Peter Levi, a software developer"
+" from Bulgaria. If you like it, please <a "
+"href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&no_recurring=0&item_name=Variety+Wallpaper+Changer&currency_code=EUR\">donate</a>."
+msgstr ""
+"Variety, Bulgaristan'dan bir yazılım geliştiricisi olan Peter Levi "
+"tarafından oluşturulan açık kaynaklı bir yazılımdır. Beğendiysen lütfen <a "
+"href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&no_recurring=0&item_name=Variety+Wallpaper+Changer&currency_code=EUR\">bağış yap</a>."
+
+#: ../data/ui/WelcomeDialog.ui:143
+msgid ""
+"Now please take some time to set your preferences on the following screens."
+msgstr ""
+"Şimdi tercihlerinizi aşağıdaki ekranlarda ayarlamak için biraz zaman ayırın."

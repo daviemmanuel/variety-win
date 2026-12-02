@@ -1,0 +1,1892 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# James Lu <james@overdrivenetworks.com>, 2021
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-07-27 21:49-0700\n"
+"PO-Revision-Date: 2021-07-28 05:05+0000\n"
+"Last-Translator: James Lu <james@overdrivenetworks.com>, 2021\n"
+"Language-Team: Korean (https://www.transifex.com/variety/teams/123174/ko/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ../variety/AddFlickrDialog.py:148
+msgid "No images found"
+msgstr "이미지를 찾을 수 없습니다"
+
+#: ../variety/FlickrDownloader.py:45
+msgid "Images from Flickr"
+msgstr ""
+
+#: ../variety/FolderChooser.py:67
+msgid "Choose a folder"
+msgstr "폴더를 선택하십시오"
+
+#: ../variety/FolderChooser.py:70 ../variety/PreferencesVarietyDialog.py:588
+#: ../variety/PreferencesVarietyDialog.py:629
+msgid "Cancel"
+msgstr "취소"
+
+#: ../variety/FolderChooser.py:70
+msgid "OK"
+msgstr "확인"
+
+#: ../variety/ImageFetcher.py:62 ../variety/ImageFetcher.py:108
+msgid "Fetching"
+msgstr "불러오는 중입니다"
+
+#: ../variety/ImageFetcher.py:66 ../variety/ImageFetcher.py:76
+#: ../variety/ImageFetcher.py:83 ../variety/ImageFetcher.py:117
+#: ../variety/VarietyWindow.py:2484
+msgid "Not an image"
+msgstr "이미지가 아닙니다"
+
+#: ../variety/ImageFetcher.py:123
+msgid "Image too small, ignoring it"
+msgstr "이미지가 너무 작습니다, 무시합니다"
+
+#: ../variety/ImageFetcher.py:148
+#, python-format
+msgid "Sorry, got %s error..."
+msgstr "죄송합니다, %s 오류가 발생했습니다..."
+
+#: ../variety/ImageFetcher.py:149
+msgid "This means the link is no longer valid"
+msgstr "이는 링크가 더는 유효하지 않음을 뜻합니다"
+
+#: ../variety/ImageFetcher.py:153
+msgid "Fetch failed for some reason"
+msgstr "모종의 이유로 불러오는 걸 실패했습니다"
+
+#: ../variety/ImageFetcher.py:155
+msgid ""
+"To get more information, please run Variety from terminal with -v option and"
+" retry the action"
+msgstr "더 자세한 정보를 보시려면, 터미널에서 버라이어티를 -v 선택 사항과 같이 실행하시고 다시 시도하십시오"
+
+#: ../variety/indicator.py:63 ../variety/indicator.py:110
+#: ../variety/indicator.py:179
+msgid "_Next"
+msgstr "다음(_N)"
+
+#: ../variety/indicator.py:68 ../variety/indicator.py:115
+#: ../variety/indicator.py:184
+msgid "_Previous"
+msgstr "이전(_P)"
+
+#: ../variety/indicator.py:75
+msgid "Current desktop wallpaper"
+msgstr "현재 데스크톱 배경화면"
+
+#: ../variety/indicator.py:79
+msgid "Show origin"
+msgstr "원본을 봅니다"
+
+#: ../variety/indicator.py:90 ../variety/ThumbsManager.py:177
+#: ../variety/VarietyWindow.py:729
+msgid "Copy to _Favorites"
+msgstr "즐겨찾기에 복사하기(_F)"
+
+#: ../variety/indicator.py:95 ../variety/VarietyWindow.py:738
+#: ../data/ui/PreferencesVarietyDialog.ui:3289
+msgid "Move to Favorites"
+msgstr "즐겨찾기로 이동합니다"
+
+#: ../variety/indicator.py:101 ../variety/ThumbsManager.py:197
+msgid "Delete to _Trash"
+msgstr "휴지통에 삭제하기(_T)"
+
+#: ../variety/indicator.py:120 ../variety/indicator.py:189
+msgid "_Next, skipping forward history"
+msgstr "다음(_N), 사용 기록을 앞으로 나아가는 걸 넘깁니다"
+
+#: ../variety/indicator.py:130
+msgid ""
+"Tip: Scroll wheel over icon\n"
+"for Next and Previous"
+msgstr ""
+"비법: 아이콘 위에 마우스 휠을 스크롤 하셔서\n"
+"앞뒤로 넘기십시오"
+
+#: ../variety/indicator.py:136 ../variety/indicator.py:200
+#: ../variety/VarietyWindow.py:873 ../variety/VarietyWindow.py:895
+msgid "Pause on current"
+msgstr "이미지 변경을 중지합니다."
+
+#: ../variety/indicator.py:140
+msgid "_Image"
+msgstr "이미지(_I)"
+
+#: ../variety/indicator.py:147 ../variety/ThumbsManager.py:206
+msgid "Where is it from?"
+msgstr "이것은 어디서 왔습니까?"
+
+#: ../variety/indicator.py:151
+msgid "Show without effects"
+msgstr "효과 없이 봅니다"
+
+#: ../variety/indicator.py:161
+msgid "Google Image Search"
+msgstr "구글 이미지 검색"
+
+#: ../variety/indicator.py:168 ../variety/ThumbsManager.py:169
+msgid "Set EXIF Rating"
+msgstr "EXIF 평점 정하기"
+
+#: ../variety/indicator.py:206 ../variety/VarietyWindow.py:902
+msgid "Save to Favorites"
+msgstr "즐겨찾기에 저장하기"
+
+#: ../variety/indicator.py:211
+msgid "View Favorites..."
+msgstr "즐겨찾기 보기..."
+
+#: ../variety/indicator.py:218
+msgid "Copy to Clipboard"
+msgstr "클립보드에 복사하기"
+
+#: ../variety/indicator.py:228
+msgid "Google Quote"
+msgstr "구글 명언"
+
+#: ../variety/indicator.py:233
+msgid "Google Author"
+msgstr "구글 저자"
+
+#: ../variety/indicator.py:240 ../variety/indicator.py:296
+msgid "Preferences..."
+msgstr "환경 설정..."
+
+#: ../variety/indicator.py:250
+msgid "Turn off"
+msgstr "끕니다"
+
+#: ../variety/indicator.py:255
+msgid "_Quote"
+msgstr "명언(_Q)"
+
+#: ../variety/indicator.py:262
+msgid "_History"
+msgstr "사용 기록(_H)"
+
+#: ../variety/indicator.py:268
+msgid "_Wallpaper Selector"
+msgstr "배경화면 선택기(_W)"
+
+#: ../variety/indicator.py:276
+msgid "Recent _Downloads"
+msgstr "최근 내려받기 기록(_D)"
+
+#: ../variety/indicator.py:284
+msgid "Start Slideshow"
+msgstr ""
+
+#: ../variety/indicator.py:300
+msgid "About"
+msgstr "설명"
+
+#: ../variety/indicator.py:304 ../data/ui/PreferencesVarietyDialog.ui:3991
+msgid "Donate"
+msgstr "기부하기"
+
+#: ../variety/indicator.py:308
+msgid "Quit"
+msgstr "끝내기"
+
+#: ../variety/__init__.py:121
+msgid "Terminating signal received, quitting..."
+msgstr "받은 신호를 중지하는 중입니다, 종료하는 중입니다..."
+
+#: ../variety/__init__.py:195
+msgid ""
+"Variety is already running. Sending the command to the running instance."
+msgstr "버라이어티가 이미 실행 중입니다. 실행 중인 인스턴스에 명령어를 보냅니다."
+
+#: ../variety/PreferencesVarietyDialog.py:85
+msgid " (Profile: {})"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:87
+#: ../data/ui/PreferencesVarietyDialog.ui:121
+msgid "Variety Preferences"
+msgstr "버라이어티 환경 설정"
+
+#: ../variety/PreferencesVarietyDialog.py:246
+msgid "All"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:396
+#: ../variety/PreferencesVarietyDialog.py:595
+#: ../data/ui/PreferencesVarietyDialog.ui:342
+msgid "Images"
+msgstr "이미지"
+
+#: ../variety/PreferencesVarietyDialog.py:396
+msgid "Add individual wallpaper images"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:398
+msgid "Folders"
+msgstr "폴더"
+
+#: ../variety/PreferencesVarietyDialog.py:399
+msgid "Searched recursively for up to 10000 images, shown in random order"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:405
+msgid "Sequential Albums (order by filename)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:406
+msgid "Searched recursively for images, shown in sequence (by filename)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:412
+msgid "Sequential Albums (order by date)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:413
+msgid "Searched recursively for images, shown in sequence (by file date)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:419 ../data/ui/AddFlickrDialog.ui:83
+msgid "Flickr"
+msgstr "플리커"
+
+#: ../variety/PreferencesVarietyDialog.py:419
+msgid "Fetch images from Flickr"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:461
+msgid "Remove the source, keep the files"
+msgstr "파일들을 유지한 채, 소스를 삭제합니다"
+
+#: ../variety/PreferencesVarietyDialog.py:463
+msgid "Remove the sources, keep the files"
+msgstr "파일들을 유지한 채, 소스들을 삭제합니다"
+
+#: ../variety/PreferencesVarietyDialog.py:474
+msgid "Remove the source and delete the downloaded files"
+msgstr "내려받은 파일들을 삭제하고 소스를 제거합니다"
+
+#: ../variety/PreferencesVarietyDialog.py:476
+msgid "Remove the sources and delete the downloaded files"
+msgstr "내려받은 파일들을 삭제하고 소스들을 제거합니다"
+
+#: ../variety/PreferencesVarietyDialog.py:511
+#, python-format
+msgid ""
+"Using this source requires wallpaper changing enabled at intervals of %d "
+"minutes or less. Settings were adjusted automatically."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:585
+msgid "Add Images"
+msgstr "이미지를 추가합니다"
+
+#: ../variety/PreferencesVarietyDialog.py:588
+#: ../variety/PreferencesVarietyDialog.py:629
+msgid "Add"
+msgstr "추가하기"
+
+#: ../variety/PreferencesVarietyDialog.py:613
+msgid ""
+"Add Folders - Only add the root folders, subfolders are searched recursively"
+msgstr "폴더를 추가합니다 - 재귀 검색이 되는 루트 폴더, 하위 폴더만 추가합니다"
+
+#: ../variety/PreferencesVarietyDialog.py:617
+msgid ""
+"Add Sequential Albums (ordered by filename). Subfolders are searched "
+"recursively."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:621
+msgid ""
+"Add Sequential Albums (ordered by date). Subfolders are searched "
+"recursively."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:775
+#: ../data/ui/PreferencesVarietyDialog.ui:3304
+msgid "Edit..."
+msgstr "편집하기..."
+
+#: ../variety/PreferencesVarietyDialog.py:777
+msgid "Open Folder"
+msgstr "폴더를 엽니다"
+
+#: ../variety/PreferencesVarietyDialog.py:783
+msgid "View Image"
+msgstr "이미지를 봅니다"
+
+#: ../variety/PreferencesVarietyDialog.py:1166
+#: ../variety/PreferencesVarietyDialog.py:1173
+msgid "No write permissions"
+msgstr "쓰기 권한이 없습니다"
+
+#: ../variety/PreferencesVarietyDialog.py:1248
+msgid "Could not adjust permissions"
+msgstr "권한을 조정할 수 없습니다"
+
+#: ../variety/PreferencesVarietyDialog.py:1249
+#, python-format
+msgid ""
+"You may try manually running this command:\n"
+"sudo chmod %s \"%s\""
+msgstr ""
+"이 명령어를 직접 실행해보십시오:\n"
+"sudo chmod %s \"%s\""
+
+#: ../variety/QuotesEngine.py:243
+msgid "No quote plugins"
+msgstr "명언 플러그인이 없습니다"
+
+#: ../variety/QuotesEngine.py:243
+msgid "There are no quote plugins installed"
+msgstr "설치된 명언 플러그인이 없습니다"
+
+#: ../variety/QuotesEngine.py:250
+msgid "No suitable quote plugins"
+msgstr "적합한 명언 플러그인이 없습니다"
+
+#: ../variety/QuotesEngine.py:251
+msgid ""
+"You have no quote plugins which support searching by keywords and authors"
+msgstr "당신은 키워드 및 저자 검색을 지원하는 명언 플러그인을 가지고 있지 않습니다"
+
+#: ../variety/QuotesEngine.py:266
+msgid "Could not fetch quotes"
+msgstr "명언을 불러올 수 없습니다"
+
+#: ../variety/QuotesEngine.py:267
+msgid "Quotes services may be down, we will continue trying"
+msgstr "명언 서비스가 다운된 것 같습니다, 계속 시도하고 있습니다"
+
+#: ../variety/QuotesEngine.py:271
+msgid "Could not find quotes"
+msgstr "명언을 찾을 수 없습니다"
+
+#: ../variety/QuotesEngine.py:272
+msgid "Maybe you are searching for something very obscure?"
+msgstr "아마 당신은 매우 불분명한 무언가를 찾는 중일지도 모릅니다?"
+
+#: ../variety/Texts.py:21
+msgid "Keep original"
+msgstr "원본 유지하기"
+
+#: ../variety/Texts.py:22
+msgid "Grayscale"
+msgstr "흑백"
+
+#: ../variety/Texts.py:23
+msgid "Heavy blur"
+msgstr "강한 흐림"
+
+#: ../variety/Texts.py:24
+msgid "Soft blur"
+msgstr "여린 흐림"
+
+#: ../variety/Texts.py:25
+msgid "Oil painting"
+msgstr "유화"
+
+#: ../variety/Texts.py:26
+msgid "Pointilism"
+msgstr "점묘화"
+
+#: ../variety/Texts.py:27
+msgid "Pixellate"
+msgstr "픽셀화"
+
+#: ../variety/Texts.py:31
+msgid "The Favorites folder"
+msgstr "즐겨찾기 폴더"
+
+#: ../variety/Texts.py:32
+msgid "The Fetched folder"
+msgstr "불러오기 폴더"
+
+#: ../variety/Texts.py:35
+msgid ""
+"Recommended by Variety. Adapts to your taste as you mark images as favorite "
+"or trash."
+msgstr "버라이어티가 추천하는 요소입니다. 당신이 이미지를 선호함 혹은 휴지통으로 선택하는 것에 따라 당신의 입맛대로 적응합니다."
+
+#: ../variety/Texts.py:39
+msgid ""
+"Latest favorites by the other users of Variety. [May contain NSFW images]"
+msgstr ""
+
+#: ../variety/Texts.py:41
+msgid "Random wallpapers from Desktoppr.co"
+msgstr "Desktoppr.co에서 무작위 배경화면을 불러옵니다"
+
+#: ../variety/Texts.py:42
+msgid "NASA's Astronomy Picture of the Day"
+msgstr "나사의 오늘의 천체 사진"
+
+#: ../variety/Texts.py:43
+msgid "Bing Photo of the Day"
+msgstr ""
+
+#: ../variety/Texts.py:46
+msgid "High-resolution photos from Unsplash.com"
+msgstr ""
+
+#: ../variety/Texts.py:54
+msgid ""
+"You can change the wallpaper back and forth by scrolling the mouse wheel on "
+"top of the indicator icon."
+msgstr "당신은 지표 아이콘 위에서 마우스 휠을 스크롤 하시는 걸로 배경화면을 앞뒤로 바꾸실 수 있습니다."
+
+#: ../variety/Texts.py:57
+#, python-brace-format
+msgid ""
+"If you want to run custom commands every time the wallpaper changes or if "
+"you use an alternative desktop environment, please edit the scripts in "
+"{PROFILE_PATH}scripts. There are examples there for various desktop "
+"environments."
+msgstr ""
+
+#: ../variety/Texts.py:60
+msgid ""
+"Variety can be controlled from the command line and you can use this to "
+"define keyboard shortcuts for the operations you use most often. Run "
+"\"variety --help\" to see all available commands."
+msgstr ""
+"버라이어티는 명령 줄 인터페이스로 제어할 수 있으며 당신은 이를 이용하여 주로 가장 많이 사용할 명령을 키보드 단축키로 지정할 수 "
+"있습니다. \"variety --help\"를 실행해서 모든 유효한 명령어를 보십시오."
+
+#: ../variety/Texts.py:63
+msgid ""
+"You can drop image links or files on the launcher icon to download them and "
+"use them as wallpapers. For quicker downloading from a specific site, you "
+"can also use clipboard monitoring (see \"Manual downloading\" tab)."
+msgstr ""
+"당신은 이미지 링크 혹은 파일을 런처 아이콘에 내려놓는 걸로 내려받기 및 배경화면으로 사용하실 수 있습니다. 특정 사이트로부터 더 빠르게"
+" 내려받으시려면, 클립 보드 관리를 사용할 수 있습니다(\"수동 내려받기\" 탭을 보십시오)."
+
+#: ../variety/Texts.py:66
+msgid ""
+"Applying a heavy blurring filter is a great way to get abstract-looking and "
+"unobtrusive, yet colorful wallpapers, similar in spirit to the default one "
+"in Ubuntu."
+msgstr ""
+"강한 흐린 필터를 적용하는 것은 추상적인 분위기와 튀지 않게 만들면서도, 우분투에 있는 기본 배경화면과 같은 화려한 배경화면을 제공해주는"
+" 훌륭한 방법입니다."
+
+#: ../variety/Texts.py:69
+#, python-brace-format
+msgid ""
+"Adding your own custom filters is quite easy: open "
+"{PROFILE_PATH}variety.conf in an editor and use the existing filters as an "
+"example. Every filter is just a line of options to be passed to "
+"ImageMagick's magick command."
+msgstr ""
+
+#: ../variety/Texts.py:72
+msgid ""
+"When you select an image source, its images are displayed in a window at the"
+" bottom of the screen. Click an image there to set is as wallpaper. Right-"
+"click to close the window, to modify its appearance or to perform file "
+"operations. You can select multiple image sources to create a \"merged\" "
+"thumbnail view of all of them. Please mind that thumbnail view is limited to"
+" several hundred randomly selected images."
+msgstr ""
+"이미지 소스를 선택할 때, 이것의 이미지는 화면의 밑에서 창으로 표시됩니다. 여기에 있는 이미지를 누르셔서 배경화면으로 설정하십시오. "
+"오른쪽 마우스 버튼으로 누르셔서 창을 닫으시거나, 이것의 외형을 수정 혹은 파일 명령을 내리실 수 있습니다. 당신은 여러 이미지 소스를 "
+"모든 이미지 소스를 \"합쳐진\" 섬네일로 보기로 설정할 수 있습니다. 이 섬네일로 보기는 무작위로 선택된 백여 개의 이미지 제한을 "
+"가지고 있으므로 유의하십시오."
+
+#: ../variety/Texts.py:75
+#, python-brace-format
+msgid ""
+"To enable desktop notifications when the wallpaper changes, uncomment the "
+"two lines at the bottom of {PROFILE_PATH}scripts/set_wallpaper."
+msgstr ""
+
+#: ../variety/Texts.py:78
+msgid ""
+"Variety's indicator icon is themeable - if you you choose the \"Light\" "
+"option for the icon, Variety will first check if the current GTK theme has "
+"an icon named \"variety-indicator\" and will use it instead of the bundled "
+"light icon."
+msgstr ""
+"버라이어티의 지표 아이콘은 다른 테마로 꾸미실 수 있습니다 - 만약 당신이 \"밝음\" 아이콘 선택 사항을 선택하셨다면, 버라이어티는 맨"
+" 처음으로 현재 GTK 테마가 \"버라이어티-지표\"라는 이름의 아이콘을 가졌는지를 확인하고 기본으로 있는 밝음 아이콘 대신에 이 "
+"아이콘을 사용할 것입니다."
+
+#: ../variety/Texts.py:81
+#, python-brace-format
+msgid ""
+"When you choose to save quotes to Favorites, these are by default saved to "
+"{PROFILE_PATH}favorite_quotes.txt. This file is compatible with Variety's "
+"local files quote source. If you want to use it - copy it to "
+"~/.config/variety/pluginconfig/quotes/ and enable the Local Files quote "
+"source. This file is also compatible with the Unix fortune utility."
+msgstr ""
+
+#: ../variety/ThumbsManager.py:41 ../data/ui/PreferencesVarietyDialog.ui:1242
+msgid "Bottom"
+msgstr "하단"
+
+#: ../variety/ThumbsManager.py:42
+msgid "Top"
+msgstr "상단"
+
+#: ../variety/ThumbsManager.py:43
+msgid "Left"
+msgstr "좌측"
+
+#: ../variety/ThumbsManager.py:44 ../data/ui/PreferencesVarietyDialog.ui:1173
+msgid "Right"
+msgstr "우측"
+
+#: ../variety/ThumbsManager.py:117
+msgid "Position"
+msgstr "위치"
+
+#: ../variety/ThumbsManager.py:121 ../data/ui/PreferencesVarietyDialog.ui:2771
+msgid "Size"
+msgstr "크기"
+
+#: ../variety/ThumbsManager.py:125
+msgid "Maximum Shown Images"
+msgstr ""
+
+#: ../variety/ThumbsManager.py:139
+msgid "Show Containing Folder"
+msgstr "들어있는 폴더를 봅니다"
+
+#: ../variety/ThumbsManager.py:152 ../variety/VarietyWindow.py:760
+msgid "Fetched: Show Origin"
+msgstr "불러왔습니다: 원본을 봅니다"
+
+#: ../variety/ThumbsManager.py:154 ../variety/VarietyWindow.py:764
+#: ../variety/VarietyWindow.py:886
+#, python-format
+msgid "View at %s"
+msgstr "%s에서 봅니다"
+
+#: ../variety/ThumbsManager.py:186 ../variety/VarietyWindow.py:730
+msgid "Move to _Favorites"
+msgstr "즐겨찾기로 이동합니다(_F)"
+
+#: ../variety/ThumbsManager.py:220
+msgid "Close"
+msgstr "닫기"
+
+#: ../variety/ThumbsManager.py:240
+msgid "Could not set EXIF rating"
+msgstr "EXIF 평점을 정할 수 없습니다"
+
+#: ../variety/ThumbsManager.py:260
+msgid "Unrated"
+msgstr "무등급"
+
+#: ../variety/ThumbsManager.py:267
+msgid "Rejected"
+msgstr "거부됨"
+
+#: ../variety/ThumbsManager.py:380
+msgid "Variety History"
+msgstr "버라이어티 사용 기록"
+
+#: ../variety/ThumbsManager.py:382
+msgid "Variety Recent Downloads"
+msgstr "버라이어티 최근 내려받기 기록"
+
+#: ../variety/ThumbsManager.py:384
+msgid "Variety Images"
+msgstr "버라이어티 이미지"
+
+#: ../variety/VarietyOptionParser.py:51
+msgid ""
+"%prog [options] [files or urls]\n"
+"\n"
+"Passing local files will add them to Variety's queue.\n"
+"Passing remote URLs will make Variety fetch them to Fetched folder and place them in the queue.\n"
+"\n"
+"To set a specific wallpaper: %prog --set /some/local/image.jpg\n"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:69
+msgid ""
+"Profile name or full path to the configuration folder Variety should use. If"
+" not specified, this is ~/.config/variety/. If just a name is used instead "
+"of a full path, the profile folder will be ~/.config/variety-"
+"profiles/<name>. Use only when initially starting Variety - changing the "
+"profile path requires restart. Several instances of Variety can be started "
+"when using different profiles, each with its own separate configuration. "
+"This can be used for example to control several different screens or "
+"workspaces under desktop environments like XFCE which allow this. To pass "
+"commands to a running instance, pass the same --profile argument as the one "
+"it was started with in subsequent commands."
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:90
+msgid ""
+"Show logging messages (-vv to -vvvvv will profile various parts of Variety "
+"with increasing detail"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:95
+msgid "Make the running instance quit"
+msgstr "실행 중인 버라이어티를 즉시 종료합니다"
+
+#: ../variety/VarietyOptionParser.py:106
+msgid ""
+"Print the current wallpaper location. Used only when the application is "
+"already running."
+msgstr "현재 배경화면 위치를 복사합니다. 프로그램이 이미 실행 중일 때만 사용됩니다."
+
+#: ../variety/VarietyOptionParser.py:115
+msgid "Set the given file as wallpaper, absolute path required"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:119
+msgid "Show Next wallpaper"
+msgstr "다음 배경화면 보기"
+
+#: ../variety/VarietyOptionParser.py:123
+msgid "Show Previous wallpaper"
+msgstr "이전 배경화면 보기"
+
+#: ../variety/VarietyOptionParser.py:130
+msgid "Show Next wallpaper, skipping the forward history"
+msgstr "다음 배경화면 보기, 사용기록을 앞으로 넘깁니다"
+
+#: ../variety/VarietyOptionParser.py:139
+msgid ""
+"Move current wallpaper to Trash. Used only when the application is already "
+"running."
+msgstr "현재 배경화면을 휴지통에 이동합니다. 프로그램이 이미 실행 중일 때만 사용됩니다."
+
+#: ../variety/VarietyOptionParser.py:149
+msgid ""
+"Copy current wallpaper to Favorites. Used only when the application is "
+"already running."
+msgstr "현재 배경화면을 즐겨찾기에 복사합니다. 프로그램이 이미 실행 중일 때만 사용됩니다."
+
+#: ../variety/VarietyOptionParser.py:158
+msgid ""
+"Move current wallpaper to Favorites. Used only when the application is "
+"already running."
+msgstr "현재 배경화면을 즐겨찾기에 이동합니다. 프로그램이 이미 실행 중일 때만 사용됩니다."
+
+#: ../variety/VarietyOptionParser.py:163
+msgid "Pause on current image"
+msgstr "이미지 변경을 중지합니다."
+
+#: ../variety/VarietyOptionParser.py:167
+msgid "Resume regular image changes"
+msgstr "정기적 이미지 변경을 재개합니다"
+
+#: ../variety/VarietyOptionParser.py:174
+msgid "Toggle Pause/Resume state"
+msgstr "일시 정지/재개 상태를 바꿉니다."
+
+#: ../variety/VarietyOptionParser.py:181
+msgid "Toggle \"Show Without Effects\" for current image"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:185
+msgid "Show Next quote"
+msgstr "다음 명언 보기"
+
+#: ../variety/VarietyOptionParser.py:192
+msgid "Show Previous quote"
+msgstr "이전 명언 보기"
+
+#: ../variety/VarietyOptionParser.py:199
+msgid "Show Next quote, skipping the forward history"
+msgstr "다음 명언 보기, 사용기록을 앞으로 넘깁니다"
+
+#: ../variety/VarietyOptionParser.py:206
+msgid "Toggle Quotes Pause/Resume state"
+msgstr "명언 일시 정지/재개 상태를 바꿉니다."
+
+#: ../variety/VarietyOptionParser.py:213
+msgid "Save the current quote to Favorites"
+msgstr "현재 명언을 즐겨찾기에 저장하기"
+
+#: ../variety/VarietyOptionParser.py:217
+msgid "Toggle History display"
+msgstr "사용 기록 표시창을 켭니다"
+
+#: ../variety/VarietyOptionParser.py:224
+msgid "Toggle Recent Downloads display"
+msgstr "최근 내려받기 표시창을 켭니다"
+
+#: ../variety/VarietyOptionParser.py:232
+msgid "Show Preferences dialog"
+msgstr "환경 설정 대화상자 보기"
+
+#: ../variety/VarietyOptionParser.py:241
+msgid ""
+"Show manual wallpaper selector - the thumbnail bar filled with images from "
+"the active image sources"
+msgstr "수동 배경화면 선택기 보기 - 섬네일 창에 활성 이미지 소스로부터 받은 이미지로 선택합니다"
+
+#: ../variety/VarietyOptionParser.py:251
+msgid ""
+"Sets and applies an option. The option names are the same that are used in "
+"Variety's config file ~/.config/variety/variety.conf. Multiple options can "
+"be set in a single command. Example: 'variety --set-option icon Dark --set-"
+"option clock_enabled True'. USE WITH CAUTION: You are changing the settings "
+"file directly in an unguarded way."
+msgstr ""
+"선택 사항을 설정 및 적용을 합니다. 선택 사항 이름은 버라이어티의 설정 파일인 "
+"~/.config/variety/variety.conf에서 사용되는 선택 사항과 같습니다. 여러 개의 선택 사항은 단 하나의 명령어로 "
+"설정될 수 있습니다. 예시로: 'variety --set-option icon Dark --set-option clock_enabled "
+"True'와 같은 걸로 말입니다. 조심해서 다루십시오: 당신은 설정 파일을 직접 보호받지 않는 방법으로 바꾸고 계십니다."
+
+#: ../variety/VarietyOptionParser.py:264
+msgid "options --next/--fast-forward and --previous are mutually exclusive"
+msgstr "선택 사항 --next/--fast-forward와 --previous는 상호 배타적입니다"
+
+#: ../variety/VarietyOptionParser.py:267
+msgid "options --trash and --favorite are mutually exclusive"
+msgstr "선택 사항 --trash와 --favorite는 상호 배타적입니다"
+
+#: ../variety/VarietyOptionParser.py:270
+msgid "options --pause and --resume are mutually exclusive"
+msgstr "선택 사항 --pause와 --resume은 상호 배타적입니다"
+
+#: ../variety/VarietyOptionParser.py:275
+msgid ""
+"options --quotes-next/--quotes-fast-forward and --quotes-previous are "
+"mutually exclusive"
+msgstr ""
+"선택 사항 --quotes-next/--quotes-fast-forward와 --quotes-previous는 상호 배타적입니다"
+
+#: ../variety/VarietyWindow.py:725 ../variety/VarietyWindow.py:902
+#: ../variety/VarietyWindow.py:2883
+msgid "Already in Favorites"
+msgstr "이미 즐겨찾기에 있습니다"
+
+#: ../variety/VarietyWindow.py:762
+#, python-format
+msgid "Source: %s"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:828
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#: ../variety/VarietyWindow.py:850
+#, python-format
+msgid "Author: %s"
+msgstr "저자: %s"
+
+#: ../variety/VarietyWindow.py:875 ../variety/VarietyWindow.py:897
+msgid "Resume regular changes"
+msgstr "정기적 변경을 재개합니다"
+
+#: ../variety/VarietyWindow.py:1048
+msgid "Filtering too strict?"
+msgstr "필터를 매우 까다롭게 설정하시겠습니까?"
+
+#: ../variety/VarietyWindow.py:1049
+msgid ""
+"Variety is finding too few images that match your image filtering criteria"
+msgstr "버라이어티는 당신의 필터 범위와 관련 있는 매우 적은 수의 이미지를 찾는 중입니다"
+
+#: ../variety/VarietyWindow.py:1638
+msgid "Please add more image sources or wait for some downloads"
+msgstr "더 많은 이미지 소스를 추가하시거나 몇몇 내려받기를 기다려주십시오"
+
+#: ../variety/VarietyWindow.py:1640
+msgid "Please add more image sources"
+msgstr "더 많은 이미지 소스를 추가하십시오"
+
+#: ../variety/VarietyWindow.py:1641
+msgid "No more wallpapers"
+msgstr "더는 배경화면은 없습니다"
+
+#: ../variety/VarietyWindow.py:1910
+msgid "Current wallpaper is not in the image sources"
+msgstr "현재 배경화면은 이미지 소스에 없습니다"
+
+#: ../variety/VarietyWindow.py:1943
+#, python-format
+msgid ""
+"Could not move to %s. You probably don't have permissions to move this file."
+msgstr "다음 %s. 로 이동할 수 없습니다 이 파일을 옮길 권한이 없는 것 같습니다."
+
+#: ../variety/VarietyWindow.py:1950
+#, python-format
+msgid ""
+"Could not copy to %s. You probably don't have permissions to copy this file."
+msgstr "다음 %s. 로 복사할 수 없습니다. 이 파일을 복사할 권한이 없는 것 같습니다."
+
+#: ../variety/VarietyWindow.py:1975 ../variety/VarietyWindow.py:1998
+msgid "Cannot delete"
+msgstr "삭제할 수 없습니다"
+
+#: ../variety/VarietyWindow.py:1976
+#, python-format
+msgid "You don't have permissions to delete %s to Trash."
+msgstr "휴지통에 %s를 버릴 권한이 없습니다."
+
+#: ../variety/VarietyWindow.py:1999
+msgid "Deleting to trash failed, check variety.log for more information."
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2325
+msgid ""
+"I will open an editor with the config file and apply the changes after you "
+"save and close the editor."
+msgstr "설정 파일과 함께 편집기를 열 것이고 당신이 편집기를 저장 및 닫고 나서 변경 사항을 적용할 것입니다."
+
+#: ../variety/VarietyWindow.py:2490
+msgid "Added to queue"
+msgstr "대기열에 추가됐습니다"
+
+#: ../variety/VarietyWindow.py:2491 ../variety/VarietyWindow.py:2504
+msgid "Press Next to see it"
+msgstr "다음을 누르셔서 보십시오"
+
+#: ../variety/VarietyWindow.py:2503
+msgid "Fetched"
+msgstr "불러왔습니다"
+
+#: ../variety/VarietyWindow.py:2554
+msgid "Unsupported source type"
+msgstr "지원되지 않는 소스 형태입니다"
+
+#: ../variety/VarietyWindow.py:2555 ../variety/VarietyWindow.py:2603
+msgid "Are you running the most recent version of Variety?"
+msgstr "지금 당신은 최신 버전의 버라이어티를 실행하고 계십니까?"
+
+#: ../variety/VarietyWindow.py:2565
+msgid "New image source added"
+msgstr "새로운 이미지 소스가 추가됐습니다"
+
+#: ../variety/VarietyWindow.py:2567
+msgid "Image source already exists, enabling it"
+msgstr "이미 이미지 소스가 존재합니다, 이 소스를 사용합니다"
+
+#: ../variety/VarietyWindow.py:2593
+msgid "Fetched and applied"
+msgstr "불러왔고 적용되었습니다"
+
+#: ../variety/VarietyWindow.py:2598
+msgid "It works!"
+msgstr "실행이 잘됩니다!"
+
+#: ../variety/VarietyWindow.py:2598
+msgid "Yay, Variety links work. Great!"
+msgstr "와, 버라이어티 링크가 실행이 잘됩니다. 매우 기쁩니다!"
+
+#: ../variety/VarietyWindow.py:2602
+msgid "Unsupported command"
+msgstr "지원되지 않는 명령어입니다"
+
+#: ../variety/VarietyWindow.py:2607
+msgid "Could not process the given variety:// URL"
+msgstr "주어진 버라이어티:// URL을 처리할 수 없습니다"
+
+#: ../variety/VarietyWindow.py:2608
+msgid "Run with logging enabled to see details"
+msgstr "로깅 사용과 같이 실행하여 자세한 사항을 봅니다"
+
+#: ../variety/VarietyWindow.py:2970
+msgid "Variety: New desktop entry"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2972
+msgid ""
+"We created a new desktop entry in ~/.local/share/applications to run Variety"
+" with profile \"{}\". Find it in the application launcher."
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2997
+msgid "Variety: Created autostart desktop entry"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2999
+msgid ""
+"We created a new desktop entry in ~/.config/autostart. Variety should start "
+"automatically on next login."
+msgstr ""
+
+#: ../variety/VarietyWindow.py:3006
+msgid "Could not create autostart entry"
+msgstr "자동 실행 항목을 만들 수 없습니다"
+
+#: ../variety/VarietyWindow.py:3008
+msgid ""
+"An error occurred while creating the autostart desktop entry\n"
+"Please run from a terminal with the -v flag and try again."
+msgstr ""
+"데스크톱 자동 시작 항목을 설정하는 도중에 오류가 발생했습니다\n"
+"터미널에서 -v 플래그 옵션을 지정하시고 다시 시도하십시오."
+
+#: ../variety/VarietyWindow.py:3073
+msgid "No images"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:3073
+msgid "There are no images in the slideshow folders"
+msgstr ""
+
+#: ../data/ui/AboutVarietyDialog.ui:9
+msgid "About Variety"
+msgstr "버라이어티 설명"
+
+#: ../data/ui/AboutVarietyDialog.ui:14
+msgid "Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors"
+msgstr ""
+
+#: ../data/ui/AboutVarietyDialog.ui:15
+msgid "An automatic wallpaper changer, downloader and manager."
+msgstr "자동 배경화면 바꾸기, 내려받기 및 관리자 프로그램입니다."
+
+#: ../data/ui/AboutVarietyDialog.ui:17
+msgid "https://github.com/varietywalls/variety"
+msgstr ""
+
+#: ../data/ui/AboutVarietyDialog.ui:18
+msgid ""
+"# Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors\n"
+"# This program is free software: you can redistribute it and/or modify it\n"
+"# under the terms of the GNU General Public License version 3, as published\n"
+"# by the Free Software Foundation.\n"
+"#\n"
+"# This program is distributed in the hope that it will be useful, but\n"
+"# WITHOUT ANY WARRANTY; without even the implied warranties of\n"
+"# MERCHANTABILITY, SATISFACTORY QUALITY, or FITNESS FOR A PARTICULAR\n"
+"# PURPOSE.  See the GNU General Public License for more details.\n"
+"#\n"
+"# You should have received a copy of the GNU General Public License along\n"
+"# with this program.  If not, see <http://www.gnu.org/licenses/>.\n"
+msgstr ""
+
+#: ../data/ui/AddConfigurableDialog.ui:160
+msgid "Just a moment to check for images"
+msgstr ""
+
+#: ../data/ui/AddConfigurableDialog.ui:187 ../data/ui/AddFlickrDialog.ui:360
+msgid "  "
+msgstr ""
+
+#: ../data/ui/AddFlickrDialog.ui:9
+msgid "Variety - add Flickr as an image source"
+msgstr "버라이어티 - 플리커를 이미지 소스로 추가합니다"
+
+#: ../data/ui/AddFlickrDialog.ui:101
+msgid ""
+"Please specify the <a href=\"http://flickr.com\">Flickr</a> search criteria."
+" Photos that match all of the chosen criteria will be downloaded. Leave "
+"unneeded criteria empty."
+msgstr ""
+"<a href=\"http://flickr.com\">플리커</a> 검색 조건을 지정하십시오. 선택하신 모든 조건에 일치하는 사진을 "
+"내려받을 것입니다. 조건을 설정하지 않을 경우, 공란으로 남겨두십시오."
+
+#: ../data/ui/AddFlickrDialog.ui:124
+#: ../data/ui/PreferencesVarietyDialog.ui:1440
+msgid "Tags: "
+msgstr "태그: "
+
+#: ../data/ui/AddFlickrDialog.ui:155
+msgid ""
+"A comma-separated list of tags. A photo has to contain all of them simultaneosly in order to match.\n"
+"Example: yellow,car"
+msgstr ""
+"쉼표로-분리된 태그 목록입니다. 이것은 관련 있는 사진을 찾기 위해 모든 태그를 포함하고 있는 사진을 능률적으로 검색합니다.\n"
+"예: 노란색, 자동차"
+
+#: ../data/ui/AddFlickrDialog.ui:171
+msgid "User: "
+msgstr "사용자: "
+
+#: ../data/ui/AddFlickrDialog.ui:202
+msgid ""
+"Please insert the URL to the user's photostream or to one of their photos.\n"
+"Example: <a href=\"http://www.flickr.com/photos/peter-levi/\">http://www.flickr.com/photos/peter-levi/</a>"
+msgstr ""
+"사용자의 포토스트림 또는 사진들의 URL을 집어넣으십시오.\n"
+"예: <a href=\"http://www.flickr.com/photos/peter-levi/\">http://www.flickr.com/photos/peter-levi/</a>"
+
+#: ../data/ui/AddFlickrDialog.ui:218
+msgid "Group: "
+msgstr "그룹: "
+
+#: ../data/ui/AddFlickrDialog.ui:248
+msgid ""
+"Please insert the group's URL.\n"
+"Example: <a href=\"http://www.flickr.com/groups/wallpapers/\">http://www.flickr.com/groups/wallpapers/</a>"
+msgstr ""
+"그룹의 URL을 집어넣으십시오.\n"
+"예: <a href=\"http://www.flickr.com/groups/wallpapers/\">http://www.flickr.com/groups/wallpapers/</a>"
+
+#: ../data/ui/AddFlickrDialog.ui:264
+msgid "Text:"
+msgstr "문자:"
+
+#: ../data/ui/AddFlickrDialog.ui:295
+msgid ""
+"Free text search in photos' titles, descriptions and tags. Exclude terms by prepending them with -.\n"
+"Example: apple -pie"
+msgstr ""
+"사진에 있는 제목, 설명과 태그로 검색하는 무료 문자 검색 기능입니다. 제외하고자 하는 항목 앞에는 -을 입력하십시오.\n"
+"예: 사과 -파이"
+
+#: ../data/ui/AddFlickrDialog.ui:334
+msgid "Just a moment to check this search"
+msgstr "검색을 확인 중이니 잠시 기다리십시오"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:8
+#: ../data/ui/EditFavoriteOperationsDialog.ui:91
+msgid "Copy to Favorites vs. Move to Favorites"
+msgstr "즐겨찾기에 복사하기 대 즐겨찾기로 이동하기"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:24
+msgid "Reset to Default"
+msgstr "기본 설정으로 초기화를 합니다"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:110
+msgid ""
+"Select whether your prefer 'Copy to Favorites' or 'Move to Favorites' in the"
+" menu depending on the image location:"
+msgstr "이미지 위치에 따라 메뉴에서 당신의 즐겨찾기가 '즐겨찾기에 복사합니다' 혹은 '즐겨찾기로 이동합니다' 인지를 선택하십시오:"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:155
+msgid ""
+"Please enter one entry per line, each entry in the form <Folder>:<Copy, Move or Both>, where Folder can be Downloaded, Fetched, Others or a specific folder path.\n"
+"Order is important. When an image is shown, the first folder in this list which contains the image will determine which operations will be shown in Variety's menu. 'Others' matches any file and should be last in the list.\n"
+"\n"
+"Example:\n"
+"\tDownloaded:Copy\n"
+"\tFetched:Move\n"
+"\t/pics/RandomImages:Move\n"
+"\t/pics/OrganizedAlbums:Copy\n"
+"\tOthers:Both"
+msgstr ""
+"한 줄마다 한 항목을 입력하시고, 내려받기, 불러올 수 있는 폴더, 다른 사항 혹은 특정 폴더 경로와 같은 각각 항목을 <폴더>:<복사합니다, 움직입니다, 혹은 두 개를 동시에 사용합니다>와 같은 형식으로 입력하십시오.\n"
+"여기서 중요한 것은 순서입니다. 이미지가 보일 때, 목록에서 이미지를 함유한 첫 번째 폴더는 버라이어티 메뉴에 보일 어떤 직업을 수행할지 정할 것입니다. '다른 사항'은 아무 파일과 관련시킬 것이며 목록의 끝 부분에 있어야 합니다.\n"
+"\n"
+"\n"
+"예:\n"
+"\n"
+"[tab]\n"
+"내려받은 폴더:복사합니다\n"
+"\n"
+"[tab]\n"
+"불러온 폴더:움직입니다\n"
+"\n"
+"[tab]\n"
+"/pics/RandomImages:움직입니다\n"
+"\n"
+"[tab]\n"
+"/pics/OrganizedAlbums:복사합니다\n"
+"\n"
+"[tab]\n"
+"다른 사항:두 개를 동시에 사용합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:24
+msgid "seconds"
+msgstr "초"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:28
+#: ../data/ui/PreferencesVarietyDialog.ui:50
+msgid "minutes"
+msgstr "분"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:32
+#: ../data/ui/PreferencesVarietyDialog.ui:54
+msgid "hours"
+msgstr "시간"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:36
+#: ../data/ui/PreferencesVarietyDialog.ui:58
+msgid "days"
+msgstr "일"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:196
+#: ../data/ui/PreferencesVarietyDialog.ui:672
+msgid "General"
+msgstr "일반 설정"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:209
+msgid "Start Variety when the computer starts"
+msgstr "컴퓨터를 시작할 때 버라이어티 실행하기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:236
+msgid "Change wallpaper every "
+msgstr "배경화면을 바꾸는 주기 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:257
+#: ../data/ui/PreferencesVarietyDialog.ui:258
+#: ../data/ui/PreferencesVarietyDialog.ui:275
+#: ../data/ui/PreferencesVarietyDialog.ui:276
+msgid "Minimum interval is 5 seconds"
+msgstr "최소 간격은 5초입니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:303
+msgid "Change wallpaper on start"
+msgstr "시작할 때 배경화면 바꾸기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:390
+msgid "Enabled"
+msgstr "사용됨"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:401
+msgid "Type"
+msgstr "형식"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:412
+msgid "Location"
+msgstr "위치"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:448
+msgid "_Add..."
+msgstr "추가하기(_A)..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:454
+#: ../data/ui/PreferencesVarietyDialog.ui:455
+msgid "Add images, folders or online image sources"
+msgstr "이미지, 폴더 혹은 온라인 이미지 소스를 추가합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:467
+msgid "_Open Folder"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:472
+#: ../data/ui/PreferencesVarietyDialog.ui:473
+#: ../data/ui/PreferencesVarietyDialog.ui:491
+#: ../data/ui/PreferencesVarietyDialog.ui:492
+msgid "Edit the selected source"
+msgstr "선택한 소스를 편집합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:486
+msgid "_Edit..."
+msgstr "편집하기(_E)..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:505
+msgid "_Remove..."
+msgstr "제거하기(_R)..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:511
+#: ../data/ui/PreferencesVarietyDialog.ui:512
+msgid "Remove selected image sources"
+msgstr "선택한 이미지 소스를 제거합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:525
+msgid "_Use"
+msgstr "사용하기(_U)"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:530
+#: ../data/ui/PreferencesVarietyDialog.ui:531
+msgid "Enable the selected sources and disable all others"
+msgstr "선택한 소스를 사용하고 다른 모든 소스를 사용하지 않습니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:582
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:606
+msgid "Copy favorite wallpapers to "
+msgstr "선호하는 배경화면을 다음으로 복사합니다 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:691
+msgid "Filters"
+msgstr "필터"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:716
+msgid ""
+"Randomly apply these filters to the displayed wallpapers (thanks to the "
+"wonderful ImageMagick):"
+msgstr "이 필터를 표시된 배경화면에 무작위로 적용합니다(환상적인 프로그램인 이미지매직에 감사를 표합니다):"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:788
+msgid "Quotes"
+msgstr "명언"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:801
+msgid "Show random wise quotes on the desktop"
+msgstr "바탕화면에 무작위 지혜로운 명언을 보기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:840
+msgid "Text color: "
+msgstr "문자 색깔: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:869
+msgid "Text font: "
+msgstr "문자 글꼴: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:913
+msgid "Backdrop color: "
+msgstr "배경 색깔: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:941
+msgid "Backdrop opacity: "
+msgstr "배경 불투명도: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:955
+msgid " Transparent"
+msgstr " 투명"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:986
+msgid "Opaque"
+msgstr "불투명"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1004
+msgid "Draw a text shadow"
+msgstr "문자에 그림자를 그리기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1028
+#: ../data/ui/PreferencesVarietyDialog.ui:1777
+msgid "Appearance"
+msgstr "외형"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1059
+msgid "Quotes area width: "
+msgstr "따옴표 공간 너비: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1073
+msgid "Narrow "
+msgstr "좁은 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1104
+msgid "Wide"
+msgstr "넓은"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1128
+msgid "Horizontal position: "
+msgstr "수평 위치: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1142
+msgid "Left "
+msgstr "좌측 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1197
+msgid "Vertical position: "
+msgstr "수직 위치: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1211
+msgid "Top "
+msgstr "상단 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1264
+msgid "Placement"
+msgstr "배치"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1298
+msgid "Show quotes from these sources: "
+msgstr "이 소스로부터 명언 보기: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1372
+msgid ""
+"<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>More "
+"plugins</a></small>"
+msgstr ""
+"<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>더 많은 "
+"플러그인</a></small>"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1391
+msgid "Show only these tags and authors. Leave empty to show random quotes."
+msgstr "이 태그 및 저자만 봅니다. 공란으로 남겨서 무작위 명언을 봅니다."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1453
+msgid "Example: funny, inspirational"
+msgstr "예: 웃긴, 고무적인"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1466
+msgid "Example: Albert Einstein, Voltaire"
+msgstr "예: 알베르트 아인슈타인, 볼테르"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1479
+msgid "Authors: "
+msgstr "저자: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1500
+msgid "Sources and filtering"
+msgstr "소스 및 필터링"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1526
+msgid "Change quote every "
+msgstr "명언을 바꾸는 주기 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1547
+#: ../data/ui/PreferencesVarietyDialog.ui:1548
+#: ../data/ui/PreferencesVarietyDialog.ui:1565
+#: ../data/ui/PreferencesVarietyDialog.ui:1566
+msgid "Minimum interval is 10 seconds"
+msgstr "최소 간격은 10초입니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1593
+msgid "Regular change"
+msgstr "정기적으로 변경하기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1622
+msgid "Clock"
+msgstr "시계"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1635
+msgid ""
+"Show a nice big digital clock on the desktop, displaying the current time "
+"and date"
+msgstr "크고 멋진 디지털 시계를 바탕화면에 보여서, 현재 시각 및 날짜를 표시합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1640
+msgid ""
+"To configure the clock's appearance edit the clock_filter property in "
+"Variety's settings file (~/.config/variety/variety.conf). Use the comments "
+"in ~/.config/variety/variety_latest_default.conf as a guide."
+msgstr ""
+"시계의 외형을 설정하시려면 버라이어티의 설정 파일에서 clock_filter 속성을 "
+"편집하십시오(~/.config/variety/variety.conf). "
+"~/.config/variety/variety_latest_default.conf에 있는 설명을 참고하셔서 안내문으로 사용하십시오."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1676
+msgid "Clock font: "
+msgstr "시계 글꼴: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1719
+msgid "Date font: "
+msgstr "날짜 글꼴: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1760
+msgid ""
+"These don't work? <a "
+"href=\"https://answers.launchpad.net/variety/+faq/2138\">Read here</a>. How "
+"to further configure the clock? <a "
+"href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">Read "
+"here</a>."
+msgstr ""
+"이 방법의 효과가 미미하셨습니까? <a "
+"href=\"https://answers.launchpad.net/variety/+faq/2138\">여기에 들어가셔서 "
+"읽어보십시오</a>. 어떻게 시계를 고급 설정을 합니까? <a "
+"href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">여기에 "
+"들어가셔서 읽어보십시오</a>."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1803
+msgid "Effects"
+msgstr "효과"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1831
+msgid "Images for slideshow"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1853
+msgid "Favorite images"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1872
+msgid "Images in all enabled image sources"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1890
+msgid "All images in the Downloads folder"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1915
+msgid "Custom folder (includes images in subfolders) "
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1977
+msgid "Order of images in slideshow "
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1991
+msgid "Random"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1992
+msgid "By name, A to Z"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1993
+msgid "By name, Z to A"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1994
+msgid "By date, oldest first"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1995
+msgid "By date, newest first"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2027
+msgid "Screen"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2052
+msgid "Run on monitor"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2088
+msgid "Window mode for the slideshow "
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2102
+msgid "Fullscreen"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2103
+msgid "Desktop (stays below other windows)"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2104
+msgid "Maximized window"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2105
+msgid "Normal window"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2150
+msgid "Dynamics"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2177
+msgid "Interval between image changes "
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2206
+msgid " seconds"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2235
+msgid "Quick fade "
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2265
+msgid "Slow fade"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2289
+msgid "Less zoom"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2318
+msgid "More zoom"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2342
+msgid "Less pan"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2371
+msgid "More pan"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2395
+msgid "Reset to defaults"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2429
+msgid "Changes on this page take effect after the slideshow is restarted"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2442
+msgid "Start slideshow now"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2470
+msgid "Slideshow"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2497
+msgid "Fetch folder"
+msgstr "폴더를 불러옵니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2520
+msgid "Save manually downloaded wallpapers to "
+msgstr "수동으로 내려받은 배경화면 저장하기 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2574
+msgid "Drag and drop"
+msgstr "끌기와 놓기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2594
+msgid ""
+"Variety's icon in the launcher serves as a drop target. Drop any image URL or file on it and it will be saved to your fetch folder. You can then press Next to see it on your desktop.\n"
+"To show the icon in the launcher choose About or Preferences. You may wish to lock it there for easy drag-and-drop access."
+msgstr ""
+"런처에 있는 버라이어티의 아이콘은 대상을 놓는 장치로써 사용됩니다. 이 아이콘에 아무 이미지 URL이나 파일을 놓으시면 당신의 불러오기 폴더에 저장할 것입니다. 그러고 나서 당신은 다음을 누르셔서 당신의 바탕화면에서 이것을 볼 수 있습니다.\n"
+"런처에 있는 아이콘을 보시려면 설명 혹은 환경 설정을 선택하십시오. 당신은 쉽게 끌기-와-놓기를 사용하기 위해 이 아이콘을 바탕화면에 잠그실 수 있습니다."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2628
+msgid "Clipboard monitoring"
+msgstr "클립보드 모니터링"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2641
+msgid "Monitor clipboard for image URLs and fetch them"
+msgstr "이미지 URL 클립보드를 관리하고 불러옵니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2663
+msgid "But fetch only when the URL host is one of these:"
+msgstr "URL 호스트가 이들 중 하나일 때 불러오기만 합니다:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2728
+msgid "Manual downloading"
+msgstr "수동 내려받기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2748
+msgid "When possible use images that:"
+msgstr "가능하다면 이러한 이미지를 사용합니다:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2784
+msgid "Have landscape orientation"
+msgstr "가로 방향으로 전환합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2809
+msgid "Are big at least "
+msgstr "최소 만큼 크게 합니다 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2831
+msgid "50"
+msgstr "50"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2832
+msgid "80"
+msgstr "80"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2833
+msgid "100"
+msgstr "100"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2848
+msgid "% of the screen resolution"
+msgstr "화면 해상도의 %"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2882
+msgid "Color"
+msgstr "색깔"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2901
+msgid "Are dark or light:"
+msgstr "어둡거나 밝게 합니다:"
+
+#. Color option - images that are dark or light
+#: ../data/ui/PreferencesVarietyDialog.ui:2923
+msgctxt "Color option - images that are dark or light"
+msgid "Dark"
+msgstr "어둡게"
+
+#. Color option - images that are dark or light
+#: ../data/ui/PreferencesVarietyDialog.ui:2924
+msgctxt "Color option - images that are dark or light"
+msgid "Light"
+msgstr "밝게"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2949
+msgid "Contain this color: "
+msgstr "이 색깔을 함유합니다: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2985
+msgid "(Takes effect after some initial searching)"
+msgstr "(초기 검색을 마치고 나서 효과가 적용됩니다)"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3024
+msgid "Rating"
+msgstr "평점"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3041
+msgid "Have EXIF rating at least "
+msgstr "최소 점 만큼의 EXIF 평점을 가지고 있습니다 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3064
+msgid "1"
+msgstr "1"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3065
+msgid "2"
+msgstr "2"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3066
+msgid "3"
+msgstr "3"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3067
+msgid "4"
+msgstr "4"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3068
+msgid "5"
+msgstr "5"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3104
+msgid "Color and size"
+msgstr "색깔 및 크기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3131
+msgid "Indicator Icon"
+msgstr "지표 아이콘"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3154
+msgid "Indicator icon:"
+msgstr "지표 아이콘:"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3170
+msgctxt "Icon option"
+msgid "Light"
+msgstr "밝음"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3171
+msgctxt "Icon option"
+msgid "Dark"
+msgstr "어둠"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3172
+msgctxt "Icon option"
+msgid "Number 1"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3173
+msgctxt "Icon option"
+msgid "Number 2"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3174
+msgctxt "Icon option"
+msgid "Number 3"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3175
+msgctxt "Icon option"
+msgid "Number 4"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3176
+msgctxt "Icon option"
+msgid "Use current wallpaper"
+msgstr "현재 배경화면을 사용합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3177
+msgctxt "Icon option"
+msgid "Custom image..."
+msgstr "사용자 설정 이미지..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3178
+msgctxt "Icon option"
+msgid "None"
+msgstr "사용 안 함"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3195
+msgid "Select an icon"
+msgstr "아이콘을 선택하십시오"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3219
+msgid ""
+"When the icon is hidden, Variety can be controlled from the command line, or"
+" from the launcher quicklist. Run \"variety --help\" to see all available "
+"commands."
+msgstr ""
+"아이콘이 숨겨져 있을 때, 버라이어티는 명령 줄이나, 빠른 런처 목록으로부터 제어될 수 있습니다. \"variety --help\"를 "
+"실행하셔서 모든 유효한 명령어를 보십시오."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3249
+msgid "Favorites Operations"
+msgstr "즐겨찾기 작업"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3272
+msgid "Favorites operations to show in main menu:"
+msgstr "주메뉴에서 즐겨찾기 작업을 봅니다:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3288
+msgid "Copy to Favorites"
+msgstr "즐겨찾기에 복사합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3290
+msgid "Both Copy and Move"
+msgstr "복사 및 이동을 동시에 사용합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3291
+msgid "Depends on folder..."
+msgstr "폴더에 따라..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3348
+msgid "Login Screen Support"
+msgstr "로그인 화면 지원"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3370
+msgid ""
+"Make sure the wallpapers set by Variety will be used on the login screen"
+msgstr "버라이어티가 설정한 배경화면이 로그인 화면에서 사용될 것임을 명심하십시오"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3394
+msgid ""
+"<b>Privacy warning:</b> To show your wallpaper LightDM needs read "
+"permissions over the image. With this option on, Variety will copy the "
+"wallpapers to a public folder and change their permissions to make them "
+"readable by all. By default, the folder is ~/Pictures if your home folder in"
+" not encrypted, and /usr/share/backgrounds if it is. Please use with care on"
+" multiuser systems."
+msgstr ""
+"<b>개인 정보 침해 주의:</b> 당신의 배경화면을 보시려면 라이트DM이 이미지를 읽을 수 있는 권한이 필요합니다. 이 선택 사항을 "
+"사용하시면, 버라이어티는 배경화면을 공용 폴더에 복사할 것이며 이 이미지를 읽기 가능으로 설정하는 것으로 이것의 권한을 바꿀 것입니다. "
+"기본으로, 만약 당신의 홈 폴더가 암호화되지 않았다면 폴더는 ~/Pictures이며, 암호화되었다면 폴더는 "
+"/usr/share/backgrounds입니다. 다중 사용자 시스템에서는 이 선택 사항을 주의 깊게 사용하십시오."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3416
+msgid "Copy wallpaper image files to this folder: "
+msgstr "배경화면 이미지 파일을 이 폴더에 복사합니다: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3443
+msgid "Reset to default"
+msgstr "기본 설정으로 초기화를 합니다"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3458
+msgid "Still doesn't work?"
+msgstr "아직도 실행되지 않으십니까?"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3488
+msgid ""
+"It seems your home folder is encrypted, so using folders inside it will not "
+"work."
+msgstr "당신의 홈 폴더가 암호화 상태인듯합니다, 그러므로 이 프로그램 안에서 폴더를 사용하는 것은 불가능합니다."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3509
+msgid "You don't have write permissions for this folder."
+msgstr "당신은 이 폴더에 작성 권한을 가지고 있지 않습니다."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3526
+msgid "Permissions do not allow LightDM to read files from this folder."
+msgstr "이 권한은 라이트DM이 이 폴더에 있는 파일을 읽는 걸 허락하지 않습니다."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3543
+msgid ""
+"Variety can adjust the permissions, but you will have to provide superuser "
+"privileges."
+msgstr "버라이어티는 권한을 조정할 수 있지만, 당신은 관리자 권한을 제공하셔야 합니다."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3600
+msgid "Customize"
+msgstr "사용자 설정"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3619
+#: ../data/ui/PreferencesVarietyDialog.ui:3865
+msgid "Tips and tricks"
+msgstr "비법과 요령"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3667
+msgid "Recent changes"
+msgstr "최근 변경 사항"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3719
+msgid "Visit website"
+msgstr "웹사이트 방문하기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3754
+msgid "Report a bug or request a feature"
+msgstr "버그를 보고하거나 새로운 기능 추가 요구하기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3788
+msgid "Send feedback"
+msgstr "피드백 보내기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3821
+#: ../data/ui/PreferencesVarietyDialog.ui:3885
+msgid "Donate to Variety"
+msgstr "버라이어티에 기부하기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3833
+#: ../data/ui/PreferencesVarietyDialog.ui:3919
+msgid "Donate via PayPal"
+msgstr "페이팔을 통해 기부하기"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3903
+msgid ""
+"I am developing Variety in my spare time, which usually means the late hours after my kids go to bed. Any amount you donate will be appreciated. It will show me Variety is valued by you - the users - and will motivate me to continue working actively on it.\n"
+"\n"
+"Thank you,\n"
+"Peter Levi"
+msgstr ""
+"나는 주로 내 자녀들이 취침한 후에 늦은 시간인, 내 자투리 시간을 활용해서 버리어이티를 개발합니다. 당신이 저에게 아무 액수만큼 기부하시면 고맙게 여기겠습니다. 이는 저에게 버라이어티가 당신과 - 여러 사용자에게 가치가 있다는 것을 보여주고 - 저에게 이 프로그램을 계속해서 활발하게 작업할 수 있는 동기를 유발합니다.\n"
+"\n"
+"이 프로그램을 사용해주셔서 감사합니다,\n"
+"\n"
+"피터 레비"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3951
+msgid "To donate in Bitcoin, please send to this wallet:"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3964
+msgid "bc1qgxlvmwe2pj5lvku6vm53edes3q7c3ykta7xyu4"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:14
+msgid "Variety - Privacy Notice"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:45
+msgid "Reject and Quit"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:58
+msgid "Accept and Continue"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:97
+msgid "<span font=\"15\" weight=\"bold\">Privacy Notice</span>"
+msgstr ""
+
+#. Main text for the Privacy Notice dialog
+#: ../data/ui/PrivacyNoticeDialog.ui:124
+msgid ""
+"Before we start, here are some things you need to be aware of and agree to:\n"
+"\n"
+"<b>Variety is an open-source application, provided as is, without any warranties</b>. By using it, you agree to the terms and conditions of the <a href=\"https://www.gnu.org/licenses/gpl-3.0.en.html\">GNU GPLv3 license</a> under which it is distributed.  \n"
+"\n"
+"<b>Variety is an internet-connected application.</b> With default settings, Variety downloads images from the internet. Web servers it downloads from may collect information about your device, like IP address. Variety does not send any personally identifiable information. By using Variety, you accept its use of internet connectivity. Note that all online image sources can be disabled. \n"
+"\n"
+"<b>Variety fetches and applies rate limiting settings defined by the development team.</b> This may affect the rate at which it downloads new images, but it helps ensure Variety can work regardless of how many people are running it. These settings will be downloaded from gist.github.com where we host them.\n"
+"\n"
+"<b>Some image sources require us to track additional information when enabled.</b> For example the terms of <a href=\"https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines\">Unsplash</a> require us to track and report when users download and view images from Unsplash."
+msgstr ""
+
+#: ../data/ui/WelcomeDialog.ui:13 ../data/ui/WelcomeDialog.ui:76
+msgid "Welcome to Variety!"
+msgstr "버라이어티에 오신 걸 환영합니다!"
+
+#: ../data/ui/WelcomeDialog.ui:38
+msgid "Continue"
+msgstr "계속"
+
+#: ../data/ui/WelcomeDialog.ui:94
+msgid ""
+"Variety is an automatic wallpaper changer. It rotates your desktop wallpaper"
+" on a regular basis using local images or images downloaded from various "
+"online sources. It runs quietly in the background - to control it, click "
+"this icon in your system tray:"
+msgstr ""
+"버라이어티는 자동 배경화면 바꾸기 프로그램입니다. 이 프로그램은 당신의 데스크톱 배경화면을 로컬 이미지 혹은 여러 온라인 소스로부터 "
+"내려받은 이미지를 사용해서 규칙적으로 회전하도록 합니다. 버리아어티는 배경화면에서 조용히 실행되며 - 제어하시려면, 당신의 시스템 알림 "
+"상자에 있는 아이콘을 누르십시오:"
+
+#: ../data/ui/WelcomeDialog.ui:124
+msgid ""
+"Variety is open-source software, created by Peter Levi, a software developer"
+" from Bulgaria. If you like it, please <a "
+"href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&no_recurring=0&item_name=Variety+Wallpaper+Changer&currency_code=EUR\">donate</a>."
+msgstr ""
+"버라이어티는 오픈-소스 소프트웨어이자, 불가리아의 소프트웨어 개발자인, 피터 레비에 의해 개발되었습니다. 만약 당신이 이 소프트웨어를 "
+"좋아하신다면, <a href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&no_recurring=0&item_name=Variety+Wallpaper+Changer&currency_code=EUR\">기부</a>를 하십시오."
+
+#: ../data/ui/WelcomeDialog.ui:143
+msgid ""
+"Now please take some time to set your preferences on the following screens."
+msgstr "지금부터 당신은 시간을 두셔서 다음 화면에 있는 당신만의 환경 설정을 설정하십시오."

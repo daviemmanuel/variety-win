@@ -1,0 +1,20 @@
+{
+    "author": "автор",
+    "authorURL": "url",
+    "description": "проба2 проба2",
+    "extraData": {
+        "key1": "val1",
+        "key2": "val2"
+    },
+    "headline": "проба1 проба1",
+    "imageURL": "d",
+    "keywords": [
+        "дума1",
+        "дума2"
+    ],
+    "sfwRating": 50,
+    "sourceLocation": "c",
+    "sourceName": "a",
+    "sourceType": "flickr",
+    "sourceURL": "b"
+}

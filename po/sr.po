@@ -1,0 +1,1937 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# James Lu <james@overdrivenetworks.com>, 2021
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-07-27 21:49-0700\n"
+"PO-Revision-Date: 2021-07-28 05:05+0000\n"
+"Last-Translator: James Lu <james@overdrivenetworks.com>, 2021\n"
+"Language-Team: Serbian (https://www.transifex.com/variety/teams/123174/sr/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sr\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: ../variety/AddFlickrDialog.py:148
+msgid "No images found"
+msgstr "Нисам пронашао ниједну слику"
+
+#: ../variety/FlickrDownloader.py:45
+msgid "Images from Flickr"
+msgstr ""
+
+#: ../variety/FolderChooser.py:67
+msgid "Choose a folder"
+msgstr "Изаберите фасциклу"
+
+#: ../variety/FolderChooser.py:70 ../variety/PreferencesVarietyDialog.py:588
+#: ../variety/PreferencesVarietyDialog.py:629
+msgid "Cancel"
+msgstr "Откажи"
+
+#: ../variety/FolderChooser.py:70
+msgid "OK"
+msgstr "У реду"
+
+#: ../variety/ImageFetcher.py:62 ../variety/ImageFetcher.py:108
+msgid "Fetching"
+msgstr "Набављам"
+
+#: ../variety/ImageFetcher.py:66 ../variety/ImageFetcher.py:76
+#: ../variety/ImageFetcher.py:83 ../variety/ImageFetcher.py:117
+#: ../variety/VarietyWindow.py:2484
+msgid "Not an image"
+msgstr "Није слика"
+
+#: ../variety/ImageFetcher.py:123
+msgid "Image too small, ignoring it"
+msgstr "Слика је превише мала, занемарујем је"
+
+#: ../variety/ImageFetcher.py:148
+#, python-format
+msgid "Sorry, got %s error..."
+msgstr "Извините, добих „%s“ грешку..."
+
+#: ../variety/ImageFetcher.py:149
+msgid "This means the link is no longer valid"
+msgstr "Ово значи да веза није више исправна"
+
+#: ../variety/ImageFetcher.py:153
+msgid "Fetch failed for some reason"
+msgstr "Набавка није успела због нечега"
+
+#: ../variety/ImageFetcher.py:155
+msgid ""
+"To get more information, please run Variety from terminal with -v option and"
+" retry the action"
+msgstr ""
+"За више података, покрените програм у терминалу са опцијом „-v“ и поново "
+"покушајте радњу"
+
+#: ../variety/indicator.py:63 ../variety/indicator.py:110
+#: ../variety/indicator.py:179
+msgid "_Next"
+msgstr "_Следећа"
+
+#: ../variety/indicator.py:68 ../variety/indicator.py:115
+#: ../variety/indicator.py:184
+msgid "_Previous"
+msgstr "_Претходна"
+
+#: ../variety/indicator.py:75
+msgid "Current desktop wallpaper"
+msgstr "Тренутна позадина површи"
+
+#: ../variety/indicator.py:79
+msgid "Show origin"
+msgstr "Прикажи извор"
+
+#: ../variety/indicator.py:90 ../variety/ThumbsManager.py:177
+#: ../variety/VarietyWindow.py:729
+msgid "Copy to _Favorites"
+msgstr "Умножи у _омиљене"
+
+#: ../variety/indicator.py:95 ../variety/VarietyWindow.py:738
+#: ../data/ui/PreferencesVarietyDialog.ui:3289
+msgid "Move to Favorites"
+msgstr "Премести у омиљене"
+
+#: ../variety/indicator.py:101 ../variety/ThumbsManager.py:197
+msgid "Delete to _Trash"
+msgstr "Пребаци у _смеће"
+
+#: ../variety/indicator.py:120 ../variety/indicator.py:189
+msgid "_Next, skipping forward history"
+msgstr "_Следећи, прескачући историјат за напред"
+
+#: ../variety/indicator.py:130
+msgid ""
+"Tip: Scroll wheel over icon\n"
+"for Next and Previous"
+msgstr ""
+"Савет: Премакните точкић преко\n"
+"иконице за следећу и претходну"
+
+#: ../variety/indicator.py:136 ../variety/indicator.py:200
+#: ../variety/VarietyWindow.py:873 ../variety/VarietyWindow.py:895
+msgid "Pause on current"
+msgstr "Застани на текућој"
+
+#: ../variety/indicator.py:140
+msgid "_Image"
+msgstr "_Слика"
+
+#: ../variety/indicator.py:147 ../variety/ThumbsManager.py:206
+msgid "Where is it from?"
+msgstr "Одакле је ово?"
+
+#: ../variety/indicator.py:151
+msgid "Show without effects"
+msgstr "Прикажи без дејства"
+
+#: ../variety/indicator.py:161
+msgid "Google Image Search"
+msgstr "Гуглова претрага слика"
+
+#: ../variety/indicator.py:168 ../variety/ThumbsManager.py:169
+msgid "Set EXIF Rating"
+msgstr "Подеси ЕКСИФ оцену"
+
+#: ../variety/indicator.py:206 ../variety/VarietyWindow.py:902
+msgid "Save to Favorites"
+msgstr "Сачувај у омиљеним"
+
+#: ../variety/indicator.py:211
+msgid "View Favorites..."
+msgstr "Прегледај омиљене..."
+
+#: ../variety/indicator.py:218
+msgid "Copy to Clipboard"
+msgstr "Умножи у оставу"
+
+#: ../variety/indicator.py:228
+msgid "Google Quote"
+msgstr "Гуглови цитати"
+
+#: ../variety/indicator.py:233
+msgid "Google Author"
+msgstr "Гуглов аутор"
+
+#: ../variety/indicator.py:240 ../variety/indicator.py:296
+msgid "Preferences..."
+msgstr "Поставке..."
+
+#: ../variety/indicator.py:250
+msgid "Turn off"
+msgstr "Искључи"
+
+#: ../variety/indicator.py:255
+msgid "_Quote"
+msgstr "_Цитат"
+
+#: ../variety/indicator.py:262
+msgid "_History"
+msgstr "_Историјат"
+
+#: ../variety/indicator.py:268
+msgid "_Wallpaper Selector"
+msgstr "_Избирач позадине"
+
+#: ../variety/indicator.py:276
+msgid "Recent _Downloads"
+msgstr "Скорашња _преузимања"
+
+#: ../variety/indicator.py:284
+msgid "Start Slideshow"
+msgstr "Покрени покретни приказ"
+
+#: ../variety/indicator.py:300
+msgid "About"
+msgstr "О програму"
+
+#: ../variety/indicator.py:304 ../data/ui/PreferencesVarietyDialog.ui:3991
+msgid "Donate"
+msgstr "Прилог"
+
+#: ../variety/indicator.py:308
+msgid "Quit"
+msgstr "Изађи"
+
+#: ../variety/__init__.py:121
+msgid "Terminating signal received, quitting..."
+msgstr "Примио сам знак за прекид, излазим..."
+
+#: ../variety/__init__.py:195
+msgid ""
+"Variety is already running. Sending the command to the running instance."
+msgstr "Разноврсност је већ покренута. Шаљем наредбу покренутом примерку."
+
+#: ../variety/PreferencesVarietyDialog.py:85
+msgid " (Profile: {})"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:87
+#: ../data/ui/PreferencesVarietyDialog.ui:121
+msgid "Variety Preferences"
+msgstr "Поставке Разноврсности"
+
+#: ../variety/PreferencesVarietyDialog.py:246
+msgid "All"
+msgstr "Све"
+
+#: ../variety/PreferencesVarietyDialog.py:396
+#: ../variety/PreferencesVarietyDialog.py:595
+#: ../data/ui/PreferencesVarietyDialog.ui:342
+msgid "Images"
+msgstr "Слике"
+
+#: ../variety/PreferencesVarietyDialog.py:396
+msgid "Add individual wallpaper images"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:398
+msgid "Folders"
+msgstr "Фасцикле"
+
+#: ../variety/PreferencesVarietyDialog.py:399
+msgid "Searched recursively for up to 10000 images, shown in random order"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:405
+msgid "Sequential Albums (order by filename)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:406
+msgid "Searched recursively for images, shown in sequence (by filename)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:412
+msgid "Sequential Albums (order by date)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:413
+msgid "Searched recursively for images, shown in sequence (by file date)"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:419 ../data/ui/AddFlickrDialog.ui:83
+msgid "Flickr"
+msgstr "Фликр"
+
+#: ../variety/PreferencesVarietyDialog.py:419
+msgid "Fetch images from Flickr"
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:461
+msgid "Remove the source, keep the files"
+msgstr "Уклони извор, задржи датотеке"
+
+#: ../variety/PreferencesVarietyDialog.py:463
+msgid "Remove the sources, keep the files"
+msgstr "Уклони изворе, задржи датотеке"
+
+#: ../variety/PreferencesVarietyDialog.py:474
+msgid "Remove the source and delete the downloaded files"
+msgstr "Уклони извор и избриши преузете датотеке"
+
+#: ../variety/PreferencesVarietyDialog.py:476
+msgid "Remove the sources and delete the downloaded files"
+msgstr "Уклони изворе и избриши преузете датотеке"
+
+#: ../variety/PreferencesVarietyDialog.py:511
+#, python-format
+msgid ""
+"Using this source requires wallpaper changing enabled at intervals of %d "
+"minutes or less. Settings were adjusted automatically."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:585
+msgid "Add Images"
+msgstr "Додајте слике"
+
+#: ../variety/PreferencesVarietyDialog.py:588
+#: ../variety/PreferencesVarietyDialog.py:629
+msgid "Add"
+msgstr "Додај"
+
+#: ../variety/PreferencesVarietyDialog.py:613
+msgid ""
+"Add Folders - Only add the root folders, subfolders are searched recursively"
+msgstr ""
+"Додајте фасцикле — Додајте само корене фасцикле, садржане фасцикле се "
+"претражују дубински"
+
+#: ../variety/PreferencesVarietyDialog.py:617
+msgid ""
+"Add Sequential Albums (ordered by filename). Subfolders are searched "
+"recursively."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:621
+msgid ""
+"Add Sequential Albums (ordered by date). Subfolders are searched "
+"recursively."
+msgstr ""
+
+#: ../variety/PreferencesVarietyDialog.py:775
+#: ../data/ui/PreferencesVarietyDialog.ui:3304
+msgid "Edit..."
+msgstr "Уреди..."
+
+#: ../variety/PreferencesVarietyDialog.py:777
+msgid "Open Folder"
+msgstr "Отвори фасциклу"
+
+#: ../variety/PreferencesVarietyDialog.py:783
+msgid "View Image"
+msgstr "Прегледајте слику"
+
+#: ../variety/PreferencesVarietyDialog.py:1166
+#: ../variety/PreferencesVarietyDialog.py:1173
+msgid "No write permissions"
+msgstr "Немате овлашћење за упис"
+
+#: ../variety/PreferencesVarietyDialog.py:1248
+msgid "Could not adjust permissions"
+msgstr "Нисам успео да подесим овлашћења"
+
+#: ../variety/PreferencesVarietyDialog.py:1249
+#, python-format
+msgid ""
+"You may try manually running this command:\n"
+"sudo chmod %s \"%s\""
+msgstr ""
+"Можете покушати ручно да покренете наредбу:\n"
+"sudo chmod %s „%s“"
+
+#: ../variety/QuotesEngine.py:243
+msgid "No quote plugins"
+msgstr "Нема прикључка цитата"
+
+#: ../variety/QuotesEngine.py:243
+msgid "There are no quote plugins installed"
+msgstr "Прикључак цитата није инсталиран"
+
+#: ../variety/QuotesEngine.py:250
+msgid "No suitable quote plugins"
+msgstr "Нема одговарајућег прикључка цитата"
+
+#: ../variety/QuotesEngine.py:251
+msgid ""
+"You have no quote plugins which support searching by keywords and authors"
+msgstr ""
+"Немате прикључак цитата који подржава претрагу по кључним речима и ауторима"
+
+#: ../variety/QuotesEngine.py:266
+msgid "Could not fetch quotes"
+msgstr "Не могу да набавим цитате"
+
+#: ../variety/QuotesEngine.py:267
+msgid "Quotes services may be down, we will continue trying"
+msgstr "Можда су се урушиле услуге цитата, покушаваћемо и даље"
+
+#: ../variety/QuotesEngine.py:271
+msgid "Could not find quotes"
+msgstr "Не могу да нађем цитате"
+
+#: ../variety/QuotesEngine.py:272
+msgid "Maybe you are searching for something very obscure?"
+msgstr "Можда тражите нешто врло непознато?"
+
+#: ../variety/Texts.py:21
+msgid "Keep original"
+msgstr "Задржи изворну"
+
+#: ../variety/Texts.py:22
+msgid "Grayscale"
+msgstr "Лествица сивила"
+
+#: ../variety/Texts.py:23
+msgid "Heavy blur"
+msgstr "Тешко замућење"
+
+#: ../variety/Texts.py:24
+msgid "Soft blur"
+msgstr "Меко замућење"
+
+#: ../variety/Texts.py:25
+msgid "Oil painting"
+msgstr "Уље на платну"
+
+#: ../variety/Texts.py:26
+msgid "Pointilism"
+msgstr "Истачкавање"
+
+#: ../variety/Texts.py:27
+msgid "Pixellate"
+msgstr "Пикселизација"
+
+#: ../variety/Texts.py:31
+msgid "The Favorites folder"
+msgstr "Фасцикла омиљених"
+
+#: ../variety/Texts.py:32
+msgid "The Fetched folder"
+msgstr "Фасцикла преузетих"
+
+#: ../variety/Texts.py:35
+msgid ""
+"Recommended by Variety. Adapts to your taste as you mark images as favorite "
+"or trash."
+msgstr ""
+"Које предлаже Разноврсност. Прилагођава се вашим укусима онако како "
+"означавате слике омиљеним или смећем."
+
+#: ../variety/Texts.py:39
+msgid ""
+"Latest favorites by the other users of Variety. [May contain NSFW images]"
+msgstr ""
+"Последње омиљене других корисника Разноврсности. [Може да садржи НСФВ слике]"
+
+#: ../variety/Texts.py:41
+msgid "Random wallpapers from Desktoppr.co"
+msgstr "Насумичне позадине са Десктоппр.цо-а"
+
+#: ../variety/Texts.py:42
+msgid "NASA's Astronomy Picture of the Day"
+msgstr "НАСА-ина астрономска слика дана"
+
+#: ../variety/Texts.py:43
+msgid "Bing Photo of the Day"
+msgstr "Бингова фотографија дана"
+
+#: ../variety/Texts.py:46
+msgid "High-resolution photos from Unsplash.com"
+msgstr "Фотографије високе резолуције са Унсплаш.ком-а"
+
+#: ../variety/Texts.py:54
+msgid ""
+"You can change the wallpaper back and forth by scrolling the mouse wheel on "
+"top of the indicator icon."
+msgstr ""
+"Можете да мењате позадину назад и напред премицањем точкића миша на врху "
+"иконице указивача."
+
+#: ../variety/Texts.py:57
+#, python-brace-format
+msgid ""
+"If you want to run custom commands every time the wallpaper changes or if "
+"you use an alternative desktop environment, please edit the scripts in "
+"{PROFILE_PATH}scripts. There are examples there for various desktop "
+"environments."
+msgstr ""
+
+#: ../variety/Texts.py:60
+msgid ""
+"Variety can be controlled from the command line and you can use this to "
+"define keyboard shortcuts for the operations you use most often. Run "
+"\"variety --help\" to see all available commands."
+msgstr ""
+"Разноврсност се може контролисати из линије наредби и ви то можете користити"
+" да одредите пречице тастатуре за радње које најчешће користите. Покрените "
+"„variety --help“ да видите све доступне наредбе."
+
+#: ../variety/Texts.py:63
+msgid ""
+"You can drop image links or files on the launcher icon to download them and "
+"use them as wallpapers. For quicker downloading from a specific site, you "
+"can also use clipboard monitoring (see \"Manual downloading\" tab)."
+msgstr ""
+"Можете убацити везе за слике или датотеке на иконици за покретање да их "
+"преузмете и користите као позадине. За брже преузимање са одређеног сајта, "
+"можете такође користити праћење оставом (видите језичак „Ручно преузимање“)."
+
+#: ../variety/Texts.py:66
+msgid ""
+"Applying a heavy blurring filter is a great way to get abstract-looking and "
+"unobtrusive, yet colorful wallpapers, similar in spirit to the default one "
+"in Ubuntu."
+msgstr ""
+"Примена пропусника тешког замућења је одличан начин за добијање апстрактног-"
+"изгледа и ненаметљиве, али обојене позадине, слично у духу са подразумеваним"
+" у Убунтуу."
+
+#: ../variety/Texts.py:69
+#, python-brace-format
+msgid ""
+"Adding your own custom filters is quite easy: open "
+"{PROFILE_PATH}variety.conf in an editor and use the existing filters as an "
+"example. Every filter is just a line of options to be passed to "
+"ImageMagick's magick command."
+msgstr ""
+
+#: ../variety/Texts.py:72
+msgid ""
+"When you select an image source, its images are displayed in a window at the"
+" bottom of the screen. Click an image there to set is as wallpaper. Right-"
+"click to close the window, to modify its appearance or to perform file "
+"operations. You can select multiple image sources to create a \"merged\" "
+"thumbnail view of all of them. Please mind that thumbnail view is limited to"
+" several hundred randomly selected images."
+msgstr ""
+"Када изаберете извор слике, његове слике се приказују у прозору на дну "
+"екрана. Притисните на слику да је поставите као позадину. Притисните десним "
+"тастером миша да затворите прозор, да измените његов изглед или да обавите "
+"радње са датотекама. Можете изабрати више извора слика да направите "
+"„стопљени“ преглед минијатура за све њих. Знајте да је преглед минијатура "
+"ограничен на неколико стотина случајно изабраних слика."
+
+#: ../variety/Texts.py:75
+#, python-brace-format
+msgid ""
+"To enable desktop notifications when the wallpaper changes, uncomment the "
+"two lines at the bottom of {PROFILE_PATH}scripts/set_wallpaper."
+msgstr ""
+
+#: ../variety/Texts.py:78
+msgid ""
+"Variety's indicator icon is themeable - if you you choose the \"Light\" "
+"option for the icon, Variety will first check if the current GTK theme has "
+"an icon named \"variety-indicator\" and will use it instead of the bundled "
+"light icon."
+msgstr ""
+"Иконица указивача Разноврсности темска — ако изаберете „светлу“ опцију за "
+"иконицу, Разноврсност ће прво проверити да ли тренутна Гтк тема има иконицу "
+"под називом „variety-indicator“ и користиће је уместо приложене светле "
+"иконице."
+
+#: ../variety/Texts.py:81
+#, python-brace-format
+msgid ""
+"When you choose to save quotes to Favorites, these are by default saved to "
+"{PROFILE_PATH}favorite_quotes.txt. This file is compatible with Variety's "
+"local files quote source. If you want to use it - copy it to "
+"~/.config/variety/pluginconfig/quotes/ and enable the Local Files quote "
+"source. This file is also compatible with the Unix fortune utility."
+msgstr ""
+
+#: ../variety/ThumbsManager.py:41 ../data/ui/PreferencesVarietyDialog.ui:1242
+msgid "Bottom"
+msgstr "Доле"
+
+#: ../variety/ThumbsManager.py:42
+msgid "Top"
+msgstr "Горе"
+
+#: ../variety/ThumbsManager.py:43
+msgid "Left"
+msgstr "Лево"
+
+#: ../variety/ThumbsManager.py:44 ../data/ui/PreferencesVarietyDialog.ui:1173
+msgid "Right"
+msgstr "Десно"
+
+#: ../variety/ThumbsManager.py:117
+msgid "Position"
+msgstr "Положај"
+
+#: ../variety/ThumbsManager.py:121 ../data/ui/PreferencesVarietyDialog.ui:2771
+msgid "Size"
+msgstr "Величина"
+
+#: ../variety/ThumbsManager.py:125
+msgid "Maximum Shown Images"
+msgstr ""
+
+#: ../variety/ThumbsManager.py:139
+msgid "Show Containing Folder"
+msgstr "Прикажи садржајну фасциклу"
+
+#: ../variety/ThumbsManager.py:152 ../variety/VarietyWindow.py:760
+msgid "Fetched: Show Origin"
+msgstr "Добављено: прикажи изворну"
+
+#: ../variety/ThumbsManager.py:154 ../variety/VarietyWindow.py:764
+#: ../variety/VarietyWindow.py:886
+#, python-format
+msgid "View at %s"
+msgstr "Прегледај у %s"
+
+#: ../variety/ThumbsManager.py:186 ../variety/VarietyWindow.py:730
+msgid "Move to _Favorites"
+msgstr "Премести у _омиљење"
+
+#: ../variety/ThumbsManager.py:220
+msgid "Close"
+msgstr "Затвори"
+
+#: ../variety/ThumbsManager.py:240
+msgid "Could not set EXIF rating"
+msgstr "Не могу да подесим ЕКСИФ оцену"
+
+#: ../variety/ThumbsManager.py:260
+msgid "Unrated"
+msgstr "Без оцене"
+
+#: ../variety/ThumbsManager.py:267
+msgid "Rejected"
+msgstr "Одбијено"
+
+#: ../variety/ThumbsManager.py:380
+msgid "Variety History"
+msgstr "Историјат програма"
+
+#: ../variety/ThumbsManager.py:382
+msgid "Variety Recent Downloads"
+msgstr "Скорашња преузимања"
+
+#: ../variety/ThumbsManager.py:384
+msgid "Variety Images"
+msgstr "Слике програма"
+
+#: ../variety/VarietyOptionParser.py:51
+msgid ""
+"%prog [options] [files or urls]\n"
+"\n"
+"Passing local files will add them to Variety's queue.\n"
+"Passing remote URLs will make Variety fetch them to Fetched folder and place them in the queue.\n"
+"\n"
+"To set a specific wallpaper: %prog --set /some/local/image.jpg\n"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:69
+msgid ""
+"Profile name or full path to the configuration folder Variety should use. If"
+" not specified, this is ~/.config/variety/. If just a name is used instead "
+"of a full path, the profile folder will be ~/.config/variety-"
+"profiles/<name>. Use only when initially starting Variety - changing the "
+"profile path requires restart. Several instances of Variety can be started "
+"when using different profiles, each with its own separate configuration. "
+"This can be used for example to control several different screens or "
+"workspaces under desktop environments like XFCE which allow this. To pass "
+"commands to a running instance, pass the same --profile argument as the one "
+"it was started with in subsequent commands."
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:90
+msgid ""
+"Show logging messages (-vv to -vvvvv will profile various parts of Variety "
+"with increasing detail"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:95
+msgid "Make the running instance quit"
+msgstr "Искључује покренути примерак"
+
+#: ../variety/VarietyOptionParser.py:106
+msgid ""
+"Print the current wallpaper location. Used only when the application is "
+"already running."
+msgstr ""
+"Исписује тренутну путању позадине. Користи се само када је програм већ "
+"покренут."
+
+#: ../variety/VarietyOptionParser.py:115
+msgid "Set the given file as wallpaper, absolute path required"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:119
+msgid "Show Next wallpaper"
+msgstr "Приказује следећу позадину"
+
+#: ../variety/VarietyOptionParser.py:123
+msgid "Show Previous wallpaper"
+msgstr "Приказује претходну позадину"
+
+#: ../variety/VarietyOptionParser.py:130
+msgid "Show Next wallpaper, skipping the forward history"
+msgstr "Приказује следећу позадину прескачући историјат наредних позадина"
+
+#: ../variety/VarietyOptionParser.py:139
+msgid ""
+"Move current wallpaper to Trash. Used only when the application is already "
+"running."
+msgstr ""
+"Премешта тренутну позадину у смеће. Користи се само када је програм већ "
+"покренут."
+
+#: ../variety/VarietyOptionParser.py:149
+msgid ""
+"Copy current wallpaper to Favorites. Used only when the application is "
+"already running."
+msgstr ""
+"Умножава тренутну позадину у омиљене. Користи се само када је програм већ "
+"покренут."
+
+#: ../variety/VarietyOptionParser.py:158
+msgid ""
+"Move current wallpaper to Favorites. Used only when the application is "
+"already running."
+msgstr ""
+"Премешта тренутну позадину у омиљене. Користи се само када је програм већ "
+"покренут."
+
+#: ../variety/VarietyOptionParser.py:163
+msgid "Pause on current image"
+msgstr "Застаје на текућој слици"
+
+#: ../variety/VarietyOptionParser.py:167
+msgid "Resume regular image changes"
+msgstr "Наставља са редовним променама слика"
+
+#: ../variety/VarietyOptionParser.py:174
+msgid "Toggle Pause/Resume state"
+msgstr "Окида стање застајања и наставка"
+
+#: ../variety/VarietyOptionParser.py:181
+msgid "Toggle \"Show Without Effects\" for current image"
+msgstr ""
+
+#: ../variety/VarietyOptionParser.py:185
+msgid "Show Next quote"
+msgstr "Приказује следећи цитат"
+
+#: ../variety/VarietyOptionParser.py:192
+msgid "Show Previous quote"
+msgstr "Приказује претходни цитат"
+
+#: ../variety/VarietyOptionParser.py:199
+msgid "Show Next quote, skipping the forward history"
+msgstr "Приказује следећи цитат, прескачући историјат наредних позадина"
+
+#: ../variety/VarietyOptionParser.py:206
+msgid "Toggle Quotes Pause/Resume state"
+msgstr "Окида стање застајања и наставка цитата"
+
+#: ../variety/VarietyOptionParser.py:213
+msgid "Save the current quote to Favorites"
+msgstr "Чува текући цитат у омиљеним"
+
+#: ../variety/VarietyOptionParser.py:217
+msgid "Toggle History display"
+msgstr "Окида приказ историјата"
+
+#: ../variety/VarietyOptionParser.py:224
+msgid "Toggle Recent Downloads display"
+msgstr "Окида приказ скорашњих преузимања"
+
+#: ../variety/VarietyOptionParser.py:232
+msgid "Show Preferences dialog"
+msgstr "Приказује прозор поставки"
+
+#: ../variety/VarietyOptionParser.py:241
+msgid ""
+"Show manual wallpaper selector - the thumbnail bar filled with images from "
+"the active image sources"
+msgstr ""
+"Приказује ручног избирача позадина — траку минијатура испуњену сликама из "
+"активних извора слика"
+
+#: ../variety/VarietyOptionParser.py:251
+msgid ""
+"Sets and applies an option. The option names are the same that are used in "
+"Variety's config file ~/.config/variety/variety.conf. Multiple options can "
+"be set in a single command. Example: 'variety --set-option icon Dark --set-"
+"option clock_enabled True'. USE WITH CAUTION: You are changing the settings "
+"file directly in an unguarded way."
+msgstr ""
+"Подешава и примењује опцију. Називи опција су исти као и они у датотеци "
+"подешавања „~/.config/variety/variety.conf“. Више опција може бити подешено "
+"у једној наредби. Пример: „variety --set-option icon Dark --set-option "
+"clock_enabled True“. КОРИСТИТЕ УЗ ОПРЕЗ: Мењате датотеку подешавања "
+"непосредно на незаштићен начин."
+
+#: ../variety/VarietyOptionParser.py:264
+msgid "options --next/--fast-forward and --previous are mutually exclusive"
+msgstr "опције „--next/--fast-forward“ и „--previous“ се узајамно искључују"
+
+#: ../variety/VarietyOptionParser.py:267
+msgid "options --trash and --favorite are mutually exclusive"
+msgstr "опције „--trash“ и „--favorite“ се узајамно искључују"
+
+#: ../variety/VarietyOptionParser.py:270
+msgid "options --pause and --resume are mutually exclusive"
+msgstr "опције „--pause“ и „--resume“ се узајамно искључују"
+
+#: ../variety/VarietyOptionParser.py:275
+msgid ""
+"options --quotes-next/--quotes-fast-forward and --quotes-previous are "
+"mutually exclusive"
+msgstr ""
+"опције „--quotes-next/--quotes-fast-forward“ и „--quotes-previous“ се "
+"узајамно искључују"
+
+#: ../variety/VarietyWindow.py:725 ../variety/VarietyWindow.py:902
+#: ../variety/VarietyWindow.py:2883
+msgid "Already in Favorites"
+msgstr "Већ је међу омиљеним"
+
+#: ../variety/VarietyWindow.py:762
+#, python-format
+msgid "Source: %s"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:828
+msgid "Unknown"
+msgstr "Непознато"
+
+#: ../variety/VarietyWindow.py:850
+#, python-format
+msgid "Author: %s"
+msgstr "Аутор: %s"
+
+#: ../variety/VarietyWindow.py:875 ../variety/VarietyWindow.py:897
+msgid "Resume regular changes"
+msgstr "Настави са редовним променама"
+
+#: ../variety/VarietyWindow.py:1048
+msgid "Filtering too strict?"
+msgstr "Да ли је разврставање превише строго?"
+
+#: ../variety/VarietyWindow.py:1049
+msgid ""
+"Variety is finding too few images that match your image filtering criteria"
+msgstr ""
+"Разноврсност проналази премало слика које се слажу са кључним речима "
+"издвајања"
+
+#: ../variety/VarietyWindow.py:1638
+msgid "Please add more image sources or wait for some downloads"
+msgstr "Додајте још извора слика или сачекајте да се неке преузму"
+
+#: ../variety/VarietyWindow.py:1640
+msgid "Please add more image sources"
+msgstr "Додајте још извора слика"
+
+#: ../variety/VarietyWindow.py:1641
+msgid "No more wallpapers"
+msgstr "Нема више позадина"
+
+#: ../variety/VarietyWindow.py:1910
+msgid "Current wallpaper is not in the image sources"
+msgstr "Тренутна позадина није из извора слика"
+
+#: ../variety/VarietyWindow.py:1943
+#, python-format
+msgid ""
+"Could not move to %s. You probably don't have permissions to move this file."
+msgstr ""
+"Не могу да преместим у „%s“. Вероватно немате овлашћења за премештање ове "
+"датотеке."
+
+#: ../variety/VarietyWindow.py:1950
+#, python-format
+msgid ""
+"Could not copy to %s. You probably don't have permissions to copy this file."
+msgstr ""
+"Не могу да умножим у „%s“. Вероватно немате овлашћења за умножавање ове "
+"датотеке."
+
+#: ../variety/VarietyWindow.py:1975 ../variety/VarietyWindow.py:1998
+msgid "Cannot delete"
+msgstr "Не могу да обришем"
+
+#: ../variety/VarietyWindow.py:1976
+#, python-format
+msgid "You don't have permissions to delete %s to Trash."
+msgstr "Немате овлашћења за премештање „%s“ у смеће."
+
+#: ../variety/VarietyWindow.py:1999
+msgid "Deleting to trash failed, check variety.log for more information."
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2325
+msgid ""
+"I will open an editor with the config file and apply the changes after you "
+"save and close the editor."
+msgstr ""
+"Отвориће се уређивач текста са датотеком подешавања и биће примењене измене "
+"након што сачувате и затворите уређивач."
+
+#: ../variety/VarietyWindow.py:2490
+msgid "Added to queue"
+msgstr "Заказано је"
+
+#: ../variety/VarietyWindow.py:2491 ../variety/VarietyWindow.py:2504
+msgid "Press Next to see it"
+msgstr "Притисните „Следећа“ да је видите"
+
+#: ../variety/VarietyWindow.py:2503
+msgid "Fetched"
+msgstr "Набављена"
+
+#: ../variety/VarietyWindow.py:2554
+msgid "Unsupported source type"
+msgstr "Неподржана врста извора"
+
+#: ../variety/VarietyWindow.py:2555 ../variety/VarietyWindow.py:2603
+msgid "Are you running the most recent version of Variety?"
+msgstr "Да ли радите са најновијим издањем програма?"
+
+#: ../variety/VarietyWindow.py:2565
+msgid "New image source added"
+msgstr "Нови извор слике је додат"
+
+#: ../variety/VarietyWindow.py:2567
+msgid "Image source already exists, enabling it"
+msgstr "Извор слике већ постоји, укључујем га"
+
+#: ../variety/VarietyWindow.py:2593
+msgid "Fetched and applied"
+msgstr "Набављено и примењено"
+
+#: ../variety/VarietyWindow.py:2598
+msgid "It works!"
+msgstr "Ради!"
+
+#: ../variety/VarietyWindow.py:2598
+msgid "Yay, Variety links work. Great!"
+msgstr "Опа бато, везе Разноврсности раде. Баш лепо!"
+
+#: ../variety/VarietyWindow.py:2602
+msgid "Unsupported command"
+msgstr "Неподржана наредба"
+
+#: ../variety/VarietyWindow.py:2607
+msgid "Could not process the given variety:// URL"
+msgstr "Не могу да обрадим дату адресу „variety://“"
+
+#: ../variety/VarietyWindow.py:2608
+msgid "Run with logging enabled to see details"
+msgstr "Покрените са укљученим записником да видите детаље"
+
+#: ../variety/VarietyWindow.py:2970
+msgid "Variety: New desktop entry"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2972
+msgid ""
+"We created a new desktop entry in ~/.local/share/applications to run Variety"
+" with profile \"{}\". Find it in the application launcher."
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2997
+msgid "Variety: Created autostart desktop entry"
+msgstr ""
+
+#: ../variety/VarietyWindow.py:2999
+msgid ""
+"We created a new desktop entry in ~/.config/autostart. Variety should start "
+"automatically on next login."
+msgstr ""
+
+#: ../variety/VarietyWindow.py:3006
+msgid "Could not create autostart entry"
+msgstr "Не могу да направим ставку самопокретања"
+
+#: ../variety/VarietyWindow.py:3008
+msgid ""
+"An error occurred while creating the autostart desktop entry\n"
+"Please run from a terminal with the -v flag and try again."
+msgstr ""
+"Дошло је до грешке приликом стварања уноса самопокретања\n"
+"Покрените програм из терминала са одредницом „-v“, и покушајте поново."
+
+#: ../variety/VarietyWindow.py:3073
+msgid "No images"
+msgstr "Нема слика"
+
+#: ../variety/VarietyWindow.py:3073
+msgid "There are no images in the slideshow folders"
+msgstr "Нема слика у фасциклама покретних приказа"
+
+#: ../data/ui/AboutVarietyDialog.ui:9
+msgid "About Variety"
+msgstr "О Разноврсности"
+
+#: ../data/ui/AboutVarietyDialog.ui:14
+msgid "Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors"
+msgstr ""
+
+#: ../data/ui/AboutVarietyDialog.ui:15
+msgid "An automatic wallpaper changer, downloader and manager."
+msgstr "Самостални измењивач позадина, преузимач и управник."
+
+#: ../data/ui/AboutVarietyDialog.ui:17
+msgid "https://github.com/varietywalls/variety"
+msgstr ""
+
+#: ../data/ui/AboutVarietyDialog.ui:18
+msgid ""
+"# Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors\n"
+"# This program is free software: you can redistribute it and/or modify it\n"
+"# under the terms of the GNU General Public License version 3, as published\n"
+"# by the Free Software Foundation.\n"
+"#\n"
+"# This program is distributed in the hope that it will be useful, but\n"
+"# WITHOUT ANY WARRANTY; without even the implied warranties of\n"
+"# MERCHANTABILITY, SATISFACTORY QUALITY, or FITNESS FOR A PARTICULAR\n"
+"# PURPOSE.  See the GNU General Public License for more details.\n"
+"#\n"
+"# You should have received a copy of the GNU General Public License along\n"
+"# with this program.  If not, see <http://www.gnu.org/licenses/>.\n"
+msgstr ""
+
+#: ../data/ui/AddConfigurableDialog.ui:160
+msgid "Just a moment to check for images"
+msgstr ""
+
+#: ../data/ui/AddConfigurableDialog.ui:187 ../data/ui/AddFlickrDialog.ui:360
+msgid "  "
+msgstr ""
+
+#: ../data/ui/AddFlickrDialog.ui:9
+msgid "Variety - add Flickr as an image source"
+msgstr "Додајте Фликр као извор слика"
+
+#: ../data/ui/AddFlickrDialog.ui:101
+msgid ""
+"Please specify the <a href=\"http://flickr.com\">Flickr</a> search criteria."
+" Photos that match all of the chosen criteria will be downloaded. Leave "
+"unneeded criteria empty."
+msgstr ""
+"Одредите <a href=\"http://flickr.com\">Фликров</a> начин претраге. Слике "
+"које се поклапају са изабраном кључном речи биће преузете. Оставите "
+"непотребне кључне речи празним."
+
+#: ../data/ui/AddFlickrDialog.ui:124
+#: ../data/ui/PreferencesVarietyDialog.ui:1440
+msgid "Tags: "
+msgstr "Ознаке: "
+
+#: ../data/ui/AddFlickrDialog.ui:155
+msgid ""
+"A comma-separated list of tags. A photo has to contain all of them simultaneosly in order to match.\n"
+"Example: yellow,car"
+msgstr ""
+"Списак ознака раздвојених зарезом. Слика мора да их садржи све истовремено да би одговарала претрази.\n"
+"Пример: жуто,кола"
+
+#: ../data/ui/AddFlickrDialog.ui:171
+msgid "User: "
+msgstr "Корисник: "
+
+#: ../data/ui/AddFlickrDialog.ui:202
+msgid ""
+"Please insert the URL to the user's photostream or to one of their photos.\n"
+"Example: <a href=\"http://www.flickr.com/photos/peter-levi/\">http://www.flickr.com/photos/peter-levi/</a>"
+msgstr ""
+"Унесите адресу за фото-токове корисника или за једну од њихових слика.\n"
+"Пример: <a href=\"http://www.flickr.com/photos/peter-levi/\">http://www.flickr.com/photos/peter-levi/</a>"
+
+#: ../data/ui/AddFlickrDialog.ui:218
+msgid "Group: "
+msgstr "Скуп: "
+
+#: ../data/ui/AddFlickrDialog.ui:248
+msgid ""
+"Please insert the group's URL.\n"
+"Example: <a href=\"http://www.flickr.com/groups/wallpapers/\">http://www.flickr.com/groups/wallpapers/</a>"
+msgstr ""
+"Унесите адресу скупа позадина.\n"
+"Пример: <a href=\"http://www.flickr.com/groups/wallpapers/\">http://www.flickr.com/groups/wallpapers/</a>"
+
+#: ../data/ui/AddFlickrDialog.ui:264
+msgid "Text:"
+msgstr "Текст:"
+
+#: ../data/ui/AddFlickrDialog.ui:295
+msgid ""
+"Free text search in photos' titles, descriptions and tags. Exclude terms by prepending them with -.\n"
+"Example: apple -pie"
+msgstr ""
+"Претрага наслова, описа и ознака слика. Искључите обухватање речи додавањем знака „-“.\n"
+"Пример: apple -pie"
+
+#: ../data/ui/AddFlickrDialog.ui:334
+msgid "Just a moment to check this search"
+msgstr "Само тренутак да проверим претрагу"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:8
+#: ../data/ui/EditFavoriteOperationsDialog.ui:91
+msgid "Copy to Favorites vs. Move to Favorites"
+msgstr "Умножавање у омиљене наспрам премештања у омиљене"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:24
+msgid "Reset to Default"
+msgstr "Врати на основно"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:110
+msgid ""
+"Select whether your prefer 'Copy to Favorites' or 'Move to Favorites' in the"
+" menu depending on the image location:"
+msgstr ""
+"Изаберите да ли вам више одговара „Умножи у омиљене“ или „Премести у "
+"омиљене“ у изборнику зависно од путање слике:"
+
+#: ../data/ui/EditFavoriteOperationsDialog.ui:155
+msgid ""
+"Please enter one entry per line, each entry in the form <Folder>:<Copy, Move or Both>, where Folder can be Downloaded, Fetched, Others or a specific folder path.\n"
+"Order is important. When an image is shown, the first folder in this list which contains the image will determine which operations will be shown in Variety's menu. 'Others' matches any file and should be last in the list.\n"
+"\n"
+"Example:\n"
+"\tDownloaded:Copy\n"
+"\tFetched:Move\n"
+"\t/pics/RandomImages:Move\n"
+"\t/pics/OrganizedAlbums:Copy\n"
+"\tOthers:Both"
+msgstr ""
+"Упишите један унос по реду, сваки унос у облику <Фасцикла>:<Умножи, Премести или Оба>, где фасцикла може бити преузетих, набављених, осталих или нарочита путања фасцикле.\n"
+"Редослед је важан. Када се прикаже слика, прва фасцикла на списку која садржи слику одредиће које радње ће бити приказане у изборнику Разноврсности. „Остале“ одговара било којој датотеци и треба бити последња на списку.\n"
+"\n"
+"Пример:\n"
+"\tПреузете:Умножи\n"
+"\tНабављене:Премести\n"
+"\t/pics/насумичне_слике:Премести\n"
+"\t/pics/сређени_албуми:Умножи\n"
+"\tОстале:Оба"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:24
+msgid "seconds"
+msgstr "секунде"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:28
+#: ../data/ui/PreferencesVarietyDialog.ui:50
+msgid "minutes"
+msgstr "минута"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:32
+#: ../data/ui/PreferencesVarietyDialog.ui:54
+msgid "hours"
+msgstr "сати"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:36
+#: ../data/ui/PreferencesVarietyDialog.ui:58
+msgid "days"
+msgstr "дана"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:196
+#: ../data/ui/PreferencesVarietyDialog.ui:672
+msgid "General"
+msgstr "Опште"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:209
+msgid "Start Variety when the computer starts"
+msgstr "Покрени Разноврсност са покретањем рачунара"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:236
+msgid "Change wallpaper every "
+msgstr "Промени позадину након "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:257
+#: ../data/ui/PreferencesVarietyDialog.ui:258
+#: ../data/ui/PreferencesVarietyDialog.ui:275
+#: ../data/ui/PreferencesVarietyDialog.ui:276
+msgid "Minimum interval is 5 seconds"
+msgstr "Најмањи период је 5 секунде"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:303
+msgid "Change wallpaper on start"
+msgstr "Промени позадину при покретању"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:390
+msgid "Enabled"
+msgstr "Укључено"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:401
+msgid "Type"
+msgstr "Врста"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:412
+msgid "Location"
+msgstr "Путања"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:448
+msgid "_Add..."
+msgstr "_Додај..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:454
+#: ../data/ui/PreferencesVarietyDialog.ui:455
+msgid "Add images, folders or online image sources"
+msgstr "Додајте слике, фасцикле или изворе слика на мрежи"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:467
+msgid "_Open Folder"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:472
+#: ../data/ui/PreferencesVarietyDialog.ui:473
+#: ../data/ui/PreferencesVarietyDialog.ui:491
+#: ../data/ui/PreferencesVarietyDialog.ui:492
+msgid "Edit the selected source"
+msgstr "Уредите изабрани извор"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:486
+msgid "_Edit..."
+msgstr "_Уреди..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:505
+msgid "_Remove..."
+msgstr "_Уклони..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:511
+#: ../data/ui/PreferencesVarietyDialog.ui:512
+msgid "Remove selected image sources"
+msgstr "Уклоните изабране изворе слика"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:525
+msgid "_Use"
+msgstr "_Користи"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:530
+#: ../data/ui/PreferencesVarietyDialog.ui:531
+msgid "Enable the selected sources and disable all others"
+msgstr "Укључите изабране изворе а искључите све друге"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:582
+msgid "Favorites"
+msgstr "Омиљене"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:606
+msgid "Copy favorite wallpapers to "
+msgstr "Умножи омиљене позадине у "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:691
+msgid "Filters"
+msgstr "Пропусници"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:716
+msgid ""
+"Randomly apply these filters to the displayed wallpapers (thanks to the "
+"wonderful ImageMagick):"
+msgstr ""
+"Насумично примени ове пропуснике на приказане позадине (захваљујући дивној "
+"Магији слика):"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:788
+msgid "Quotes"
+msgstr "Цитати"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:801
+msgid "Show random wise quotes on the desktop"
+msgstr "Прикажи насумичне мудре цитате на радној површи"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:840
+msgid "Text color: "
+msgstr "Боја текста: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:869
+msgid "Text font: "
+msgstr "Слова текста: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:913
+msgid "Backdrop color: "
+msgstr "Боја позадине: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:941
+msgid "Backdrop opacity: "
+msgstr "Провидност позадине: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:955
+msgid " Transparent"
+msgstr " Прозирна"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:986
+msgid "Opaque"
+msgstr "Непрозирна"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1004
+msgid "Draw a text shadow"
+msgstr "Исцртај сенку текста"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1028
+#: ../data/ui/PreferencesVarietyDialog.ui:1777
+msgid "Appearance"
+msgstr "Изглед"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1059
+msgid "Quotes area width: "
+msgstr "Ширина области цитата: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1073
+msgid "Narrow "
+msgstr "Уска "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1104
+msgid "Wide"
+msgstr "Широка"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1128
+msgid "Horizontal position: "
+msgstr "Водораван положај: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1142
+msgid "Left "
+msgstr "Лево "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1197
+msgid "Vertical position: "
+msgstr "Усправни положај: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1211
+msgid "Top "
+msgstr "Горе "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1264
+msgid "Placement"
+msgstr "Постављање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1298
+msgid "Show quotes from these sources: "
+msgstr "Прикажи цитате из ових извора: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1372
+msgid ""
+"<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>More "
+"plugins</a></small>"
+msgstr ""
+"<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>Још "
+"прикључака</a></small>"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1391
+msgid "Show only these tags and authors. Leave empty to show random quotes."
+msgstr ""
+"Прикажи само ове ознаке и ауторе. Оставите празно за приказивање насумичних "
+"цитата."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1453
+msgid "Example: funny, inspirational"
+msgstr "Пример: забавни, образовни"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1466
+msgid "Example: Albert Einstein, Voltaire"
+msgstr "Пример: Никола Тесла, Десанка Максимовић"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1479
+msgid "Authors: "
+msgstr "Аутори: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1500
+msgid "Sources and filtering"
+msgstr "Извори и издвајање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1526
+msgid "Change quote every "
+msgstr "Промени цитат након "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1547
+#: ../data/ui/PreferencesVarietyDialog.ui:1548
+#: ../data/ui/PreferencesVarietyDialog.ui:1565
+#: ../data/ui/PreferencesVarietyDialog.ui:1566
+msgid "Minimum interval is 10 seconds"
+msgstr "Најмањи период је 10 секунде"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1593
+msgid "Regular change"
+msgstr "Редовна промена"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1622
+msgid "Clock"
+msgstr "Сат"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1635
+msgid ""
+"Show a nice big digital clock on the desktop, displaying the current time "
+"and date"
+msgstr ""
+"Прикажи леп велики дигитални сат на радној површи, који приказује тренутно "
+"време и датум"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1640
+msgid ""
+"To configure the clock's appearance edit the clock_filter property in "
+"Variety's settings file (~/.config/variety/variety.conf). Use the comments "
+"in ~/.config/variety/variety_latest_default.conf as a guide."
+msgstr ""
+"Да подесите изглед сата уредите својство пропусника_сата у датотеци "
+"подешавања (~/.config/variety/variety.conf). Користите напомене у датотеци "
+"„~/.config/variety/variety_latest_default.conf“ као водич."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1676
+msgid "Clock font: "
+msgstr "Слова за сат: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1719
+msgid "Date font: "
+msgstr "Слова за датум: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1760
+msgid ""
+"These don't work? <a "
+"href=\"https://answers.launchpad.net/variety/+faq/2138\">Read here</a>. How "
+"to further configure the clock? <a "
+"href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">Read "
+"here</a>."
+msgstr ""
+"Ово не ради? <a "
+"href=\"https://answers.launchpad.net/variety/+faq/2138\">Прочитајте "
+"овде</a>. Како убудуће да подесите сат? <a "
+"href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">Прочитајте овде</a>."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1803
+msgid "Effects"
+msgstr "Дејства"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1831
+msgid "Images for slideshow"
+msgstr "Слике за покретни приказ"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1853
+msgid "Favorite images"
+msgstr "Омиљене слике"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1872
+msgid "Images in all enabled image sources"
+msgstr "Слике у свим укљученим изворима слика"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1890
+msgid "All images in the Downloads folder"
+msgstr "Све слике у фасцикли за преузимања"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1915
+msgid "Custom folder (includes images in subfolders) "
+msgstr "Произвољна фасцикла (укључује слике у садржаним фасциклама) "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1977
+msgid "Order of images in slideshow "
+msgstr "Редослед слика у покретном приказу "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1991
+msgid "Random"
+msgstr "Насумично"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1992
+msgid "By name, A to Z"
+msgstr "Према називу, од А до Ш (A-Z)"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1993
+msgid "By name, Z to A"
+msgstr "Према називу, од Ш до А (Z-A)"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1994
+msgid "By date, oldest first"
+msgstr "Према датуму, прво старије"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1995
+msgid "By date, newest first"
+msgstr "Према датуму, прво новије"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2027
+msgid "Screen"
+msgstr "Екран"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2052
+msgid "Run on monitor"
+msgstr "Покрени на екрану"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2088
+msgid "Window mode for the slideshow "
+msgstr "Режим прозора за покретни приказ "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2102
+msgid "Fullscreen"
+msgstr "Преко целог екрана"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2103
+msgid "Desktop (stays below other windows)"
+msgstr "Радна површ (остаје испод других прозора)"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2104
+msgid "Maximized window"
+msgstr "Увећан прозор"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2105
+msgid "Normal window"
+msgstr "Уобичајен прозор"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2150
+msgid "Dynamics"
+msgstr "Динамика"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2177
+msgid "Interval between image changes "
+msgstr "Период између промена слика "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2206
+msgid " seconds"
+msgstr " секунде"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2235
+msgid "Quick fade "
+msgstr "Брзо ишчезавање "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2265
+msgid "Slow fade"
+msgstr "Споро ишчезавање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2289
+msgid "Less zoom"
+msgstr "Мање увеличање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2318
+msgid "More zoom"
+msgstr "Веће увеличање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2342
+msgid "Less pan"
+msgstr "Мање увлачење"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2371
+msgid "More pan"
+msgstr "Веће увлачење"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2395
+msgid "Reset to defaults"
+msgstr "Врати на основно"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2429
+msgid "Changes on this page take effect after the slideshow is restarted"
+msgstr ""
+"Измене на овој страници ступају на снагу након поновног покретања покретног "
+"приказа"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2442
+msgid "Start slideshow now"
+msgstr "Сада покрени покретни приказ"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2470
+msgid "Slideshow"
+msgstr "Покретни приказ"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2497
+msgid "Fetch folder"
+msgstr "Фасцикла за набавке"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2520
+msgid "Save manually downloaded wallpapers to "
+msgstr "Сачувај ручно преузете позадине у "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2574
+msgid "Drag and drop"
+msgstr "Превлачење и убацивање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2594
+msgid ""
+"Variety's icon in the launcher serves as a drop target. Drop any image URL or file on it and it will be saved to your fetch folder. You can then press Next to see it on your desktop.\n"
+"To show the icon in the launcher choose About or Preferences. You may wish to lock it there for easy drag-and-drop access."
+msgstr ""
+"Иконица Разноврсности у покретачу служи као мета убацивања. Убаците неку адресу слике или датотеке у њу и она ће бити сачувана у вашој фасцикли за набављање. Онда можете да притиснете „Следећа“ да је видите на радној површи.\n"
+"Да прикажете иконицу у покретачу изаберите „О програму“ или „Поставке“. Можете пожелети да је закључате тамо ради лакшег приступа превлачења и убацивања."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2628
+msgid "Clipboard monitoring"
+msgstr "Праћење оставе"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2641
+msgid "Monitor clipboard for image URLs and fetch them"
+msgstr "Прати оставу за адресама слика и набави их"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2663
+msgid "But fetch only when the URL host is one of these:"
+msgstr "Али набави само када је домаћин адресе један од ових:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2728
+msgid "Manual downloading"
+msgstr "Ручно преузимање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2748
+msgid "When possible use images that:"
+msgstr "Када је могуће користи слике:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2784
+msgid "Have landscape orientation"
+msgstr "Које имају пејзажно усмерење"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2809
+msgid "Are big at least "
+msgstr "Које су величине барем "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2831
+msgid "50"
+msgstr "50"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2832
+msgid "80"
+msgstr "80"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2833
+msgid "100"
+msgstr "100"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2848
+msgid "% of the screen resolution"
+msgstr "% резолуције екрана"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2882
+msgid "Color"
+msgstr "Боја"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2901
+msgid "Are dark or light:"
+msgstr "Које су тамне или светле:"
+
+#. Color option - images that are dark or light
+#: ../data/ui/PreferencesVarietyDialog.ui:2923
+msgctxt "Color option - images that are dark or light"
+msgid "Dark"
+msgstr "Тамне"
+
+#. Color option - images that are dark or light
+#: ../data/ui/PreferencesVarietyDialog.ui:2924
+msgctxt "Color option - images that are dark or light"
+msgid "Light"
+msgstr "Светле"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2949
+msgid "Contain this color: "
+msgstr "Које садрже ову боју: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2985
+msgid "(Takes effect after some initial searching)"
+msgstr "(Ступају у дејство након почетне претраге)"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3024
+msgid "Rating"
+msgstr "Оцењивање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3041
+msgid "Have EXIF rating at least "
+msgstr "Које имају ЕКСИФ оцену барем "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3064
+msgid "1"
+msgstr "1"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3065
+msgid "2"
+msgstr "2"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3066
+msgid "3"
+msgstr "3"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3067
+msgid "4"
+msgstr "4"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3068
+msgid "5"
+msgstr "5"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3104
+msgid "Color and size"
+msgstr "Боја и величина"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3131
+msgid "Indicator Icon"
+msgstr "Иконица указивача"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3154
+msgid "Indicator icon:"
+msgstr "Иконица указивача:"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3170
+msgctxt "Icon option"
+msgid "Light"
+msgstr "Светла"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3171
+msgctxt "Icon option"
+msgid "Dark"
+msgstr "Тамна"
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3172
+msgctxt "Icon option"
+msgid "Number 1"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3173
+msgctxt "Icon option"
+msgid "Number 2"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3174
+msgctxt "Icon option"
+msgid "Number 3"
+msgstr ""
+
+#. Icon option
+#: ../data/ui/PreferencesVarietyDialog.ui:3175
+msgctxt "Icon option"
+msgid "Number 4"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3176
+msgctxt "Icon option"
+msgid "Use current wallpaper"
+msgstr "Користи текућу позадину"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3177
+msgctxt "Icon option"
+msgid "Custom image..."
+msgstr "Произвољна слика..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3178
+msgctxt "Icon option"
+msgid "None"
+msgstr "Ништа"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3195
+msgid "Select an icon"
+msgstr "Изаберите иконицу"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3219
+msgid ""
+"When the icon is hidden, Variety can be controlled from the command line, or"
+" from the launcher quicklist. Run \"variety --help\" to see all available "
+"commands."
+msgstr ""
+"Када је иконица скривена, Разноврсност можете контролисати са линије "
+"наредби, или са брзог списка покретача. Покрените „variety --help“ да видите"
+" све доступне наредбе."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3249
+msgid "Favorites Operations"
+msgstr "Радње омиљених"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3272
+msgid "Favorites operations to show in main menu:"
+msgstr "Радње омиљених за приказ у главном изборнику:"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3288
+msgid "Copy to Favorites"
+msgstr "Умножи у омиљене"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3290
+msgid "Both Copy and Move"
+msgstr "И умножи и премести"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3291
+msgid "Depends on folder..."
+msgstr "Зависно од фасцикле..."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3348
+msgid "Login Screen Support"
+msgstr "Подршка екрана пријављивања"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3370
+msgid ""
+"Make sure the wallpapers set by Variety will be used on the login screen"
+msgstr ""
+"Уверите се да ће позадине које подеси Разноврсност бити коришћене на екрану "
+"пријављивања"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3394
+msgid ""
+"<b>Privacy warning:</b> To show your wallpaper LightDM needs read "
+"permissions over the image. With this option on, Variety will copy the "
+"wallpapers to a public folder and change their permissions to make them "
+"readable by all. By default, the folder is ~/Pictures if your home folder in"
+" not encrypted, and /usr/share/backgrounds if it is. Please use with care on"
+" multiuser systems."
+msgstr ""
+"<b>Упозорење приватности:</b> Да покаже вашу позадину Лаганом управнику "
+"приказа су потребна овлашћења за читање преко слике. Са овом опцијом "
+"укљученом, Разноврсност ће умножити позадине у јавној фасцикли и промениће "
+"њихова овлашћења чинећи да свако може да их чита. По основи, фасцикла је "
+"„~/Слике“ ако ваша лична фасцикла није шифрована, а „/usr/share/backgrounds“"
+" ако јесте. Користите уз опрез на системима са више корисника."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3416
+msgid "Copy wallpaper image files to this folder: "
+msgstr "Умножи датотеке слика позадина у овој фасцикли: "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3443
+msgid "Reset to default"
+msgstr "Врати на основно"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3458
+msgid "Still doesn't work?"
+msgstr "Да ли још увек не ради?"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3488
+msgid ""
+"It seems your home folder is encrypted, so using folders inside it will not "
+"work."
+msgstr ""
+"Изгледа да је ваша лична фасцикла шифрована, тако да коришћење фасцикли "
+"унутар ње неће радити."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3509
+msgid "You don't have write permissions for this folder."
+msgstr "Немате овлашћење за писање у овој фасцикли."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3526
+msgid "Permissions do not allow LightDM to read files from this folder."
+msgstr "Овлашћења не дозвољавају да ЛајтДМ чита датотеке из ове фасцикле-."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3543
+msgid ""
+"Variety can adjust the permissions, but you will have to provide superuser "
+"privileges."
+msgstr ""
+"Разноврсност може да прилагоди овлашћења, али ви морате да обезбедите "
+"овлашћења администратора."
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3600
+msgid "Customize"
+msgstr "Прилагођавање"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3619
+#: ../data/ui/PreferencesVarietyDialog.ui:3865
+msgid "Tips and tricks"
+msgstr "Савети и трикови"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3667
+msgid "Recent changes"
+msgstr "Недавне измене"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3719
+msgid "Visit website"
+msgstr "Посетите веб сајт"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3754
+msgid "Report a bug or request a feature"
+msgstr "Пријавите грешку или затражите функцију"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3788
+msgid "Send feedback"
+msgstr "Пошаљите повратне информације"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3821
+#: ../data/ui/PreferencesVarietyDialog.ui:3885
+msgid "Donate to Variety"
+msgstr "Приложите неки динар пројекту"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3833
+#: ../data/ui/PreferencesVarietyDialog.ui:3919
+msgid "Donate via PayPal"
+msgstr "Приложите неки динар путем Пеј-Пола"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3903
+msgid ""
+"I am developing Variety in my spare time, which usually means the late hours after my kids go to bed. Any amount you donate will be appreciated. It will show me Variety is valued by you - the users - and will motivate me to continue working actively on it.\n"
+"\n"
+"Thank you,\n"
+"Peter Levi"
+msgstr ""
+"Развијам Разноврсност у моје слободно време, што обично значи у касним сатима након што моја деца оду на спавање. Сваки износ који будете приложили биће цењен. То ће ми показати да ви — и корисници — цените Разноврсност, и то ће ме мотивисати да наставим активно да радим на њему.\n"
+"\n"
+"Хвала вам,\n"
+"Питер Леви"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3951
+msgid "To donate in Bitcoin, please send to this wallet:"
+msgstr ""
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3964
+msgid "bc1qgxlvmwe2pj5lvku6vm53edes3q7c3ykta7xyu4"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:14
+msgid "Variety - Privacy Notice"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:45
+msgid "Reject and Quit"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:58
+msgid "Accept and Continue"
+msgstr ""
+
+#: ../data/ui/PrivacyNoticeDialog.ui:97
+msgid "<span font=\"15\" weight=\"bold\">Privacy Notice</span>"
+msgstr ""
+
+#. Main text for the Privacy Notice dialog
+#: ../data/ui/PrivacyNoticeDialog.ui:124
+msgid ""
+"Before we start, here are some things you need to be aware of and agree to:\n"
+"\n"
+"<b>Variety is an open-source application, provided as is, without any warranties</b>. By using it, you agree to the terms and conditions of the <a href=\"https://www.gnu.org/licenses/gpl-3.0.en.html\">GNU GPLv3 license</a> under which it is distributed.  \n"
+"\n"
+"<b>Variety is an internet-connected application.</b> With default settings, Variety downloads images from the internet. Web servers it downloads from may collect information about your device, like IP address. Variety does not send any personally identifiable information. By using Variety, you accept its use of internet connectivity. Note that all online image sources can be disabled. \n"
+"\n"
+"<b>Variety fetches and applies rate limiting settings defined by the development team.</b> This may affect the rate at which it downloads new images, but it helps ensure Variety can work regardless of how many people are running it. These settings will be downloaded from gist.github.com where we host them.\n"
+"\n"
+"<b>Some image sources require us to track additional information when enabled.</b> For example the terms of <a href=\"https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines\">Unsplash</a> require us to track and report when users download and view images from Unsplash."
+msgstr ""
+
+#: ../data/ui/WelcomeDialog.ui:13 ../data/ui/WelcomeDialog.ui:76
+msgid "Welcome to Variety!"
+msgstr "Добро дошли у Разноврсност!"
+
+#: ../data/ui/WelcomeDialog.ui:38
+msgid "Continue"
+msgstr "Настави"
+
+#: ../data/ui/WelcomeDialog.ui:94
+msgid ""
+"Variety is an automatic wallpaper changer. It rotates your desktop wallpaper"
+" on a regular basis using local images or images downloaded from various "
+"online sources. It runs quietly in the background - to control it, click "
+"this icon in your system tray:"
+msgstr ""
+"Разноврсност је самостални измењивач позадина. Кружи кроз ваше позадине "
+"радне површи на редовној основи користећи месне слике или слике преузете из "
+"различитих извора на мрежи. Ради тихо у позадини — да управљате њиме, "
+"притисните на ову иконицу у системској фиоци:"
+
+#: ../data/ui/WelcomeDialog.ui:124
+msgid ""
+"Variety is open-source software, created by Peter Levi, a software developer"
+" from Bulgaria. If you like it, please <a "
+"href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&no_recurring=0&item_name=Variety+Wallpaper+Changer&currency_code=EUR\">donate</a>."
+msgstr ""
+"Разноврсност је софтвер отвореног кода, који је приредио Питер Леви, "
+"програмер из бугарске. Ако вам се свиђа, <a "
+"href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&no_recurring=0&item_name=Variety+Wallpaper+Changer&currency_code=EUR\">приложите неки динар</a>."
+
+#: ../data/ui/WelcomeDialog.ui:143
+msgid ""
+"Now please take some time to set your preferences on the following screens."
+msgstr "Сада одвојте мало времена да подесите поставке на следећим екранима."
