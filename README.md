@@ -4,6 +4,10 @@
 
 ## Variety no Windows
 
+Esta versão é uma adaptação para Windows do [Variety original](https://github.com/varietywalls/variety),
+gerenciador de papéis de parede para Linux criado por Peter Levi e desenvolvido com a ajuda
+dos [colaboradores do projeto](https://github.com/varietywalls/variety/graphs/contributors).
+
 Baixe ou clone este repositório e abra `windows/Variety.exe`. Mantenha
 `windows/variety.ps1` na mesma pasta que o executável.
 
