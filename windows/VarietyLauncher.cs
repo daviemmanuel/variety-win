@@ -7,7 +7,7 @@ using System.Windows.Forms;
 internal static class VarietyLauncher
 {
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
         try
         {
@@ -17,8 +17,10 @@ internal static class VarietyLauncher
 
             string powershell = Path.Combine(Environment.SystemDirectory,
                 @"WindowsPowerShell\v1.0\powershell.exe");
+            bool autoStart = args.Length == 1 && args[0] == "--autostart";
             var settings = new ProcessStartInfo(powershell,
-                "-NoProfile -STA -ExecutionPolicy Bypass -File \"" + script + "\"")
+                "-NoProfile -STA -ExecutionPolicy Bypass -File \"" + script + "\"" +
+                (autoStart ? " -AutoStart" : ""))
             {
                 UseShellExecute = false,
                 CreateNoWindow = true

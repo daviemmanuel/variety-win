@@ -1,4 +1,6 @@
 ﻿# SPDX-License-Identifier: GPL-3.0-only
+param([switch]$AutoStart)
+
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing -ErrorAction Stop
 trap {
     [void][Windows.Forms.MessageBox]::Show(
@@ -19,9 +21,24 @@ public static class VarietyDesktop
 $stateDirectory = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Variety'
 $configPath = Join-Path $stateDirectory 'windows.json'
 $downloadsDirectory = Join-Path $stateDirectory 'downloads'
-$bingDirectory = Join-Path $downloadsDirectory 'Bing'
+$onlineSources = [ordered]@{
+    Bing = 'Bing'; NatGeo = 'National Geographic'; Wallhaven = 'Wallhaven'; APOD = 'NASA APOD'
+    EarthView = 'Google Earth View'; Unsplash = 'Unsplash'; Flickr = 'Flickr'
+    Reddit = 'Reddit'; ArtStation = 'ArtStation'; MediaRSS = 'Media RSS'
+}
+$sourceDescriptions = @{
+    Bing = 'Foto do dia'; NatGeo = 'Foto do dia'; APOD = 'Foto astronômica do dia'
+    EarthView = 'Imagens de satélite'
+}
+$queryDefaults = @{
+    Wallhaven = 'nature'; Unsplash = 'nature'; Flickr = 'landscape'; Reddit = 'wallpapers'
+    ArtStation = ''; MediaRSS = ''
+}
+$localSources = [ordered]@{ Local = 'Pasta local'; Favorites = 'Favoritos'; Fetched = 'Imagens importadas' }
 $favoritesDirectory = Join-Path $stateDirectory 'favorites'
-$bing = @{ Images = @(); RefreshAfter = [datetime]::MinValue }
+$startupShortcut = Join-Path ([Environment]::GetFolderPath('Startup')) 'Variety for Windows.lnk'
+$launcherPath = Join-Path $PSScriptRoot 'Variety.exe'
+$sourceCatalogs = @{}
 $displayModes = [ordered]@{
     'Padrão do Windows' = $null
     'Preencher' = @('10', '0')
@@ -34,7 +51,7 @@ $displayModes = [ordered]@{
 $extraDefaults = @{
     DisplayMode = 'Padrão do Windows'; Quotes = $false; QuoteText = ''; Clock = $false
     SlideSeconds = 5; SlideSource = 'Downloads'; Landscape = $false; MinimumSize = $false
-    SingleClick = $false
+    SingleClick = $false; PeriodicDownloads = $true; DownloadMinutes = 15
 }
 
 function Write-WallpaperImage($image, [string]$destination) {
@@ -200,8 +217,10 @@ function Update-ControlWindow {
     $currentPath = if ($rotation.Position -ge 0) { $history[$rotation.Position] }
     $currentLabel.Text = if ($currentPath) { 'Imagem atual: ' + [IO.Path]::GetFileName($currentPath) }
         else { 'Imagem atual: aguardando a primeira troca' }
-    $sourceLabel.Text = if ($settings.Source -eq 'Bing') { 'Fonte: Bing - Foto do dia' }
-        else { 'Fonte: ' + $settings.Folder }
+    $enabledNames = foreach ($source in $settings.Sources) {
+        if ($localSources.Contains($source)) { $localSources[$source] } else { $onlineSources[$source] }
+    }
+    $sourceLabel.Text = 'Fontes: ' + ($enabledNames -join ', ')
     $controlPause.Text = $pauseItem.Text
     $controlFavorite.Enabled = [bool]$currentPath
     $controlPrevious.Enabled = $rotation.Position -gt 0
@@ -344,6 +363,21 @@ function Update-GalleryPreview {
     }
 }
 
+function Set-VarietyStartup([bool]$enabled) {
+    if (-not $enabled) {
+        if ([IO.File]::Exists($startupShortcut)) { [IO.File]::Delete($startupShortcut) }
+        return
+    }
+    if (-not [IO.File]::Exists($launcherPath)) { throw 'O arquivo Variety.exe não foi encontrado.' }
+    $shell = New-Object -ComObject WScript.Shell -ErrorAction Stop
+    $shortcut = $shell.CreateShortcut($startupShortcut)
+    $shortcut.TargetPath = $launcherPath
+    $shortcut.Arguments = '--autostart'
+    $shortcut.WorkingDirectory = [IO.Path]::GetDirectoryName($launcherPath)
+    $shortcut.Description = 'Iniciar o Variety na bandeja'
+    $shortcut.Save()
+}
+
 function Show-Preferences {
     if ($rotation.PreferencesOpen) {
         $rotation.PreferencesDialog.Activate()
@@ -355,12 +389,12 @@ function Show-Preferences {
     try {
         $dialog.Text = 'Preferências do Variety'
         $dialog.StartPosition = 'CenterScreen'
-        $dialog.ClientSize = [Drawing.Size]::new(780, 470)
+        $dialog.ClientSize = [Drawing.Size]::new(780, 500)
         $dialog.FormBorderStyle = 'FixedDialog'
         $dialog.MaximizeBox = $false
         $dialog.MinimizeBox = $false
         $pages = [Windows.Forms.TabControl]::new()
-        $pages.SetBounds(12, 12, 756, 399)
+        $pages.SetBounds(12, 12, 756, 429)
         $dialog.Controls.Add($pages)
         $general = [Windows.Forms.TabPage]::new('Geral')
         $pages.TabPages.Add($general)
@@ -374,23 +408,28 @@ function Show-Preferences {
 
         $rotationGroup = [Windows.Forms.GroupBox]::new()
         $rotationGroup.Text = 'Geral'
-        $rotationGroup.SetBounds(12, 12, 724, 93)
+        $rotationGroup.SetBounds(12, 12, 724, 123)
         $general.Controls.Add($rotationGroup)
+        $startWithWindows = [Windows.Forms.CheckBox]::new()
+        $startWithWindows.Text = 'Iniciar o Variety ao entrar no Windows'
+        $startWithWindows.Checked = [IO.File]::Exists($startupShortcut)
+        $startWithWindows.SetBounds(12, 25, 320, 24)
+        $rotationGroup.Controls.Add($startWithWindows)
         $automatic = [Windows.Forms.CheckBox]::new()
         $automatic.Text = 'Trocar a cada'
         $automatic.Checked = -not $settings.Paused
-        $automatic.SetBounds(12, 26, 120, 24)
+        $automatic.SetBounds(12, 55, 120, 24)
         $rotationGroup.Controls.Add($automatic)
         $interval = [Windows.Forms.ComboBox]::new()
         $interval.DropDownStyle = 'DropDownList'
-        $interval.SetBounds(136, 26, 105, 24)
+        $interval.SetBounds(136, 55, 105, 24)
         foreach ($minutes in $intervals) { [void]$interval.Items.Add("$minutes min") }
         $interval.SelectedIndex = [array]::IndexOf($intervals, $settings.Minutes)
         $rotationGroup.Controls.Add($interval)
         $changeOnStart = [Windows.Forms.CheckBox]::new()
         $changeOnStart.Text = 'Trocar papel de parede ao iniciar'
         $changeOnStart.Checked = $settings.ChangeOnStart
-        $changeOnStart.SetBounds(12, 55, 280, 24)
+        $changeOnStart.SetBounds(12, 85, 280, 24)
         $rotationGroup.Controls.Add($changeOnStart)
         $internet = [Windows.Forms.CheckBox]::new()
         $internet.Text = 'Usar acesso à internet'
@@ -400,31 +439,71 @@ function Show-Preferences {
 
         $sourceGroup = [Windows.Forms.GroupBox]::new()
         $sourceGroup.Text = 'Imagens'
-        $sourceGroup.SetBounds(12, 115, 724, 174)
+        $sourceGroup.SetBounds(12, 145, 724, 174)
         $general.Controls.Add($sourceGroup)
-        $draft = @{ Source = $settings.Source; Folder = $settings.Folder }
+        $draft = @{ Folder = $settings.Folder; Queries = $settings.SourceQueries.Clone() }
         $sourceList = [Windows.Forms.ListView]::new()
         $sourceList.View = 'Details'
         $sourceList.FullRowSelect = $true
         $sourceList.HideSelection = $false
         $sourceList.MultiSelect = $false
-        $sourceList.SetBounds(12, 23, 552, 135)
+        $sourceList.CheckBoxes = $true
+        $sourceList.SetBounds(12, 23, 552, 112)
         [void]$sourceList.Columns.Add('Ativa', 65)
-        [void]$sourceList.Columns.Add('Tipo', 102)
-        [void]$sourceList.Columns.Add('Localização', 368)
-        $bingRow = $sourceList.Items.Add(''); $bingRow.Tag = 'Bing'
-        [void]$bingRow.SubItems.Add('Bing')
-        [void]$bingRow.SubItems.Add('Foto do dia do Bing')
-        $localRow = $sourceList.Items.Add(''); $localRow.Tag = 'Local'
-        [void]$localRow.SubItems.Add('Pasta local')
-        [void]$localRow.SubItems.Add($draft.Folder)
-        $updateSourceRows = {
-            foreach ($row in $sourceList.Items) {
-                $row.Text = if ($row.Tag -eq $draft.Source) { 'Sim' } else { '' }
-            }
+        [void]$sourceList.Columns.Add('Tipo', 143)
+        [void]$sourceList.Columns.Add('Localização', 327)
+        $sourceRows = @{}
+        foreach ($source in $onlineSources.Keys) {
+            $row = $sourceList.Items.Add('')
+            $row.Tag = $source
+            $sourceRows[$source] = $row
+            [void]$row.SubItems.Add($onlineSources[$source])
+            $description = if ($draft.Queries.ContainsKey($source)) { $draft.Queries[$source] } else { $sourceDescriptions[$source] }
+            [void]$row.SubItems.Add([string]$description)
         }
-        & $updateSourceRows
+        foreach ($source in $localSources.Keys) {
+            $row = $sourceList.Items.Add('')
+            $row.Tag = $source
+            $sourceRows[$source] = $row
+            [void]$row.SubItems.Add($localSources[$source])
+            [void]$row.SubItems.Add([string](Get-LocalSourceFolder $source $draft.Folder))
+        }
+        $localRow = $sourceRows.Local
+        foreach ($row in $sourceList.Items) { $row.Checked = $row.Tag -in $settings.Sources }
         $sourceGroup.Controls.Add($sourceList)
+        $queryLabel = [Windows.Forms.Label]::new()
+        $queryLabel.Text = 'Busca ou endereço'
+        $queryLabel.SetBounds(12, 142, 125, 22)
+        $sourceGroup.Controls.Add($queryLabel)
+        $queryEntry = [Windows.Forms.TextBox]::new()
+        $queryEntry.MaxLength = 2048
+        $queryEntry.Enabled = $false
+        $queryEntry.SetBounds(140, 140, 424, 24)
+        $queryEntry.add_TextChanged({
+            if (-not $queryEntry.Tag) { return }
+            $draft.Queries[$queryEntry.Tag] = $queryEntry.Text
+            $sourceRows[$queryEntry.Tag].SubItems[2].Text = $queryEntry.Text
+        })
+        $sourceList.add_SelectedIndexChanged({
+            $source = if ($sourceList.SelectedItems.Count) { $sourceList.SelectedItems[0].Tag }
+            $queryEntry.Tag = $null
+            $queryEntry.Enabled = $source -and $draft.Queries.ContainsKey($source)
+            $queryEntry.Text = if ($queryEntry.Enabled) { $draft.Queries[$source] } else { '' }
+            if ($queryEntry.Enabled) { $queryEntry.Tag = $source }
+        })
+        $sourceGroup.Controls.Add($queryEntry)
+        $categoryLabel = [Windows.Forms.Label]::new()
+        $categoryLabel.Text = 'Categorias Wallhaven'
+        $categoryLabel.SetBounds(576, 93, 140, 17)
+        $sourceGroup.Controls.Add($categoryLabel)
+        $categories = [Windows.Forms.CheckBox[]]@(for ($index = 0; $index -lt 3; $index++) {
+            $category = [Windows.Forms.CheckBox]::new()
+            $category.Text = @('Geral', 'Anime', 'Pessoas')[$index]
+            $category.Checked = $settings.WallhavenCategories[$index] -eq '1'
+            $category.SetBounds(576, (110 + 18 * $index), 120, 18)
+            $sourceGroup.Controls.Add($category)
+            $category
+        })
         $browse = [Windows.Forms.Button]::new()
         $browse.Text = 'Escolher pasta...'
         $browse.SetBounds(576, 23, 136, 29)
@@ -435,8 +514,7 @@ function Show-Preferences {
                 if ($picker.ShowDialog($dialog) -eq 'OK') {
                     $draft.Folder = $picker.SelectedPath
                     $localRow.SubItems[2].Text = $draft.Folder
-                    $draft.Source = 'Local'
-                    & $updateSourceRows
+                    $localRow.Checked = $true
                 }
             } finally { $picker.Dispose() }
         })
@@ -445,39 +523,26 @@ function Show-Preferences {
         $openSource.Text = 'Abrir pasta'
         $openSource.SetBounds(576, 59, 136, 29)
         $openSource.add_Click({
-            $path = if ($sourceList.SelectedItems.Count -gt 0 -and $sourceList.SelectedItems[0].Tag -eq 'Local') {
-                $draft.Folder
+            $selectedSource = if ($sourceList.SelectedItems.Count -gt 0) { $sourceList.SelectedItems[0].Tag }
+                else { $settings.Sources | Select-Object -First 1 }
+            $path = if ($localSources.Contains($selectedSource)) {
+                Get-LocalSourceFolder $selectedSource $draft.Folder
             } else {
-                [void][IO.Directory]::CreateDirectory($bingDirectory)
-                $bingDirectory
+                $categoryMask = ($categories | ForEach-Object { [int]$_.Checked }) -join ''
+                $sourceFolder = Get-SourceDownloadFolder $selectedSource ([string]$draft.Queries[$selectedSource]).Trim() $categoryMask
+                [void][IO.Directory]::CreateDirectory($sourceFolder)
+                $sourceFolder
             }
             if ([IO.Directory]::Exists($path)) { Invoke-Item -LiteralPath $path }
         })
         $sourceGroup.Controls.Add($openSource)
-        $useSource = [Windows.Forms.Button]::new()
-        $useSource.Text = 'Usar fonte'
-        $useSource.SetBounds(576, 95, 136, 29)
-        $useSource.Enabled = $false
-        $sourceList.add_SelectedIndexChanged({ $useSource.Enabled = $sourceList.SelectedItems.Count -eq 1 })
-        $useSource.add_Click({
-            if ($sourceList.SelectedItems.Count -eq 0) { return }
-            $selected = $sourceList.SelectedItems[0]
-            if ($selected.Tag -eq 'Local' -and -not [IO.Directory]::Exists($draft.Folder)) {
-                $browse.PerformClick()
-                return
-            }
-            $draft.Source = $selected.Tag
-            & $updateSourceRows
-        })
-        $sourceList.add_DoubleClick({ $useSource.PerformClick() })
-        $sourceGroup.Controls.Add($useSource)
         $favoriteLocation = [Windows.Forms.TextBox]::new()
         $favoriteLocation.ReadOnly = $true
         $favoriteLocation.Text = $favoritesDirectory
         $favoriteLocation.SetBounds(12, 23, 700, 24)
         $favoriteGroup = [Windows.Forms.GroupBox]::new()
         $favoriteGroup.Text = 'Pasta de favoritos'
-        $favoriteGroup.SetBounds(12, 299, 724, 57)
+        $favoriteGroup.SetBounds(12, 329, 724, 57)
         $favoriteGroup.Controls.Add($favoriteLocation)
         $general.Controls.Add($favoriteGroup)
 
@@ -497,6 +562,15 @@ function Show-Preferences {
         $downloading.Controls.Add($openFolder)
         $import = Add-PreferenceControl $downloading Button 'Importar imagens...' 123 180
         $import.add_Click({ Import-Wallpaper $dialog })
+        $periodicDownloads = Add-PreferenceControl $downloading CheckBox 'Buscar imagens automaticamente' 173 320
+        $periodicDownloads.Checked = $settings.PeriodicDownloads
+        [void](Add-PreferenceControl $downloading Label 'Intervalo entre buscas (minutos)' 209)
+        $downloadMinutes = Add-PreferenceControl $downloading NumericUpDown '' 237 115
+        $downloadMinutes.Minimum = 1
+        $downloadMinutes.Maximum = 1440
+        $downloadMinutes.Value = $settings.DownloadMinutes
+        $downloadMinutes.Enabled = $periodicDownloads.Checked
+        $periodicDownloads.add_CheckedChanged({ $downloadMinutes.Enabled = $periodicDownloads.Checked })
 
         $wallpaper = $preferencePages.Wallpaper
         [void](Add-PreferenceControl $wallpaper Label 'Alinhamento e escala' 16)
@@ -573,26 +647,56 @@ function Show-Preferences {
 
         $save = [Windows.Forms.Button]::new()
         $save.Text = 'Salvar'
-        $save.SetBounds(584, 425, 86, 30)
+        $save.SetBounds(584, 455, 86, 30)
         $save.add_Click({
-            if ($draft.Source -eq 'Local' -and -not [IO.Directory]::Exists($draft.Folder)) {
+            if ($sourceList.CheckedItems.Count -eq 0) {
+                [void][Windows.Forms.MessageBox]::Show($dialog, 'Marque pelo menos uma fonte de imagens.', 'Variety')
+                return
+            }
+            if ($localRow.Checked -and -not [IO.Directory]::Exists($draft.Folder)) {
                 [void][Windows.Forms.MessageBox]::Show($dialog, 'Escolha uma pasta de imagens.', 'Variety')
                 return
             }
-            $dialog.DialogResult = 'OK'
+            foreach ($source in @('ArtStation', 'MediaRSS')) {
+                if ($sourceRows[$source].Checked -and -not $draft.Queries[$source].Trim()) {
+                    [void][Windows.Forms.MessageBox]::Show($dialog, ('Informe o endereço ou a conta de ' + $onlineSources[$source] + '.'), 'Variety')
+                    return
+                }
+            }
+            if ($sourceRows.Wallhaven.Checked -and -not ($categories | Where-Object Checked)) {
+                [void][Windows.Forms.MessageBox]::Show($dialog, 'Marque pelo menos uma categoria do Wallhaven.', 'Variety')
+                return
+            }
+            try {
+                if ($startWithWindows.Checked -ne [IO.File]::Exists($startupShortcut)) {
+                    Set-VarietyStartup $startWithWindows.Checked
+                }
+                $dialog.DialogResult = 'OK'
+            } catch {
+                [void][Windows.Forms.MessageBox]::Show($dialog, $_.Exception.Message, 'Variety - Inicialização')
+            }
         })
         $cancel = [Windows.Forms.Button]::new()
         $cancel.Text = 'Cancelar'
-        $cancel.SetBounds(682, 425, 86, 30)
+        $cancel.SetBounds(682, 455, 86, 30)
         $cancel.DialogResult = 'Cancel'
         $dialog.Controls.AddRange(@($save, $cancel))
         $dialog.AcceptButton = $save
         $dialog.CancelButton = $cancel
         if ($dialog.ShowDialog($controlWindow) -eq 'OK') {
-            $source = $draft.Source
-            $sourceChanged = $settings.Source -ne $source -or
-                ($source -eq 'Local' -and $settings.Folder -ne $draft.Folder)
+            $enabledSources = @($sourceList.CheckedItems | ForEach-Object Tag)
+            $categoryMask = ($categories | ForEach-Object { [int]$_.Checked }) -join ''
+            if ($categoryMask -eq '000') { $categoryMask = '111' }
+            $sourceChanged = ($settings.Sources -join ',') -ne ($enabledSources -join ',') -or
+                ('Local' -in $enabledSources -and $settings.Folder -ne $draft.Folder) -or
+                ('Wallhaven' -in $enabledSources -and $settings.WallhavenCategories -ne $categoryMask)
+            foreach ($source in $queryDefaults.Keys) {
+                $query = $draft.Queries[$source].Trim()
+                if ($source -in $enabledSources -and $settings.SourceQueries[$source] -ne $query) { $sourceChanged = $true }
+                $settings.SourceQueries[$source] = $query
+            }
             $settings.Folder = $draft.Folder
+            $settings.WallhavenCategories = $categoryMask
             $settings.ChangeOnStart = $changeOnStart.Checked
             $settings.UseInternet = $internet.Checked
             $settings.Paused = -not $automatic.Checked
@@ -609,15 +713,19 @@ function Show-Preferences {
             $settings.Landscape = $landscape.Checked
             $settings.MinimumSize = $minimum.Checked
             $settings.SingleClick = $singleClick.Checked
+            $settings.PeriodicDownloads = $periodicDownloads.Checked
+            $settings.DownloadMinutes = [int]$downloadMinutes.Value
             foreach ($option in $intervalMenu.DropDownItems) { $option.Checked = $option.Tag -eq $settings.Minutes }
-            if ($sourceChanged) { Set-ImageSource $source }
+            if ($sourceChanged) { Set-ImageSources $enabledSources }
             else {
                 Save-Settings
                 Update-Timer
+                Update-DownloadSchedule
                 if ($renderChanged -and $rotation.Position -ge 0) {
                     try { Set-DesktopWallpaper $history[$rotation.Position] }
                     catch { Show-Status $_.Exception.Message }
                 }
+                Queue-EnabledSourceDownloads
             }
         }
     } finally {
@@ -634,37 +742,166 @@ function Show-ControlWindow {
     $controlWindow.Activate()
 }
 
-function Get-BingWallpaper {
-    [void][IO.Directory]::CreateDirectory($bingDirectory)
-    if ([datetime]::UtcNow -ge $bing.RefreshAfter) {
-        $bing.RefreshAfter = [datetime]::UtcNow.AddMinutes(5)
-        $archive = Invoke-RestMethod -Uri 'https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=pt-BR' -TimeoutSec 10 -ErrorAction Stop
-        $bing.Images = @($archive.images | Where-Object {
-            $_.wp -and $_.url -match '^/th\?id=OHR\.' -and $_.startdate -match '^\d{8}$'
-        })
-        if ($bing.Images.Count -eq 0) { throw 'O Bing não retornou imagens.' }
-        $bing.RefreshAfter = [datetime]::UtcNow.AddHours(1)
+function Get-LocalSourceFolder([string]$source, [string]$localFolder) {
+    switch ($source) {
+        'Local' { $localFolder }
+        'Favorites' { $favoritesDirectory }
+        'Fetched' { $downloadsDirectory }
     }
-    foreach ($item in $bing.Images) {
-        $path = Join-Path $bingDirectory ($item.startdate + '.jpg')
+}
+
+function Get-SourceDownloadFolder([string]$source, [string]$query, [string]$categories) {
+    $folder = Join-Path $downloadsDirectory $source
+    if (-not $queryDefaults.ContainsKey($source)) { return $folder }
+    if ($source -eq 'Wallhaven' -and $categories -ne '111') { $query = $categories + ':' + $query }
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    try {
+        $hash = $algorithm.ComputeHash([Text.Encoding]::UTF8.GetBytes($query))
+        return Join-Path $folder ([BitConverter]::ToString($hash, 0, 12).Replace('-', ''))
+    } finally { $algorithm.Dispose() }
+}
+
+function Get-OnlineWallpaper {
+    param($source, $query, $folder, $catalog, $categories)
+    $imageEntry = {
+        param($url)
+        if ($url -notmatch '^https?://[^\s]+\.(jpg|jpeg|png)(?:[?#][^\s]*)?$') { return }
+        $extension = $Matches[1]
+        $digest = [Security.Cryptography.SHA256]::Create()
+        try {
+            $hash = $digest.ComputeHash([Text.Encoding]::UTF8.GetBytes($url))
+            @{ Name = [BitConverter]::ToString($hash, 0, 16).Replace('-', '') + '.' + $extension; Url = $url }
+        } finally { $digest.Dispose() }
+    }
+    [void][IO.Directory]::CreateDirectory($folder)
+    if ([datetime]::UtcNow -ge $catalog.RefreshAfter) {
+        $catalog.RefreshAfter = [datetime]::UtcNow.AddMinutes(5)
+        $catalog.Images = @(switch ($source) {
+            'Bing' {
+                $archive = Invoke-RestMethod -Uri 'https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=pt-BR' -TimeoutSec 10 -ErrorAction Stop
+                foreach ($item in $archive.images) {
+                    if ($item.wp -and $item.url -match '^/th\?id=OHR\.' -and $item.startdate -match '^\d{8}$') {
+                        @{ Name = $item.startdate + '.jpg'; Url = 'https://www.bing.com' + $item.url }
+                    }
+                }
+            }
+            'NatGeo' {
+                $page = Invoke-WebRequest -Uri 'https://www.nationalgeographic.com/photo-of-the-day/' -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop
+                $imageTag = [regex]::Match($page.Content, '<meta\b(?=[^>]*\bproperty="og:image")[^>]*\bcontent="([^"]+)"')
+                $url = [Net.WebUtility]::HtmlDecode($imageTag.Groups[1].Value)
+                if ($url -match '^https://i\.natgeofe\.com/n/([a-f0-9-]{36})/[^/?]+\.(jpg|jpeg|png)(?:\?.*)?$') {
+                    @{ Name = $Matches[1] + '.' + $Matches[2]; Url = $url }
+                }
+            }
+            'Wallhaven' {
+                $keywords = [Uri]::EscapeDataString($query)
+                $archive = Invoke-RestMethod -Uri "https://wallhaven.cc/api/v1/search?q=$keywords&categories=$categories&purity=100&sorting=random" -TimeoutSec 10 -ErrorAction Stop
+                foreach ($item in $archive.data) {
+                    if ($item.purity -eq 'sfw' -and $item.path -match '^https://w\.wallhaven\.cc/full/[a-z0-9]{2}/(wallhaven-[a-z0-9]+\.(?:jpg|png))$') {
+                        @{ Name = $Matches[1]; Url = $item.path }
+                    }
+                }
+            }
+            'APOD' {
+                $page = Invoke-WebRequest -Uri 'https://science.nasa.gov/apod/' -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop
+                $photo = [regex]::Match($page.Content, 'https://assets\.science\.nasa\.gov/[^"<>\s]*?/apod/[^"<>\s?]+\.(?:jpg|jpeg|png)')
+                & $imageEntry $photo.Value
+            }
+            'EarthView' {
+                $root = 'https://new-images-preview-dot-earth-viewer.appspot.com/_api'
+                $archive = Invoke-RestMethod -Uri "$root/photos.json" -TimeoutSec 10 -ErrorAction Stop
+                $entries = @($archive | Where-Object slug -match '^[a-z0-9-]+$')
+                $entry = $entries | Get-Random
+                if ($entry) {
+                    $photo = Invoke-RestMethod -Uri "$root/$($entry.slug).json" -TimeoutSec 10 -ErrorAction Stop
+                    & $imageEntry $photo.photoUrl
+                }
+            }
+            'Flickr' {
+                $tags = [Uri]::EscapeDataString($query)
+                $feed = Invoke-RestMethod -Uri "https://www.flickr.com/services/feeds/photos_public.gne?tags=$tags&format=json&nojsoncallback=1" -TimeoutSec 10 -ErrorAction Stop
+                foreach ($item in $feed.items) {
+                    & $imageEntry $item.media.m
+                }
+            }
+            'Unsplash' {
+                if (-not $env:VARIETY_UNSPLASH_ACCESS_KEY) { throw 'Configure VARIETY_UNSPLASH_ACCESS_KEY para usar o Unsplash.' }
+                $keywords = [Uri]::EscapeDataString($query)
+                $auth = @{ Authorization = 'Client-ID ' + $env:VARIETY_UNSPLASH_ACCESS_KEY }
+                $archive = Invoke-RestMethod -Uri "https://api.unsplash.com/search/photos?query=$keywords&orientation=landscape&per_page=20" -Headers $auth -TimeoutSec 10 -ErrorAction Stop
+                foreach ($photo in $archive.results) {
+                    if ($photo.id -match '^[A-Za-z0-9_-]+$' -and
+                        $photo.urls.full -match '^https://images\.unsplash\.com/' -and
+                        $photo.links.download_location -match '^https://api\.unsplash\.com/photos/[^/]+/download(?:\?|$)') {
+                        @{ Name = $photo.id + '.jpg'; Url = $photo.urls.full; Track = $photo.links.download_location }
+                    }
+                }
+            }
+            'Reddit' {
+                if (-not $env:VARIETY_REDDIT_ACCESS_TOKEN -or -not $env:VARIETY_REDDIT_USERNAME) {
+                    throw 'Configure VARIETY_REDDIT_ACCESS_TOKEN e VARIETY_REDDIT_USERNAME para usar o Reddit.'
+                }
+                if ($query -notmatch '^(?:r/)?([A-Za-z0-9_]{2,21})$') { throw 'Informe o nome do subreddit.' }
+                $subreddit = $Matches[1]
+                $auth = @{ Authorization = 'Bearer ' + $env:VARIETY_REDDIT_ACCESS_TOKEN }
+                $agent = 'windows:variety-win:1.0 (by /u/' + $env:VARIETY_REDDIT_USERNAME + ')'
+                $feed = Invoke-RestMethod -Uri "https://oauth.reddit.com/r/$subreddit/hot?limit=30" -Headers $auth -UserAgent $agent -TimeoutSec 10 -ErrorAction Stop
+                foreach ($child in $feed.data.children) {
+                    if (-not $child.data.over_18) { & $imageEntry $child.data.url_overridden_by_dest }
+                }
+            }
+            'ArtStation' {
+                if ($query -notmatch '^(?:https?://(?:www\.)?artstation\.com/)?([a-zA-Z0-9_-]+)(?:\.rss)?/?$') {
+                    throw 'Informe o nome de usuário ou o endereço do artista no ArtStation.'
+                }
+                $page = Invoke-WebRequest -Uri "https://www.artstation.com/$($Matches[1]).rss" -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop
+                foreach ($match in [regex]::Matches($page.Content, '<img\b[^>]*\bsrc="([^"]+)"')) {
+                    & $imageEntry ([Net.WebUtility]::HtmlDecode($match.Groups[1].Value))
+                }
+            }
+            'MediaRSS' {
+                if ($query -notmatch '^https?://[^\s]+$') { throw 'Informe um endereço HTTP ou HTTPS de um feed Media RSS.' }
+                $page = Invoke-WebRequest -Uri $query -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop
+                $xml = [Xml.XmlDocument]::new()
+                $xml.XmlResolver = $null
+                $xml.LoadXml($page.Content)
+                foreach ($entry in $xml.SelectNodes("//*[local-name()='content' and namespace-uri()='http://search.yahoo.com/mrss/' or local-name()='enclosure']")) {
+                    & $imageEntry $entry.GetAttribute('url')
+                }
+            }
+        })
+        if ($catalog.Images.Count -eq 0) { throw 'Nenhuma imagem retornada pela fonte.' }
+        $catalog.RefreshAfter = [datetime]::UtcNow.AddHours(1)
+    }
+    $attempts = 0
+    $failure = $null
+    foreach ($item in $catalog.Images) {
+        $path = Join-Path $folder $item.Name
         if ([IO.File]::Exists($path)) { continue }
         $partial = "$path.part"
+        $attempts++
         try {
-            Invoke-WebRequest -Uri ('https://www.bing.com' + $item.url) -UseBasicParsing -OutFile $partial -TimeoutSec 15 -ErrorAction Stop
+            if ($item.Track) {
+                $auth = @{ Authorization = 'Client-ID ' + $env:VARIETY_UNSPLASH_ACCESS_KEY }
+                $null = Invoke-RestMethod -Uri $item.Track -Headers $auth -TimeoutSec 10 -ErrorAction Stop
+            }
+            Invoke-WebRequest -Uri $item.Url -UseBasicParsing -OutFile $partial -TimeoutSec 15 -ErrorAction Stop
             $image = [Drawing.Image]::FromFile($partial)
             $image.Dispose()
             [IO.File]::Move($partial, $path)
             return $path
+        } catch {
+            $failure = $_
+            if ($attempts -ge 3) { break }
         } finally {
             if ([IO.File]::Exists($partial)) { [IO.File]::Delete($partial) }
         }
     }
+    if ($failure) { throw $failure }
+    if ($source -in 'Wallhaven', 'EarthView') { $catalog.RefreshAfter = [datetime]::UtcNow }
 }
 
-function Move-Wallpaper(
-    [int]$direction, [switch]$automatic, [switch]$downloadFinished,
-    [string]$preferred, [string]$downloadError
-) {
+function Move-Wallpaper([int]$direction, [switch]$automatic) {
     $position = $rotation.Position + $direction
     $lastError = $null
     while ($position -ge 0 -and $position -lt $history.Count) {
@@ -684,27 +921,52 @@ function Move-Wallpaper(
         return
     }
 
-    $folderPath = $settings.Folder
-    if ($settings.Source -eq 'Bing') {
-        $folderPath = $bingDirectory
-        if (-not $downloadFinished -and $settings.UseInternet) {
-            Start-BingDownload -Automatic:$automatic
-            return
+    if ($download.Worker) {
+        if ($download.Request.Prefetch -or $download.Request.Version -ne $rotation.SourceVersion) {
+            if (-not $download.Pending -or -not $automatic) {
+                $download.Pending = @{ Automatic = $automatic.IsPresent }
+            }
         }
-        if (-not $settings.UseInternet -and -not [IO.Directory]::Exists($folderPath)) {
-            if (-not $automatic) { Show-Status 'Nenhuma imagem do Bing foi baixada ainda.' }
-            return
-        }
-        $lastError = $downloadError
+        return
     }
+    $enabled = @($settings.Sources)
+    $first = [array]::IndexOf($enabled, $rotation.LastSource) + 1
+    $remaining = [Collections.Generic.Queue[string]]::new()
+    for ($index = 0; $index -lt $enabled.Count; $index++) {
+        $remaining.Enqueue($enabled[($first + $index) % $enabled.Count])
+    }
+    $request = @{
+        Remaining = $remaining; Automatic = $automatic.IsPresent; Version = $rotation.SourceVersion
+        Position = $rotation.Position; LastError = $null
+    }
+    Continue-WallpaperRotation $request
+}
+
+function Continue-WallpaperRotation($request) {
+    while ($request.Remaining.Count -gt 0) {
+        $source = $request.Remaining.Dequeue()
+        $folder = Get-LocalSourceFolder $source $settings.Folder
+        if ($onlineSources.Contains($source)) {
+            $folder = Get-SourceDownloadFolder $source $settings.SourceQueries[$source] $settings.WallhavenCategories
+            if ($settings.UseInternet -and (Start-SourceDownload $source $folder $request)) { return }
+        }
+        if (Try-SourceWallpaper $source $folder $request) { return }
+    }
+    if (-not $request.Automatic) {
+        if ($request.LastError) { Show-Status $request.LastError }
+        else { Show-Status 'Nenhuma outra imagem disponível nas fontes marcadas.' }
+    }
+}
+
+function Try-SourceWallpaper($source, $folderPath, $request, [string]$preferred = '') {
+    if (-not [IO.Directory]::Exists($folderPath)) { return $false }
     try {
-        $files = @(Get-ChildItem -LiteralPath $folderPath -File -Recurse -ErrorAction Stop |
+        $files = @(Get-ChildItem -LiteralPath $folderPath -File -Recurse:($source -ne 'Fetched') -ErrorAction Stop |
             Where-Object Extension -in '.jpg', '.jpeg', '.png', '.bmp', '.gif', '.tiff', '.tif' |
             Select-Object -ExpandProperty FullName)
     } catch {
-        if ($lastError) { Show-Status $lastError }
-        else { Show-Status ('Pasta de imagens: ' + $_.Exception.Message) }
-        return
+        $request.LastError = 'Pasta de imagens: ' + $_.Exception.Message
+        return $false
     }
 
     $current = if ($rotation.Position -ge 0) { $history[$rotation.Position] }
@@ -714,74 +976,122 @@ function Move-Wallpaper(
     }
     if ($preferred) { $candidates = @($preferred) + $candidates }
 
-    $filtered = $false
     foreach ($file in $candidates) {
         try {
-            if (-not (Test-WallpaperFilter $file)) {
-                $filtered = $true
-                continue
-            }
+            if (-not (Test-WallpaperFilter $file)) { continue }
             $rotation.Quote = $null
             Set-DesktopWallpaper $file
         } catch {
-            $lastError = 'Falha ao aplicar a imagem: ' + $_.Exception.Message
+            $request.LastError = 'Falha ao aplicar a imagem: ' + $_.Exception.Message
             continue
         }
 
+        $rotation.LastSource = $source
         Add-WallpaperToHistory $file
-        return
+        return $true
     }
 
-    if ($lastError) { Show-Status $lastError }
-    elseif ($filtered) { if (-not $automatic) { Show-Status 'Nenhuma imagem atende aos filtros selecionados.' } }
-    elseif ($files.Count -eq 0) { Show-Status 'Nenhuma imagem compatível na pasta selecionada.' }
-    elseif (-not $automatic) { Show-Status 'A única imagem da pasta já está em uso.' }
+    return $false
 }
 
-function Start-BingDownload([switch]$automatic) {
-    if ($download.Worker) { return }
-
+function Start-SourceDownload([string]$source, [string]$folder, $request) {
     $worker = [Management.Automation.PowerShell]::Create()
+    if (-not $sourceCatalogs.ContainsKey($folder)) {
+        $sourceCatalogs[$folder] = @{ Images = @(); RefreshAfter = [datetime]::MinValue }
+    }
     try {
         [void]$worker.AddScript(
-            'param($bingDirectory, $bing)' + [Environment]::NewLine +
-            (Get-Command Get-BingWallpaper).Definition
-        ).AddArgument($bingDirectory).AddArgument($bing)
+            (Get-Command Get-OnlineWallpaper).Definition
+        ).AddArgument($source).AddArgument($settings.SourceQueries[$source]).AddArgument($folder).
+            AddArgument($sourceCatalogs[$folder]).AddArgument($settings.WallhavenCategories)
         $download.Operation = $worker.BeginInvoke()
-        $download.Automatic = $automatic.IsPresent
-        $download.SourceVersion = $rotation.SourceVersion
-        $download.Position = $rotation.Position
+        $download.Source = $source
+        $download.Folder = $folder
+        $download.Request = $request
         $download.Worker = $worker
         $downloadTimer.Start()
+        return $true
     } catch {
         $worker.Dispose()
-        Move-Wallpaper 1 -Automatic:$automatic -DownloadFinished -DownloadError ('Download do Bing: ' + $_.Exception.Message)
+        $request.LastError = $onlineSources[$source] + ': ' + $_.Exception.Message
+        return $false
     }
 }
 
-function Complete-BingDownload {
+function Queue-EnabledSourceDownloads {
+    $download.PrefetchQueue.Clear()
+    $download.PrefetchErrors.Clear()
+    if (-not $settings.UseInternet) { return }
+
+    foreach ($source in $settings.Sources) {
+        if ($onlineSources.Contains($source)) { $download.PrefetchQueue.Enqueue($source) }
+    }
+    Start-NextPrefetch
+}
+
+function Update-DownloadSchedule {
+    $prefetchTimer.Stop()
+    $prefetchTimer.Interval = $settings.DownloadMinutes * 60000
+    if ($settings.PeriodicDownloads -and $settings.UseInternet) {
+        foreach ($source in $settings.Sources) {
+            if ($onlineSources.Contains($source)) {
+                $prefetchTimer.Start()
+                return
+            }
+        }
+    }
+}
+
+function Start-NextPrefetch {
+    if ($download.Worker -or -not $settings.UseInternet) { return }
+
+    while ($download.PrefetchQueue.Count -gt 0) {
+        $source = $download.PrefetchQueue.Dequeue()
+        $folder = Get-SourceDownloadFolder $source $settings.SourceQueries[$source] $settings.WallhavenCategories
+        $request = @{ Prefetch = $true; Version = $rotation.SourceVersion; LastError = $null }
+        if (Start-SourceDownload $source $folder $request) { return }
+        $download.PrefetchErrors.Add($request.LastError)
+    }
+    if ($download.PrefetchErrors.Count -gt 0) {
+        Show-Status ('Não foi possível baixar de algumas fontes. ' + ($download.PrefetchErrors -join ' | '))
+        $download.PrefetchErrors.Clear()
+    }
+}
+
+function Complete-SourceDownload {
     if (-not $download.Operation.IsCompleted) { return }
 
     $downloadTimer.Stop()
     $preferred = ''
-    $downloadError = ''
+    $request = $download.Request
     try {
         $result = $download.Worker.EndInvoke($download.Operation)
         if ($result.Count -gt 0) { $preferred = [string]$result[0] }
         if ($download.Worker.HadErrors) { throw $download.Worker.Streams.Error[0] }
     } catch {
-        $downloadError = 'Download do Bing: ' + $_.Exception.Message
+        $request.LastError = $onlineSources[$download.Source] + ': ' + $_.Exception.Message
     } finally {
         $download.Worker.Dispose()
         $download.Worker = $null
         $download.Operation = $null
     }
 
-    if ($rotation.SourceVersion -eq $download.SourceVersion -and
-        $rotation.Position -eq $download.Position -and $settings.UseInternet -and
-        (-not $download.Automatic -or -not $settings.Paused)) {
-        Move-Wallpaper 1 -Automatic:$download.Automatic -DownloadFinished -Preferred $preferred -DownloadError $downloadError
+    if ($request.Prefetch -and $request.LastError -and $request.Version -eq $rotation.SourceVersion) {
+        $download.PrefetchErrors.Add($request.LastError)
     }
+    if ($download.Pending) {
+        $pending = $download.Pending
+        $download.Pending = $null
+        if (-not $pending.Automatic -or -not $settings.Paused) { Move-Wallpaper 1 -Automatic:$pending.Automatic }
+    } elseif (-not $request.Prefetch -and $rotation.SourceVersion -eq $request.Version -and
+        $rotation.Position -eq $request.Position -and $settings.UseInternet -and
+        (-not $request.Automatic -or -not $settings.Paused)) {
+        if (-not (Try-SourceWallpaper $download.Source $download.Folder $request $preferred)) {
+            Continue-WallpaperRotation $request
+        }
+    }
+    Update-ControlWindow
+    Start-NextPrefetch
 }
 
 function Update-Timer {
@@ -794,16 +1104,16 @@ function Update-Timer {
     Update-ControlWindow
 }
 
-function Set-ImageSource($source) {
-    $settings.Source = $source
-    $bingItem.Checked = $source -eq 'Bing'
-    $folderItem.Checked = $source -eq 'Local'
-    $history.Clear()
-    $rotation.Position = -1
+function Set-ImageSources([string[]]$sources) {
+    $settings.Sources = @($sources)
+    foreach ($option in $sourceItems) { $option.Checked = $option.Tag -in $sources }
+    $folderItem.Checked = 'Local' -in $sources
     $rotation.SourceVersion++
     Save-Settings
-    Move-Wallpaper 1
+    if (-not $settings.Paused) { Move-Wallpaper 1 }
     Update-Timer
+    Update-DownloadSchedule
+    Queue-EnabledSourceDownloads
 }
 
 function Select-ImageFolder {
@@ -814,7 +1124,7 @@ function Select-ImageFolder {
         if ($settings.Folder) { $dialog.SelectedPath = $settings.Folder }
         if ($dialog.ShowDialog() -eq [Windows.Forms.DialogResult]::OK) {
             $settings.Folder = $dialog.SelectedPath
-            Set-ImageSource Local
+            Set-ImageSources @($settings.Sources + 'Local' | Select-Object -Unique)
         }
     } finally {
         $dialog.Dispose()
@@ -827,6 +1137,7 @@ try {
     try { $ownsMutex = $mutex.WaitOne(0) }
     catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
     if (-not $ownsMutex) {
+        if ($AutoStart) { return }
         $existingWindowEvent = $null
         if ([Threading.EventWaitHandle]::TryOpenExisting($showWindowEventName, [ref]$existingWindowEvent)) {
             try { [void]$existingWindowEvent.Set() }
@@ -842,8 +1153,9 @@ try {
     $showWindowEvent = [Threading.EventWaitHandle]::new($false, 'AutoReset', $showWindowEventName)
     [void][IO.Directory]::CreateDirectory($stateDirectory)
     $settings = @{
-        Source = 'Bing'; Folder = ''; Minutes = 15; Paused = $false
+        Sources = @('Bing'); Folder = ''; Minutes = 15; Paused = $false
         ChangeOnStart = $true; UseInternet = $true
+        SourceQueries = $queryDefaults.Clone(); WallhavenCategories = '111'
     }
     foreach ($key in $extraDefaults.Keys) { $settings[$key] = $extraDefaults[$key] }
     $intervals = @(1, 5, 15, 30, 60, 120)
@@ -851,14 +1163,35 @@ try {
         try {
             $saved = Get-Content -LiteralPath $configPath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
             if ($saved.Folder -is [string]) { $settings.Folder = $saved.Folder }
-            if ($settings.Folder -and $saved.Source -ne 'Bing') { $settings.Source = 'Local' }
+            $allowedSources = @($onlineSources.Keys) + @($localSources.Keys)
+            $savedSources = @($saved.Sources | Where-Object { $_ -in $allowedSources } | Select-Object -Unique)
+            if ($savedSources.Count -gt 0) { $settings.Sources = $savedSources }
+            elseif ($saved.Source -in $allowedSources) { $settings.Sources = @([string]$saved.Source) }
+            elseif ($settings.Folder) { $settings.Sources = @('Local') }
+            if (-not $settings.Folder) {
+                $settings.Sources = @($settings.Sources | Where-Object { $_ -ne 'Local' })
+                if ($settings.Sources.Count -eq 0) { $settings.Sources = @('Bing') }
+            }
+            if ($saved.WallhavenQuery -is [string] -and $saved.WallhavenQuery.Length -le 150) {
+                $settings.SourceQueries.Wallhaven = $saved.WallhavenQuery
+            }
+            foreach ($source in $queryDefaults.Keys) {
+                $value = $saved.SourceQueries.$source
+                if ($value -is [string] -and $value.Length -le 2048) { $settings.SourceQueries[$source] = $value }
+            }
+            if ($saved.WallhavenCategories -match '^(?!000)[01]{3}$') {
+                $settings.WallhavenCategories = $saved.WallhavenCategories
+            }
             if ($saved.Minutes -in $intervals) { $settings.Minutes = [int]$saved.Minutes }
             if ($saved.Paused -is [bool]) { $settings.Paused = $saved.Paused }
             if ($saved.ChangeOnStart -is [bool]) { $settings.ChangeOnStart = $saved.ChangeOnStart }
-            elseif ($settings.Source -eq 'Local') { $settings.ChangeOnStart = $false }
+            elseif ($settings.Sources.Count -eq 1 -and $settings.Sources[0] -eq 'Local') { $settings.ChangeOnStart = $false }
             if ($saved.UseInternet -is [bool]) { $settings.UseInternet = $saved.UseInternet }
-            foreach ($key in @('Quotes', 'Clock', 'Landscape', 'MinimumSize', 'SingleClick')) {
+            foreach ($key in @('Quotes', 'Clock', 'Landscape', 'MinimumSize', 'SingleClick', 'PeriodicDownloads')) {
                 if ($saved.$key -is [bool]) { $settings[$key] = $saved.$key }
+            }
+            if ($saved.DownloadMinutes -is [int] -and $saved.DownloadMinutes -ge 1 -and $saved.DownloadMinutes -le 1440) {
+                $settings.DownloadMinutes = $saved.DownloadMinutes
             }
             if ($saved.QuoteText -is [string] -and $saved.QuoteText.Length -le 220) { $settings.QuoteText = $saved.QuoteText }
             if ($saved.DisplayMode -and $displayModes.Contains($saved.DisplayMode)) { $settings.DisplayMode = $saved.DisplayMode }
@@ -871,7 +1204,11 @@ try {
 
     $history = [Collections.Generic.List[string]]::new()
     $rotation = @{ Position = -1; SourceVersion = 0 }
-    $download = @{ Worker = $null; Operation = $null }
+    $download = @{
+        Worker = $null; Operation = $null; Pending = $null
+        PrefetchQueue = [Collections.Generic.Queue[string]]::new()
+        PrefetchErrors = [Collections.Generic.List[string]]::new()
+    }
     $timer = [Windows.Forms.Timer]::new()
     $clockTimer = [Windows.Forms.Timer]::new()
     $clockTimer.Interval = 1000
@@ -885,7 +1222,13 @@ try {
     })
     $downloadTimer = [Windows.Forms.Timer]::new()
     $downloadTimer.Interval = 100
-    $downloadTimer.add_Tick({ Complete-BingDownload })
+    $downloadTimer.add_Tick({ Complete-SourceDownload })
+    $prefetchTimer = [Windows.Forms.Timer]::new()
+    $prefetchTimer.add_Tick({
+        if (-not $download.Worker -and $download.PrefetchQueue.Count -eq 0) {
+            Queue-EnabledSourceDownloads
+        }
+    })
     $windowTimer = [Windows.Forms.Timer]::new()
     $windowTimer.Interval = 200
     $windowTimer.add_Tick({ if ($showWindowEvent.WaitOne(0)) { Show-Preferences } })
@@ -957,11 +1300,23 @@ try {
         $openPreferences = $preferences.DropDownItems.Add('Abrir preferências...')
         $openPreferences.add_Click({ Show-Preferences })
         $sources = $preferences.DropDownItems.Add('Fontes')
-        $bingItem = $sources.DropDownItems.Add('Bing - Foto do dia')
-        $bingItem.Checked = $settings.Source -eq 'Bing'
-        $bingItem.add_Click({ if ($settings.Source -ne 'Bing') { Set-ImageSource Bing } })
+        $sourceItems = @(foreach ($source in (@($onlineSources.Keys) + @('Favorites', 'Fetched'))) {
+            $name = if ($onlineSources.Contains($source)) { $onlineSources[$source] } else { $localSources[$source] }
+            $option = $sources.DropDownItems.Add($name)
+            $option.Tag = $source
+            $option.Checked = $source -in $settings.Sources
+            $option.add_Click({
+                param($sender, $eventArgs)
+                $enabled = if ($sender.Tag -in $settings.Sources) {
+                    $settings.Sources | Where-Object { $_ -ne $sender.Tag }
+                } else { $settings.Sources + $sender.Tag }
+                if ($enabled) { Set-ImageSources @($enabled) }
+                else { Show-Status 'Mantenha pelo menos uma fonte marcada.' }
+            })
+            $option
+        })
         $folderItem = $sources.DropDownItems.Add('Escolher pasta local...')
-        $folderItem.Checked = $settings.Source -eq 'Local'
+        $folderItem.Checked = 'Local' -in $settings.Sources
         $folderItem.add_Click({ Select-ImageFolder })
         $intervalMenu = $preferences.DropDownItems.Add('Intervalo')
         foreach ($minutes in $intervals) {
@@ -983,6 +1338,7 @@ try {
             $timer.Stop()
             $clockTimer.Stop()
             $downloadTimer.Stop()
+            $prefetchTimer.Stop()
             $windowTimer.Stop()
             if ($startupTimer) { $startupTimer.Stop() }
             $tray.Visible = $false
@@ -1105,6 +1461,7 @@ try {
         $tray.Visible = $true
         $windowTimer.Start()
         Update-Timer
+        Update-DownloadSchedule
         if ($configError) { Show-Status ('Configurações: ' + $configError) }
         $startupTimer = [Windows.Forms.Timer]::new()
         $startupTimer.Interval = 250
@@ -1113,7 +1470,8 @@ try {
             if ($settings.ChangeOnStart -and -not $settings.Paused -and $history.Count -eq 0) {
                 Move-Wallpaper 1 -Automatic
             }
-            Show-Preferences
+            Queue-EnabledSourceDownloads
+            if (-not $AutoStart) { Show-Preferences }
         })
         $startupTimer.Start()
         [Windows.Forms.Application]::Run($appContext)
@@ -1123,6 +1481,7 @@ try {
         $timer.Dispose()
         $clockTimer.Dispose()
         $downloadTimer.Dispose()
+        $prefetchTimer.Dispose()
         $windowTimer.Dispose()
         $tray.Dispose()
         $menu.Dispose()

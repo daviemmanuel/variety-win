@@ -12,9 +12,22 @@ Baixe ou clone este repositório e abra `windows/Variety.exe`. Mantenha
 `windows/variety.ps1` na mesma pasta que o executável.
 
 O Variety usa o Bing como fonte inicial e baixa papéis de parede automaticamente.
-Na janela de controle, você pode escolher uma pasta local, ajustar o intervalo,
-pausar as trocas e acessar o histórico e os downloads. Clique duas vezes no ícone
-da bandeja para reabrir a janela. O botão **Sair** encerra o aplicativo.
+Em **Preferências → Geral**, marque as fontes que deseja usar na rotação.
+Para fontes configuráveis, selecione a linha e edite **Busca ou endereço**.
+
+- **Wallhaven** aceita palavras-chave e as categorias Geral, Anime e Pessoas.
+- **Flickr** aceita tags separadas por vírgula. **ArtStation** aceita a conta
+  ou URL do artista, e **Media RSS** aceita a URL do feed.
+- **Unsplash** aceita palavras-chave e usa a chave de acesso da variável de
+  ambiente `VARIETY_UNSPLASH_ACCESS_KEY`.
+- **Reddit** aceita o nome de um subreddit e usa as variáveis de ambiente
+  `VARIETY_REDDIT_ACCESS_TOKEN` e `VARIETY_REDDIT_USERNAME`.
+- **Bing**, **National Geographic**, **NASA APOD** e **Google Earth View**
+  ficam disponíveis sem configuração. **Pasta local**, **Favoritos** e **Imagens
+  importadas** também podem participar da rotação.
+Use o menu da bandeja para abrir a galeria e acessar o histórico e os downloads.
+Clique duas vezes no ícone da bandeja para abrir Preferências. O comando **Sair**
+encerra o aplicativo.
 
 ## Variety no Linux
 
