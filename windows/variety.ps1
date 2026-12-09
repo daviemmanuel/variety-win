@@ -12,6 +12,9 @@ using System.Runtime.InteropServices;
 
 public static class VarietyDesktop
 {
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    public static extern int SetCurrentProcessExplicitAppUserModelID(string appId);
+
     [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool SystemParametersInfo(uint action, uint parameter, string path, uint flags);
@@ -50,8 +53,71 @@ $displayModes = [ordered]@{
 }
 $extraDefaults = @{
     DisplayMode = 'Padrão do Windows'; Quotes = $false; QuoteText = ''; Clock = $false
+    QuoteMinutes = 5
     SlideSeconds = 5; SlideSource = 'Downloads'; Landscape = $false; MinimumSize = $false
     SingleClick = $false; PeriodicDownloads = $true; DownloadMinutes = 15
+}
+
+function Get-ActiveQuote {
+    if ($settings.QuoteText.Trim()) { return $settings.QuoteText.Trim() }
+    $now = [datetime]::UtcNow
+    if ($rotation.Quote -and $now -lt $rotation.NextQuote) { return $rotation.Quote }
+    if (-not $rotation.ContainsKey('QuoteCollection')) {
+        $quoteFile = Join-Path $PSScriptRoot '..\variety\plugins\builtin\quotes\quotes.txt'
+        $rotation.QuoteCollection = @()
+        if ([IO.File]::Exists($quoteFile)) {
+            $rotation.QuoteCollection = @(
+                ([IO.File]::ReadAllText($quoteFile) -split '(?m)^[.%][ \t\r]*\n') |
+                    ForEach-Object { $_.Trim() } |
+                    Where-Object { $_.Length -ge 5 -and $_.Length -le 220 } |
+                    Select-Object -Unique
+            )
+        }
+    }
+    $rotation.NextQuote = $now.AddMinutes($settings.QuoteMinutes)
+    $options = @($rotation.QuoteCollection | Where-Object { $_ -ne $rotation.Quote })
+    if ($options.Count -gt 0) { $rotation.Quote = $options | Get-Random }
+    return $rotation.Quote
+}
+
+function Get-CurrentWallpaperSource {
+    if ($rotation.Position -ge 0) { return $history[$rotation.Position] }
+    if ([IO.File]::Exists($rotation.CurrentPath)) { return $rotation.CurrentPath }
+    $desktop = Get-ItemProperty -LiteralPath 'HKCU:\Control Panel\Desktop' -Name Wallpaper -ErrorAction SilentlyContinue
+    $path = $desktop.Wallpaper
+    if (-not [IO.File]::Exists($path)) { return }
+    if ([IO.Path]::GetDirectoryName($path) -eq $stateDirectory -and
+        [IO.Path]::GetFileName($path) -like 'wallpaper-*.bmp') {
+        $originPath = Join-Path $stateDirectory 'wallpaper-origin.txt'
+        if ([IO.File]::Exists($originPath)) {
+            $original = [IO.File]::ReadAllText($originPath)
+            if ([IO.File]::Exists($original)) { return $original }
+        }
+        return
+    }
+    return $path
+}
+
+function Get-WallpaperVisibleArea($image, [string]$style, [string]$tile, $screen) {
+    $width = [double]$image.Width
+    $height = [double]$image.Height
+    $left = 0.0
+    $top = 0.0
+    if ($style -in '10', '22') {
+        $scale = [Math]::Max($screen.Width / $width, $screen.Height / $height)
+        $left = ($width - $screen.Width / $scale) / 2
+        $top = ($height - $screen.Height / $scale) / 2
+        $width = $screen.Width / $scale
+        $height = $screen.Height / $scale
+    } elseif ($style -eq '0') {
+        $width = [Math]::Min($width, $screen.Width)
+        $height = [Math]::Min($height, $screen.Height)
+        if ($tile -ne '1') {
+            $left = ($image.Width - $width) / 2
+            $top = ($image.Height - $height) / 2
+        }
+    }
+    return [Drawing.RectangleF]::new($left, $top, $width, $height)
 }
 
 function Write-WallpaperImage($image, [string]$destination) {
@@ -63,38 +129,43 @@ function Write-WallpaperImage($image, [string]$destination) {
     $graphics = [Drawing.Graphics]::FromImage($canvas)
     $backdrop = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(160, 0, 0, 0))
     try {
-        $fontSize = [Math]::Max(10, $canvas.Width / 49)
+        $display = $displayModes[$settings.DisplayMode]
+        if ($display) {
+            $style = $display[0]
+            $tile = $display[1]
+        } else {
+            $desktop = Get-ItemProperty -LiteralPath 'HKCU:\Control Panel\Desktop' -ErrorAction SilentlyContinue
+            $style = $desktop.WallpaperStyle
+            $tile = $desktop.TileWallpaper
+        }
+        $screen = if ($style -eq '22') { [Windows.Forms.SystemInformation]::VirtualScreen }
+            else { [Windows.Forms.Screen]::PrimaryScreen.Bounds }
+        $area = Get-WallpaperVisibleArea $canvas $style $tile $screen
+        $fontSize = [Math]::Max(8, $area.Width / 49)
         $font = [Drawing.Font]::new('Segoe UI', [single]$fontSize, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
         try {
-            $margin = [single]($canvas.Width * 0.04)
-            $width = [single]($canvas.Width - 2 * $margin)
+            $margin = [single]([Math]::Min($area.Width, $area.Height) * 0.04)
+            $left = [single]($area.Left + $margin)
+            $upper = [single]($area.Top + $margin)
+            $width = [single]($area.Width - 2 * $margin)
+            $padding = [single]([Math]::Min(9, $width * 0.1))
             if ($settings.Clock) {
                 $now = Get-Date
                 $clockText = $now.ToString('HH:mm') + '  ' + $now.ToString('d')
                 $size = $graphics.MeasureString($clockText, $font)
-                $graphics.FillRectangle($backdrop, $margin, $margin, $size.Width + 18, $size.Height + 12)
-                $graphics.DrawString($clockText, $font, [Drawing.Brushes]::White, $margin + 9, $margin + 6)
+                $graphics.FillRectangle($backdrop, $left, $upper, $size.Width + 2 * $padding, $size.Height + 12)
+                $graphics.DrawString($clockText, $font, [Drawing.Brushes]::White, $left + $padding, $upper + 6)
             }
             if ($settings.Quotes) {
-                $quote = $settings.QuoteText
-                if (-not $quote) {
-                    if (-not $rotation.Quote) {
-                        $quoteFile = Join-Path $PSScriptRoot '..\variety\plugins\builtin\quotes\quotes.txt'
-                        if (Test-Path -LiteralPath $quoteFile) {
-                            $quotes = (Get-Content -LiteralPath $quoteFile -Raw -Encoding UTF8) -split '(?m)^\.[ \t\r]*\n'
-                            $rotation.Quote = $quotes | ForEach-Object { $_.Trim() } |
-                                Where-Object { $_.Length -gt 0 -and $_.Length -le 220 } | Get-Random
-                        }
-                    }
-                    $quote = $rotation.Quote
-                }
+                $quote = Get-ActiveQuote
                 if ($quote) {
-                    $size = $graphics.MeasureString($quote, $font, [int]($width - 18))
-                    $height = [single]($size.Height + 12)
-                    $top = [single][Math]::Max(0, $canvas.Height - $margin - $height)
-                    $graphics.FillRectangle($backdrop, $margin, $top, $width, $height)
-                    $area = [Drawing.RectangleF]::new($margin + 9, $top + 6, $width - 18, $height - 12)
-                    $graphics.DrawString($quote, $font, [Drawing.Brushes]::White, $area)
+                    $textWidth = [int][Math]::Max(1, $width - 2 * $padding)
+                    $size = $graphics.MeasureString($quote, $font, $textWidth)
+                    $height = [single][Math]::Min($size.Height + 12, $area.Height - 2 * $margin)
+                    $top = [single]($area.Bottom - $margin - $height)
+                    $graphics.FillRectangle($backdrop, $left, $top, $width, $height)
+                    $textArea = [Drawing.RectangleF]::new($left + $padding, $top + 6, $textWidth, [Math]::Max(1, $height - 12))
+                    $graphics.DrawString($quote, $font, [Drawing.Brushes]::White, $textArea)
                 }
             }
             $canvas.Save($destination, [Drawing.Imaging.ImageFormat]::Bmp)
@@ -139,6 +210,12 @@ function Set-DesktopWallpaper($path) {
     } finally {
         $image.Dispose()
     }
+    if ($rotation.CurrentPath -ne $path) {
+        $rotation.CurrentPath = $path
+        try { [IO.File]::WriteAllText((Join-Path $stateDirectory 'wallpaper-origin.txt'), $path) }
+        catch { Show-Status ('Origem da imagem: ' + $_.Exception.Message) }
+    }
+    if ($settings.Clock) { $rotation.LastClockMinute = (Get-Date).ToString('yyyyMMddHHmm') }
 
     Get-ChildItem -LiteralPath $stateDirectory -Filter 'wallpaper-*.bmp' -File |
         Where-Object FullName -ne $temporaryPath |
@@ -380,6 +457,9 @@ function Set-VarietyStartup([bool]$enabled) {
 
 function Show-Preferences {
     if ($rotation.PreferencesOpen) {
+        if ($rotation.PreferencesDialog.WindowState -eq 'Minimized') {
+            $rotation.PreferencesDialog.WindowState = 'Normal'
+        }
         $rotation.PreferencesDialog.Activate()
         return
     }
@@ -388,13 +468,16 @@ function Show-Preferences {
     $rotation.PreferencesDialog = $dialog
     try {
         $dialog.Text = 'Preferências do Variety'
+        $dialog.Icon = $appIcon
         $dialog.StartPosition = 'CenterScreen'
         $dialog.ClientSize = [Drawing.Size]::new(780, 500)
-        $dialog.FormBorderStyle = 'FixedDialog'
-        $dialog.MaximizeBox = $false
-        $dialog.MinimizeBox = $false
+        $dialog.FormBorderStyle = 'Sizable'
+        $dialog.MinimumSize = $dialog.Size
+        $dialog.MaximizeBox = $true
+        $dialog.MinimizeBox = $true
         $pages = [Windows.Forms.TabControl]::new()
         $pages.SetBounds(12, 12, 756, 429)
+        $pages.Anchor = 'Top, Bottom, Left, Right'
         $dialog.Controls.Add($pages)
         $general = [Windows.Forms.TabPage]::new('Geral')
         $pages.TabPages.Add($general)
@@ -409,6 +492,7 @@ function Show-Preferences {
         $rotationGroup = [Windows.Forms.GroupBox]::new()
         $rotationGroup.Text = 'Geral'
         $rotationGroup.SetBounds(12, 12, 724, 123)
+        $rotationGroup.Anchor = 'Top, Left, Right'
         $general.Controls.Add($rotationGroup)
         $startWithWindows = [Windows.Forms.CheckBox]::new()
         $startWithWindows.Text = 'Iniciar o Variety ao entrar no Windows'
@@ -435,11 +519,13 @@ function Show-Preferences {
         $internet.Text = 'Usar acesso à internet'
         $internet.Checked = $settings.UseInternet
         $internet.SetBounds(536, 26, 178, 24)
+        $internet.Anchor = 'Top, Right'
         $rotationGroup.Controls.Add($internet)
 
         $sourceGroup = [Windows.Forms.GroupBox]::new()
         $sourceGroup.Text = 'Imagens'
         $sourceGroup.SetBounds(12, 145, 724, 174)
+        $sourceGroup.Anchor = 'Top, Left, Right'
         $general.Controls.Add($sourceGroup)
         $draft = @{ Folder = $settings.Folder; Queries = $settings.SourceQueries.Clone() }
         $sourceList = [Windows.Forms.ListView]::new()
@@ -449,6 +535,7 @@ function Show-Preferences {
         $sourceList.MultiSelect = $false
         $sourceList.CheckBoxes = $true
         $sourceList.SetBounds(12, 23, 552, 112)
+        $sourceList.Anchor = 'Top, Left, Right'
         [void]$sourceList.Columns.Add('Ativa', 65)
         [void]$sourceList.Columns.Add('Tipo', 143)
         [void]$sourceList.Columns.Add('Localização', 327)
@@ -479,6 +566,7 @@ function Show-Preferences {
         $queryEntry.MaxLength = 2048
         $queryEntry.Enabled = $false
         $queryEntry.SetBounds(140, 140, 424, 24)
+        $queryEntry.Anchor = 'Top, Left, Right'
         $queryEntry.add_TextChanged({
             if (-not $queryEntry.Tag) { return }
             $draft.Queries[$queryEntry.Tag] = $queryEntry.Text
@@ -495,18 +583,21 @@ function Show-Preferences {
         $categoryLabel = [Windows.Forms.Label]::new()
         $categoryLabel.Text = 'Categorias Wallhaven'
         $categoryLabel.SetBounds(576, 93, 140, 17)
+        $categoryLabel.Anchor = 'Top, Right'
         $sourceGroup.Controls.Add($categoryLabel)
         $categories = [Windows.Forms.CheckBox[]]@(for ($index = 0; $index -lt 3; $index++) {
             $category = [Windows.Forms.CheckBox]::new()
             $category.Text = @('Geral', 'Anime', 'Pessoas')[$index]
             $category.Checked = $settings.WallhavenCategories[$index] -eq '1'
             $category.SetBounds(576, (110 + 18 * $index), 120, 18)
+            $category.Anchor = 'Top, Right'
             $sourceGroup.Controls.Add($category)
             $category
         })
         $browse = [Windows.Forms.Button]::new()
         $browse.Text = 'Escolher pasta...'
         $browse.SetBounds(576, 23, 136, 29)
+        $browse.Anchor = 'Top, Right'
         $browse.add_Click({
             $picker = [Windows.Forms.FolderBrowserDialog]::new()
             try {
@@ -522,6 +613,7 @@ function Show-Preferences {
         $openSource = [Windows.Forms.Button]::new()
         $openSource.Text = 'Abrir pasta'
         $openSource.SetBounds(576, 59, 136, 29)
+        $openSource.Anchor = 'Top, Right'
         $openSource.add_Click({
             $selectedSource = if ($sourceList.SelectedItems.Count -gt 0) { $sourceList.SelectedItems[0].Tag }
                 else { $settings.Sources | Select-Object -First 1 }
@@ -540,9 +632,11 @@ function Show-Preferences {
         $favoriteLocation.ReadOnly = $true
         $favoriteLocation.Text = $favoritesDirectory
         $favoriteLocation.SetBounds(12, 23, 700, 24)
+        $favoriteLocation.Anchor = 'Top, Left, Right'
         $favoriteGroup = [Windows.Forms.GroupBox]::new()
         $favoriteGroup.Text = 'Pasta de favoritos'
         $favoriteGroup.SetBounds(12, 329, 724, 57)
+        $favoriteGroup.Anchor = 'Top, Left, Right'
         $favoriteGroup.Controls.Add($favoriteLocation)
         $general.Controls.Add($favoriteGroup)
 
@@ -587,6 +681,18 @@ function Show-Preferences {
         $quoteText.ScrollBars = 'Vertical'
         $quoteText.MaxLength = 220
         $quoteText.Text = $settings.QuoteText
+        [void](Add-PreferenceControl $preferencePages.Quotes Label 'Intervalo entre citações da coleção (minutos)' 202)
+        $quoteMinutes = Add-PreferenceControl $preferencePages.Quotes NumericUpDown '' 234 115
+        $quoteMinutes.Minimum = 1
+        $quoteMinutes.Maximum = 1440
+        $quoteMinutes.Value = $settings.QuoteMinutes
+        $updateQuoteControls = {
+            $quoteText.Enabled = $quoteEnabled.Checked
+            $quoteMinutes.Enabled = $quoteEnabled.Checked -and -not $quoteText.Text.Trim()
+        }
+        $quoteEnabled.add_CheckedChanged({ & $updateQuoteControls })
+        $quoteText.add_TextChanged({ & $updateQuoteControls })
+        & $updateQuoteControls
 
         $clockEnabled = Add-PreferenceControl $preferencePages.Clock CheckBox 'Mostrar o relógio e a data sobre o papel de parede' 16
         $clockEnabled.Checked = $settings.Clock
@@ -648,6 +754,7 @@ function Show-Preferences {
         $save = [Windows.Forms.Button]::new()
         $save.Text = 'Salvar'
         $save.SetBounds(584, 455, 86, 30)
+        $save.Anchor = 'Bottom, Right'
         $save.add_Click({
             if ($sourceList.CheckedItems.Count -eq 0) {
                 [void][Windows.Forms.MessageBox]::Show($dialog, 'Marque pelo menos uma fonte de imagens.', 'Variety')
@@ -679,6 +786,7 @@ function Show-Preferences {
         $cancel = [Windows.Forms.Button]::new()
         $cancel.Text = 'Cancelar'
         $cancel.SetBounds(682, 455, 86, 30)
+        $cancel.Anchor = 'Bottom, Right'
         $cancel.DialogResult = 'Cancel'
         $dialog.Controls.AddRange(@($save, $cancel))
         $dialog.AcceptButton = $save
@@ -704,10 +812,18 @@ function Show-Preferences {
             $renderChanged = $settings.DisplayMode -ne $displayMode.SelectedItem -or
                 $settings.Clock -ne $clockEnabled.Checked -or
                 $settings.Quotes -ne $quoteEnabled.Checked -or $settings.QuoteText -ne $quoteText.Text
+            if ($settings.QuoteMinutes -ne [int]$quoteMinutes.Value) {
+                $rotation.NextQuote = [datetime]::UtcNow.AddMinutes([int]$quoteMinutes.Value)
+            }
+            if ($settings.Quotes -ne $quoteEnabled.Checked -or $settings.QuoteText -ne $quoteText.Text) {
+                $rotation.Quote = $null
+                $rotation.NextQuote = $null
+            }
             $settings.DisplayMode = $displayMode.SelectedItem
             $settings.Clock = $clockEnabled.Checked
             $settings.Quotes = $quoteEnabled.Checked
             $settings.QuoteText = $quoteText.Text
+            $settings.QuoteMinutes = [int]$quoteMinutes.Value
             $settings.SlideSource = $slideSource.SelectedItem
             $settings.SlideSeconds = [int]$slideSeconds.Value
             $settings.Landscape = $landscape.Checked
@@ -721,11 +837,13 @@ function Show-Preferences {
                 Save-Settings
                 Update-Timer
                 Update-DownloadSchedule
-                if ($renderChanged -and $rotation.Position -ge 0) {
-                    try { Set-DesktopWallpaper $history[$rotation.Position] }
-                    catch { Show-Status $_.Exception.Message }
-                }
                 Queue-EnabledSourceDownloads
+            }
+            if ($renderChanged) {
+                try {
+                    $currentWallpaper = Get-CurrentWallpaperSource
+                    if ($currentWallpaper) { Set-DesktopWallpaper $currentWallpaper }
+                } catch { Show-Status $_.Exception.Message }
             }
         }
     } finally {
@@ -979,7 +1097,6 @@ function Try-SourceWallpaper($source, $folderPath, $request, [string]$preferred 
     foreach ($file in $candidates) {
         try {
             if (-not (Test-WallpaperFilter $file)) { continue }
-            $rotation.Quote = $null
             Set-DesktopWallpaper $file
         } catch {
             $request.LastError = 'Falha ao aplicar a imagem: ' + $_.Exception.Message
@@ -1098,7 +1215,7 @@ function Update-Timer {
     $timer.Stop()
     $timer.Interval = [int]$settings.Minutes * 60000
     if (-not $settings.Paused) { $timer.Start() }
-    $clockTimer.Enabled = $settings.Clock
+    $overlayTimer.Enabled = $settings.Clock -or ($settings.Quotes -and -not $settings.QuoteText.Trim())
     $pauseItem.Checked = $settings.Paused
     $pauseItem.Text = if ($settings.Paused) { 'Retomar trocas' } else { 'Pausar trocas' }
     Update-ControlWindow
@@ -1151,6 +1268,9 @@ try {
     }
 
     $showWindowEvent = [Threading.EventWaitHandle]::new($false, 'AutoReset', $showWindowEventName)
+    [void][VarietyDesktop]::SetCurrentProcessExplicitAppUserModelID('VarietyWalls.VarietyWin')
+    $appIcon = if ([IO.File]::Exists($launcherPath)) { [Drawing.Icon]::ExtractAssociatedIcon($launcherPath) }
+    if (-not $appIcon) { $appIcon = [Drawing.SystemIcons]::Application.Clone() }
     [void][IO.Directory]::CreateDirectory($stateDirectory)
     $settings = @{
         Sources = @('Bing'); Folder = ''; Minutes = 15; Paused = $false
@@ -1194,6 +1314,9 @@ try {
                 $settings.DownloadMinutes = $saved.DownloadMinutes
             }
             if ($saved.QuoteText -is [string] -and $saved.QuoteText.Length -le 220) { $settings.QuoteText = $saved.QuoteText }
+            if ($saved.QuoteMinutes -is [int] -and $saved.QuoteMinutes -ge 1 -and $saved.QuoteMinutes -le 1440) {
+                $settings.QuoteMinutes = $saved.QuoteMinutes
+            }
             if ($saved.DisplayMode -and $displayModes.Contains($saved.DisplayMode)) { $settings.DisplayMode = $saved.DisplayMode }
             if ($saved.SlideSource -in 'Downloads', 'Favoritos', 'Pasta local') { $settings.SlideSource = $saved.SlideSource }
             if ($saved.SlideSeconds -is [int] -and $saved.SlideSeconds -in (1..300)) { $settings.SlideSeconds = $saved.SlideSeconds }
@@ -1210,15 +1333,24 @@ try {
         PrefetchErrors = [Collections.Generic.List[string]]::new()
     }
     $timer = [Windows.Forms.Timer]::new()
-    $clockTimer = [Windows.Forms.Timer]::new()
-    $clockTimer.Interval = 1000
-    $clockTimer.add_Tick({
-        if ($rotation.Position -lt 0) { return }
+    $overlayTimer = [Windows.Forms.Timer]::new()
+    $overlayTimer.Interval = 1000
+    $overlayTimer.add_Tick({
         $minute = (Get-Date).ToString('yyyyMMddHHmm')
-        if ($rotation.LastClockMinute -eq $minute) { return }
+        $clockDue = $settings.Clock -and $rotation.LastClockMinute -ne $minute
+        $quoteDue = $settings.Quotes -and -not $settings.QuoteText.Trim() -and
+            (-not $rotation.NextQuote -or [datetime]::UtcNow -ge $rotation.NextQuote)
+        if (-not $clockDue -and -not $quoteDue) { return }
+        if ($rotation.OverlayRetryAfter -and [datetime]::UtcNow -lt $rotation.OverlayRetryAfter) { return }
         $rotation.LastClockMinute = $minute
-        try { Set-DesktopWallpaper $history[$rotation.Position] }
-        catch { Show-Status ('Relógio: ' + $_.Exception.Message) }
+        try {
+            $path = Get-CurrentWallpaperSource
+            if ($path) { Set-DesktopWallpaper $path }
+            else { $rotation.OverlayRetryAfter = [datetime]::UtcNow.AddSeconds(30) }
+        } catch {
+            $rotation.OverlayRetryAfter = [datetime]::UtcNow.AddSeconds(30)
+            Show-Status ('Papel de parede: ' + $_.Exception.Message)
+        }
     })
     $downloadTimer = [Windows.Forms.Timer]::new()
     $downloadTimer.Interval = 100
@@ -1336,7 +1468,7 @@ try {
         $exit = $menu.Items.Add('Sair')
         $exit.add_Click({
             $timer.Stop()
-            $clockTimer.Stop()
+            $overlayTimer.Stop()
             $downloadTimer.Stop()
             $prefetchTimer.Stop()
             $windowTimer.Stop()
@@ -1347,6 +1479,7 @@ try {
         })
 
         $controlWindow.Text = 'Variety'
+        $controlWindow.Icon = $appIcon
         $controlWindow.StartPosition = 'CenterScreen'
         $controlWindow.ClientSize = [Drawing.Size]::new(780, 490)
         $controlWindow.MinimumSize = [Drawing.Size]::new(590, 380)
@@ -1443,7 +1576,7 @@ try {
         $menu.Items.Insert(0, $showWindow)
 
         $timer.add_Tick({ Move-Wallpaper 1 -Automatic })
-        $tray.Icon = [Drawing.SystemIcons]::Application
+        $tray.Icon = $appIcon
         $tray.Text = 'Variety'
         $tray.ContextMenuStrip = $menu
         $tray.add_MouseClick({
@@ -1469,6 +1602,11 @@ try {
             $startupTimer.Stop()
             if ($settings.ChangeOnStart -and -not $settings.Paused -and $history.Count -eq 0) {
                 Move-Wallpaper 1 -Automatic
+            } elseif ($settings.Quotes -and $settings.QuoteText.Trim()) {
+                try {
+                    $path = Get-CurrentWallpaperSource
+                    if ($path) { Set-DesktopWallpaper $path }
+                } catch { Show-Status $_.Exception.Message }
             }
             Queue-EnabledSourceDownloads
             if (-not $AutoStart) { Show-Preferences }
@@ -1479,7 +1617,7 @@ try {
         $tray.Visible = $false
         if ($startupTimer) { $startupTimer.Dispose() }
         $timer.Dispose()
-        $clockTimer.Dispose()
+        $overlayTimer.Dispose()
         $downloadTimer.Dispose()
         $prefetchTimer.Dispose()
         $windowTimer.Dispose()
@@ -1492,6 +1630,7 @@ try {
     }
 } finally {
     if ($showWindowEvent) { $showWindowEvent.Dispose() }
+    if ($appIcon) { $appIcon.Dispose() }
     if ($ownsMutex) { $mutex.ReleaseMutex() }
     $mutex.Dispose()
 }
